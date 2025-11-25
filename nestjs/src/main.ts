@@ -3,17 +3,34 @@ import {
   FastifyAdapter,
   NestFastifyApplication,
 } from '@nestjs/platform-fastify';
+import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
+import { SwaggerTheme, SwaggerThemeNameEnum } from 'swagger-themes';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
-  // Adicione o tipo NestFastifyApplication e o adaptador
   const app = await NestFactory.create<NestFastifyApplication>(
     AppModule,
-    new FastifyAdapter()
+    new FastifyAdapter(),
   );
-  
-  // O padrão do Fastify é ouvir apenas em localhost (127.0.0.1). 
-  // Para Docker/Deploy, geralmente usa-se '0.0.0.0'
-  await app.listen(3000, '0.0.0.0'); 
+
+  const config = new DocumentBuilder()
+    .setTitle('GitCards')
+    .setDescription('Essa é a documentação da API do GitCards.')
+    .setVersion('1.0')
+    .build();
+
+  const document = SwaggerModule.createDocument(app, config);
+
+  const theme = new SwaggerTheme();
+  const darkThemeCss = theme.getBuffer(SwaggerThemeNameEnum.DARK);
+
+  SwaggerModule.setup('swagger', app, document, {
+    customCss: darkThemeCss,
+  });
+
+  await app.listen(3000, '0.0.0.0');
+  console.log(`Application is running on: ${await app.getUrl()}`);
+  console.log(`Swagger is running on: ${await app.getUrl()}/api`);
 }
+
 bootstrap();
