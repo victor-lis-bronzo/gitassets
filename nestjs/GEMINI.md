@@ -17,8 +17,9 @@ The project is structured as a typical NestJS application with modules, controll
 - The application is containerized using Docker, with a `docker-compose.yaml` file for setting up the PostgreSQL database.
 
 
-### Recommended
+### Rules
 
+- Never change the existing database schema.
 - Use `pnpm` as the package manager for better performance and disk space efficiency.
 - Use `prisma.config.ts` for Prisma configuration.
 - Use multiple files for prisma schema definitions for better organization.

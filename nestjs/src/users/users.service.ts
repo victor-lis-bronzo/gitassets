@@ -1,8 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateUserDto } from './dto/create-user.dto';
-// NOTE: bcrypt is required for this to work.
-// Please install it with `npm install bcrypt` and `@types/bcrypt`
 import * as bcrypt from 'bcrypt';
 
 @Injectable()

@@ -1,10 +1,10 @@
 {
-  "name": "gitcards-backend",
+  "name": "gitcards",
   "version": "1.0.0",
   "description": "Backend for GitCards",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "docker:up": "docker-compose -f docker-compose.yaml up -d"
   },
   "keywords": [],
   "author": "",
