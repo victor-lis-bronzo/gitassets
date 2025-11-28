@@ -14,4 +14,14 @@ export const UserCardSchema = z.object({
   updatedAt: z.date(),
 });
 
+export const CreateUserCardSchema = UserCardSchema.omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const UpdateUserCardSchema = CreateUserCardSchema.partial();
+
 export type UserCardType = z.infer<typeof UserCardSchema>;
+export type CreateUserCardType = z.infer<typeof CreateUserCardSchema>;
+export type UpdateUserCardType = z.infer<typeof UpdateUserCardSchema>;
