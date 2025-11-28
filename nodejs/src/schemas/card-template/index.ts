@@ -4,6 +4,8 @@ export const CardVisibilitySchema = z.enum(["PRIVATE", "PUBLIC"]);
 
 export const cardTemplateId = z.string().cuid();
 
+export type CardTemplateIdType = z.infer<typeof cardTemplateId>;
+
 export const CardTemplateSchema = z.object({
   id: cardTemplateId,
   name: z.string(),

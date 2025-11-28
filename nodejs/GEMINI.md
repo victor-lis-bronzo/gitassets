@@ -17,7 +17,8 @@ This is a Fastify-based backend for the "GitCards" application. It uses a modern
 ### Architecture
 
 The project is structured as a typical Node.js application with a strong focus on **Services and Routes**. This architecture promotes clear separation of concerns, with routes handling request parsing and response formatting, and services encapsulating business logic and data manipulation.
-- The types are defined by `src/schemas`, which includes zod schemas for request validation and response shaping.
+- All types must be strictly created and manipulated within `src/schemas`. This includes zod schemas for request validation and response shaping. Global types that are not module-specific must be placed in `src/schemas/_global`.
+- All database interactions must be handled through services located in `src/services`.
 
 - It uses `Prisma` for database access, with the schema defined in `prisma/models`.
 - The application is divided into feature-based routes like `AuthRoutes` and `GuestRoutes`.

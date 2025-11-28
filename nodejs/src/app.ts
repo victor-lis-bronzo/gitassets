@@ -17,6 +17,7 @@ import { errorHandler } from "./errors/error-handler";
 import { printRequestData } from "./middlewares/print-request-data";
 
 import { AuthRoutes } from "./routes/auth";
+import { UsersRoutes } from "./routes/users";
 
 import { authenticate } from "./middlewares/authenticate";
 import { GuestRoutes } from "./routes/_guest";
@@ -73,12 +74,12 @@ app.setSerializerCompiler(serializerCompiler);
 
 app.addHook("preHandler", printRequestData);
 
-app.register(AuthRoutes, { prefix: "/auth" });
-
 app.register(GuestRoutes, { prefix: "/guest" });
 
 app.register((app) => {
   app.addHook("onRequest", authenticate);
+  app.register(AuthRoutes, { prefix: "/auth" });
+  app.register(UsersRoutes, { prefix: "/users" });
 });
 
 app.listen({ port: env.PORT, host: "0.0.0.0" }).then(async () => {

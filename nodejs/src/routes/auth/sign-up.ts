@@ -1,10 +1,7 @@
 import { FastifyTypedInstance } from "@/@types/fastify";
-import { prisma } from "@/lib/prisma";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
-import { z } from "zod";
-import bcrypt from "bcrypt";
-import { NotAuthorizedError } from "@/errors/not-authorized";
 import { SignUpResponseSchema, SignUpSchema } from "../../schemas/auth/sign-up";
+import { UserService } from "@/services/user";
 
 export async function signUp(app: FastifyTypedInstance) {
   app.withTypeProvider<ZodTypeProvider>().post(
@@ -22,32 +19,14 @@ export async function signUp(app: FastifyTypedInstance) {
     async (request, reply) => {
       const { name, email, password } = request.body;
 
-      const userWithSameEmail = await prisma.user.findUnique({
-        where: {
-          email,
-        },
-      });
-
-      if (userWithSameEmail) {
-        throw new NotAuthorizedError("User with same e-mail already exists.");
-      }
-
-      const hashedPassword = await bcrypt.hash(password, 10);
-
-      const user = await prisma.user.create({
-        data: {
-          name,
-          email,
-          password: hashedPassword,
-        },
+      const user = await UserService.create({
+        name,
+        email,
+        password,
       });
 
       return reply.status(201).send({
-        user: {
-          id: user.id,
-          name: user.name,
-          email: user.email,
-        },
+        user,
       });
     }
   );

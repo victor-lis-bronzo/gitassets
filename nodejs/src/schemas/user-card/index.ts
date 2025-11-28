@@ -4,6 +4,8 @@ import { cardTemplateId } from "../card-template";
 
 export const userCardId = z.string().cuid();
 
+export type UserCardIdType = z.infer<typeof userCardId>;
+
 export const UserCardSchema = z.object({
   id: userCardId,
   userId: userId, // Assuming userId is a cuid

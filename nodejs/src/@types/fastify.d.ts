@@ -1,3 +1,4 @@
+import { UserWithoutPasswordType } from "@/schemas/user";
 import type {
   FastifyBaseLogger,
   FastifyInstance,
@@ -6,7 +7,6 @@ import type {
   RawServerDefault,
 } from "fastify";
 import type { ZodTypeProvider } from "fastify-type-provider-zod";
-import { JwtPayload } from "jsonwebtoken";
 
 // const app: FastifyInstance<Server<typeof IncomingMessage, typeof ServerResponse>, IncomingMessage, ServerResponse<IncomingMessage>, FastifyBaseLogger, FastifyTypeProviderDefault> & PromiseLike<FastifyInstance<Server<typeof IncomingMessage, typeof ServerResponse>, IncomingMessage, ServerResponse<IncomingMessage>, FastifyBaseLogger, FastifyTypeProviderDefault>> & {
 //     ...;
@@ -24,10 +24,7 @@ export type FastifyTypedInstance = FastifyInstance<
 
 declare module "fastify" {
   interface FastifyRequest {
-    user?: JwtPayload & {
-      id: number;
-      name: string;
-    };
+    user?: UserWithoutPasswordType;
   }
 
   interface RouteShorthandOptions {
