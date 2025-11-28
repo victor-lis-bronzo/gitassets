@@ -12,6 +12,7 @@ export const CardTemplateSchema = z.object({
   createdAt: z.date(),
   updatedAt: z.date(),
   userId: userId,
+  price: z.number().min(0).max(10000),
 });
 
 export type CardTemplateType = z.infer<typeof CardTemplateSchema>;

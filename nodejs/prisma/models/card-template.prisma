@@ -25,5 +25,7 @@ model CardTemplate {
   userId String
   user   User   @relation(fields: [userId], references: [id])
 
+  price Decimal @default(0.0) @db.Decimal(10, 2)
+
   instances UserCard[]
 }
