@@ -22,10 +22,12 @@ import { UsersRoutes } from "./routes/users";
 import { authenticate } from "./middlewares/authenticate";
 import { GuestRoutes } from "./routes/_guest";
 import { CardTemplatesRoutes } from "./routes/card-templates";
+import { UserCardRoutes } from "./routes/user-cards";
 
 export const app = fastify();
 
 const theme = new SwaggerTheme();
+
 const content = theme.getBuffer(SwaggerThemeNameEnum.DARK);
 
 app.register(cors, {
@@ -82,6 +84,7 @@ app.register((app) => {
   app.register(AuthRoutes, { prefix: "/auth" });
   app.register(UsersRoutes, { prefix: "/users" });
   app.register(CardTemplatesRoutes, { prefix: "/card-templates" });
+  app.register(UserCardRoutes, { prefix: "/user-cards" });
 });
 
 app.listen({ port: env.PORT, host: "0.0.0.0" }).then(async () => {

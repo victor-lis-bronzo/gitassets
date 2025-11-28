@@ -25,3 +25,29 @@ export const UpdateUserCardSchema = CreateUserCardSchema.partial();
 export type UserCardType = z.infer<typeof UserCardSchema>;
 export type CreateUserCardType = z.infer<typeof CreateUserCardSchema>;
 export type UpdateUserCardType = z.infer<typeof UpdateUserCardSchema>;
+
+export const UserCardParamsSchema = z.object({
+  id: userCardId,
+});
+
+export const GetUserCardResponseSchema = z.object({
+  userCard: UserCardSchema,
+});
+
+export const GetUserCardsResponseSchema = z.object({
+  userCards: z.array(UserCardSchema),
+});
+
+export const DeleteUserCardResponseSchema = z.object({
+  message: z.string(),
+});
+
+export type UserCardParamsType = z.infer<typeof UserCardParamsSchema>;
+export type GetUserCardResponseType = z.infer<typeof GetUserCardResponseSchema>;
+export type GetUserCardsResponseType = z.infer<
+  typeof GetUserCardsResponseSchema
+>;
+export type DeleteUserCardResponseType = z.infer<
+  typeof DeleteUserCardResponseSchema
+>;
+

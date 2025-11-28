@@ -22,7 +22,7 @@ export async function deleteCardTemplate(app: FastifyTypedInstance) {
     },
     async (request, reply) => {
       const { id } = request.params;
-      const { sub: userId } = request.user!;
+      const { id: userId } = request.user!;
 
       const cardTemplate = await CardTemplateService.findById(id);
 
