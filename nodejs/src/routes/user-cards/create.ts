@@ -2,6 +2,7 @@ import { FastifyTypedInstance } from "@/@types/fastify";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
 import {
   CreateUserCardSchema,
+  CreateUserCardType,
   GetUserCardResponseSchema,
 } from "@/schemas/user-card";
 import { UserCardService } from "@/services/user-card";
@@ -13,7 +14,7 @@ export async function createUserCard(app: FastifyTypedInstance) {
       schema: {
         summary: "Create a new user card",
         tags: ["User Cards"],
-        body: CreateUserCardSchema.omit({ userId: true }),
+        body: CreateUserCardSchema,
         response: {
           201: GetUserCardResponseSchema,
         },
