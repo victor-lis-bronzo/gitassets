@@ -1,7 +1,9 @@
 import { z } from "zod";
 
+export const userId = z.string().cuid();
+
 export const UserSchema = z.object({
-  id: z.string().cuid(),
+  id: userId,
   email: z.string().email(),
   name: z.string().nullable(),
   password: z.string(),
