@@ -5,8 +5,9 @@ import { userCardId } from "./user-card-id";
 
 export const UserCardSchema = z.object({
   id: userCardId,
-  userId: userId, // Assuming userId is a cuid
-  cardId: cardTemplateId, // Assuming cardId is a cuid (referring to CardTemplate id)
+  userId: userId,
+  templateId: cardTemplateId, // New field, replaces cardId
+  data: z.record(z.string(), z.any()), // New field for JSONB
   createdAt: z.date(),
   updatedAt: z.date(),
 });

@@ -684,7 +684,8 @@ export type CardTemplateScalarFieldEnum = (typeof CardTemplateScalarFieldEnum)[k
 export const UserCardScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
-  cardId: 'cardId',
+  templateId: 'templateId',
+  data: 'data',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -718,6 +719,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {

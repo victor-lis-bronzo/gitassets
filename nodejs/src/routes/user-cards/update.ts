@@ -26,15 +26,7 @@ export async function updateUserCard(app: FastifyTypedInstance) {
       const { id } = request.params;
       const { id: userId } = request.user!;
 
-      const userCardFound = await UserCardService.findById(id);
-
-      if (userCardFound.userId !== userId) {
-        throw new NotAuthorizedError(
-          "You are not allowed to update this user card"
-        );
-      }
-
-      const userCard = await UserCardService.update(id, request.body);
+      const userCard = await UserCardService.update(id, userId, request.body);
 
       return reply.status(200).send({
         userCard,

@@ -191,6 +191,7 @@ export type UserWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   cardTemplates?: Prisma.CardTemplateListRelationFilter
+  cards?: Prisma.UserCardListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -201,6 +202,7 @@ export type UserOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   cardTemplates?: Prisma.CardTemplateOrderByRelationAggregateInput
+  cards?: Prisma.UserCardOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -214,6 +216,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   cardTemplates?: Prisma.CardTemplateListRelationFilter
+  cards?: Prisma.UserCardListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -248,6 +251,7 @@ export type UserCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   cardTemplates?: Prisma.CardTemplateCreateNestedManyWithoutUserInput
+  cards?: Prisma.UserCardCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -258,6 +262,7 @@ export type UserUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   cardTemplates?: Prisma.CardTemplateUncheckedCreateNestedManyWithoutUserInput
+  cards?: Prisma.UserCardUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -268,6 +273,7 @@ export type UserUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cardTemplates?: Prisma.CardTemplateUpdateManyWithoutUserNestedInput
+  cards?: Prisma.UserCardUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -278,6 +284,7 @@ export type UserUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cardTemplates?: Prisma.CardTemplateUncheckedUpdateManyWithoutUserNestedInput
+  cards?: Prisma.UserCardUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -353,6 +360,20 @@ export type UserUpdateOneRequiredWithoutCardTemplatesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCardTemplatesInput, Prisma.UserUpdateWithoutCardTemplatesInput>, Prisma.UserUncheckedUpdateWithoutCardTemplatesInput>
 }
 
+export type UserCreateNestedOneWithoutCardsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCardsInput, Prisma.UserUncheckedCreateWithoutCardsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCardsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCardsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCardsInput, Prisma.UserUncheckedCreateWithoutCardsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCardsInput
+  upsert?: Prisma.UserUpsertWithoutCardsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCardsInput, Prisma.UserUpdateWithoutCardsInput>, Prisma.UserUncheckedUpdateWithoutCardsInput>
+}
+
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
@@ -364,6 +385,7 @@ export type UserCreateWithoutCardTemplatesInput = {
   password: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  cards?: Prisma.UserCardCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCardTemplatesInput = {
@@ -373,6 +395,7 @@ export type UserUncheckedCreateWithoutCardTemplatesInput = {
   password: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  cards?: Prisma.UserCardUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCardTemplatesInput = {
@@ -398,6 +421,7 @@ export type UserUpdateWithoutCardTemplatesInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cards?: Prisma.UserCardUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCardTemplatesInput = {
@@ -407,6 +431,63 @@ export type UserUncheckedUpdateWithoutCardTemplatesInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cards?: Prisma.UserCardUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutCardsInput = {
+  id?: string
+  email: string
+  name?: string | null
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  cardTemplates?: Prisma.CardTemplateCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCardsInput = {
+  id?: string
+  email: string
+  name?: string | null
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  cardTemplates?: Prisma.CardTemplateUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCardsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCardsInput, Prisma.UserUncheckedCreateWithoutCardsInput>
+}
+
+export type UserUpsertWithoutCardsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCardsInput, Prisma.UserUncheckedUpdateWithoutCardsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCardsInput, Prisma.UserUncheckedCreateWithoutCardsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCardsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCardsInput, Prisma.UserUncheckedUpdateWithoutCardsInput>
+}
+
+export type UserUpdateWithoutCardsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cardTemplates?: Prisma.CardTemplateUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCardsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cardTemplates?: Prisma.CardTemplateUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -416,10 +497,12 @@ export type UserUncheckedUpdateWithoutCardTemplatesInput = {
 
 export type UserCountOutputType = {
   cardTemplates: number
+  cards: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   cardTemplates?: boolean | UserCountOutputTypeCountCardTemplatesArgs
+  cards?: boolean | UserCountOutputTypeCountCardsArgs
 }
 
 /**
@@ -439,6 +522,13 @@ export type UserCountOutputTypeCountCardTemplatesArgs<ExtArgs extends runtime.Ty
   where?: Prisma.CardTemplateWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCardsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserCardWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -448,6 +538,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdAt?: boolean
   updatedAt?: boolean
   cardTemplates?: boolean | Prisma.User$cardTemplatesArgs<ExtArgs>
+  cards?: boolean | Prisma.User$cardsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -481,6 +572,7 @@ export type UserSelectScalar = {
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "password" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   cardTemplates?: boolean | Prisma.User$cardTemplatesArgs<ExtArgs>
+  cards?: boolean | Prisma.User$cardsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -490,6 +582,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name: "User"
   objects: {
     cardTemplates: Prisma.$CardTemplatePayload<ExtArgs>[]
+    cards: Prisma.$UserCardPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -893,6 +986,7 @@ readonly fields: UserFieldRefs;
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   cardTemplates<T extends Prisma.User$cardTemplatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$cardTemplatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CardTemplatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  cards<T extends Prisma.User$cardsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$cardsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserCardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1337,6 +1431,30 @@ export type User$cardTemplatesArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.CardTemplateScalarFieldEnum | Prisma.CardTemplateScalarFieldEnum[]
+}
+
+/**
+ * User.cards
+ */
+export type User$cardsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserCard
+   */
+  select?: Prisma.UserCardSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserCard
+   */
+  omit?: Prisma.UserCardOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserCardInclude<ExtArgs> | null
+  where?: Prisma.UserCardWhereInput
+  orderBy?: Prisma.UserCardOrderByWithRelationInput | Prisma.UserCardOrderByWithRelationInput[]
+  cursor?: Prisma.UserCardWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserCardScalarFieldEnum | Prisma.UserCardScalarFieldEnum[]
 }
 
 /**

@@ -5,6 +5,7 @@ export const CreateUserCardSchema = UserCardSchema.omit({
   id: true,
   createdAt: true,
   updatedAt: true,
+  userId: true,
 });
 
 export type CreateUserCardType = z.infer<typeof CreateUserCardSchema>;

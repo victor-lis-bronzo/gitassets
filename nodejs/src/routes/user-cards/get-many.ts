@@ -16,7 +16,8 @@ export async function getUserCards(app: FastifyTypedInstance) {
       },
     },
     async (request, reply) => {
-      const userCards = await UserCardService.findMany();
+      const { id: userId } = request.user!;
+      const userCards = await UserCardService.findMany(userId);
 
       return reply.status(200).send({
         userCards,

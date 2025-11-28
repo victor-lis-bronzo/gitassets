@@ -20,10 +20,10 @@ export async function createUserCard(app: FastifyTypedInstance) {
       },
     },
     async (request, reply) => {
-      const userCard = await UserCardService.create({
-        ...request.body,
-        userId: request.user!.id,
-      });
+      const userCard = await UserCardService.create(
+        request.user!.id,
+        request.body
+      );
 
       return reply.status(201).send({
         userCard,

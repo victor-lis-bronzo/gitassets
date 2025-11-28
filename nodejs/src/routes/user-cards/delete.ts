@@ -24,14 +24,7 @@ export async function deleteUserCard(app: FastifyTypedInstance) {
       const { id } = request.params;
       const { id: userId } = request.user!;
 
-      const userCard = await UserCardService.findById(id);
-
-      if (userCard.userId !== userId) {
-        throw new NotAuthorizedError(
-          "You are not allowed to delete this user card"
-        );
-      }
-      await UserCardService.delete(id);
+      await UserCardService.delete(id, userId);
 
       return reply.status(200).send({
         message: "User card deleted successfully",

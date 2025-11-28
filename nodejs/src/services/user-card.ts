@@ -9,20 +9,29 @@ import {
   UpdateUserCardType,
 } from "@/schemas/user-card";
 
+import { UserIdType } from "@/schemas/user";
+
 export class UserCardService {
   static async create(
+    userId: UserIdType,
     data: CreateUserCardType
   ): Promise<UserCardType> {
     const userCard = await prisma.userCard.create({
-      data,
+      data: {
+        ...data,
+        userId,
+      },
     });
 
     return UserCardSchema.parse(userCard);
   }
 
-  static async findById(id: UserCardIdType): Promise<UserCardType> {
+  static async findById(
+    id: UserCardIdType,
+    userId: UserIdType
+  ): Promise<UserCardType> {
     const userCard = await prisma.userCard.findUnique({
-      where: { id },
+      where: { id, userId },
     });
 
     if (!userCard) {
@@ -32,30 +41,33 @@ export class UserCardService {
     return UserCardSchema.parse(userCard);
   }
 
-  static async findMany(): Promise<UserCardType[]> {
-    const userCards = await prisma.userCard.findMany();
+  static async findMany(userId: UserIdType): Promise<UserCardType[]> {
+    const userCards = await prisma.userCard.findMany({
+      where: { userId },
+    });
     return z.array(UserCardSchema).parse(userCards);
   }
 
   static async update(
     id: string,
+    userId: UserIdType,
     data: UpdateUserCardType
   ): Promise<UserCardType> {
-    await UserCardService.findById(id);
+    await UserCardService.findById(id, userId);
 
     const userCard = await prisma.userCard.update({
-      where: { id },
+      where: { id, userId },
       data,
     });
 
     return UserCardSchema.parse(userCard);
   }
 
-  static async delete(id: string): Promise<void> {
-    await UserCardService.findById(id);
+  static async delete(id: string, userId: UserIdType): Promise<void> {
+    await UserCardService.findById(id, userId);
 
     await prisma.userCard.delete({
-      where: { id },
+      where: { id, userId },
     });
   }
 }
