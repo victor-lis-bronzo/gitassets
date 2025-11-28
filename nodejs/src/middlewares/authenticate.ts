@@ -1,13 +1,10 @@
-import { OperatorRoleType } from "@packages/schemas/_global/operator_types";
 import { FastifyReply, FastifyRequest } from "fastify";
-import jwt from "jsonwebtoken"; // Use a biblioteca padrão 'jsonwebtoken'
+import jwt from "jsonwebtoken";
+import { UserService } from "@/services/user";
+import { UserIdType } from "@/schemas/user";
 
 type PayloadResponse = {
-  user: {
-    id: number;
-    name: string;
-    type: OperatorRoleType;
-  };
+  id: UserIdType;
   iat: number;
   exp: number;
 };
@@ -18,8 +15,6 @@ export async function authenticate(
 ) {
   try {
     const authHeader = request.headers.authorization;
-
-    // console.log("🔍 Cabeçalho de autorização recebido:", authHeader);
 
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
       return reply
@@ -34,9 +29,13 @@ export async function authenticate(
       process.env.JWT_SECRET as string
     ) as PayloadResponse;
 
-    // console.log("✅ Token da API validado com sucesso:", payload);
+    const user = await UserService.findById(payload.id as UserIdType);
 
-    request.user = payload.user;
+    if (!user || !user.id || user.name) {
+      return reply.status(401).send({ error: "Usuário não encontrado" });
+    }
+
+    request.user = user;
   } catch (error) {
     console.error("❌ Erro na validação do token da API:", error);
     return reply.status(401).send({ error: "Token inválido ou expirado" });
