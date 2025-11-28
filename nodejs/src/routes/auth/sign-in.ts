@@ -1,5 +1,4 @@
 import { InvalidCredentials } from "@/errors/invalid-credentials";
-// import { SignInSchema } from "@packages/schemas/auth/sign-in";
 import { AuthService } from "@/services/auth";
 
 import { FastifyTypedInstance } from "@/@types/fastify";
@@ -13,7 +12,10 @@ export function signIn(app: FastifyTypedInstance) {
       schema: {
         summary: "Sign in an user",
         tags: ["Auth"],
-        // body: SignInSchema,
+        body: z.object({
+          email: z.string().email(),
+          password: z.string(),
+        }),
         response: {
           200: z.object({
             token: z.string(),
@@ -22,20 +24,14 @@ export function signIn(app: FastifyTypedInstance) {
       },
     },
     async (request, reply) => {
-      const { credential, password } = request.body as any;
+      const { email, password } = request.body;
 
-      // const token = await AuthService.loginInStarCondomine({
-      //   username: credential,
-      //   password,
-      // });
+      const user = await AuthService.signIn({
+        email,
+        password,
+      });
 
-      // if (!token) {
-      //   throw new InvalidCredentials();
-      // }
-
-      // console.log("🔑 Token gerado:", token);
-
-      const token = "token"
+      const token = AuthService.generateToken(user);
 
       reply.header("Authorization", `Bearer ${token}`).send({
         token,
