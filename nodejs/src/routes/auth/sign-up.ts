@@ -4,6 +4,7 @@ import { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
 import bcrypt from "bcrypt";
 import { NotAuthorizedError } from "@/errors/not-authorized";
+import { SignUpResponseSchema, SignUpSchema } from "../../schemas/auth/sign-up";
 
 export async function signUp(app: FastifyTypedInstance) {
   app.withTypeProvider<ZodTypeProvider>().post(
@@ -12,19 +13,9 @@ export async function signUp(app: FastifyTypedInstance) {
       schema: {
         summary: "Create a new user",
         tags: ["Auth"],
-        body: z.object({
-          name: z.string().optional(),
-          email: z.string().email(),
-          password: z.string().min(6),
-        }),
+        body: SignUpSchema,
         response: {
-          201: z.object({
-            user: z.object({
-              id: z.string(),
-              name: z.string().nullable(),
-              email: z.string().email(),
-            }),
-          }),
+          201: SignUpResponseSchema,
         },
       },
     },

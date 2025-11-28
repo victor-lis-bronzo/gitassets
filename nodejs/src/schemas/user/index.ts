@@ -10,3 +10,7 @@ export const UserSchema = z.object({
 });
 
 export type UserType = z.infer<typeof UserSchema>;
+
+export const UserWithoutPasswordSchema = UserSchema.omit({ password: true });
+
+export type UserWithoutPasswordType = z.infer<typeof UserWithoutPasswordSchema>;
