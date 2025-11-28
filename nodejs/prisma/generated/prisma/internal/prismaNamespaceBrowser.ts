@@ -80,7 +80,8 @@ export const CardTemplateScalarFieldEnum = {
   fields: 'fields',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  userId: 'userId'
+  userId: 'userId',
+  price: 'price'
 } as const
 
 export type CardTemplateScalarFieldEnum = (typeof CardTemplateScalarFieldEnum)[keyof typeof CardTemplateScalarFieldEnum]

@@ -78,10 +78,10 @@ app.setSerializerCompiler(serializerCompiler);
 app.addHook("preHandler", printRequestData);
 
 app.register(GuestRoutes);
+app.register(AuthRoutes, { prefix: "/auth" });
 
 app.register((app) => {
   app.addHook("onRequest", authenticate);
-  app.register(AuthRoutes, { prefix: "/auth" });
   app.register(UsersRoutes, { prefix: "/users" });
   app.register(CardTemplatesRoutes, { prefix: "/card-templates" });
   app.register(UserCardRoutes, { prefix: "/user-cards" });
