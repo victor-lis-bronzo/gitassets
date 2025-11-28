@@ -2,7 +2,6 @@ import { prisma } from "@/lib/prisma";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { env } from "@/config/env";
-import { User } from "@prisma/client";
 import { InvalidCredentials } from "@/errors/invalid-credentials";
 
 export class AuthService {
@@ -24,7 +23,7 @@ export class AuthService {
     return user;
   }
 
-  static generateToken(user: User) {
+  static generateToken(user: any) {
     const token = jwt.sign({ id: user.id }, env.JWT_SECRET, {
       expiresIn: "7d",
     });
