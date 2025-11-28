@@ -21,6 +21,7 @@ import { UsersRoutes } from "./routes/users";
 
 import { authenticate } from "./middlewares/authenticate";
 import { GuestRoutes } from "./routes/_guest";
+import { CardTemplatesRoutes } from "./routes/card-templates";
 
 export const app = fastify();
 
@@ -80,6 +81,7 @@ app.register((app) => {
   app.addHook("onRequest", authenticate);
   app.register(AuthRoutes, { prefix: "/auth" });
   app.register(UsersRoutes, { prefix: "/users" });
+  app.register(CardTemplatesRoutes, { prefix: "/card-templates" });
 });
 
 app.listen({ port: env.PORT, host: "0.0.0.0" }).then(async () => {

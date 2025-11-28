@@ -1,0 +1,14 @@
+import { FastifyTypedInstance } from "@/@types/fastify";
+import { createCardTemplate } from "./create";
+import { getCardTemplates } from "./get-many";
+import { getCardTemplate } from "./get-one";
+import { updateCardTemplate } from "./update";
+import { deleteCardTemplate } from "./delete";
+
+export async function CardTemplatesRoutes(app: FastifyTypedInstance) {
+  app.register(createCardTemplate);
+  app.register(getCardTemplates);
+  app.register(getCardTemplate);
+  app.register(updateCardTemplate);
+  app.register(deleteCardTemplate);
+}
