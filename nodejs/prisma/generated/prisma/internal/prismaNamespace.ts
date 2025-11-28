@@ -674,7 +674,8 @@ export const CardTemplateScalarFieldEnum = {
   svgContent: 'svgContent',
   fields: 'fields',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  userId: 'userId'
 } as const
 
 export type CardTemplateScalarFieldEnum = (typeof CardTemplateScalarFieldEnum)[keyof typeof CardTemplateScalarFieldEnum]

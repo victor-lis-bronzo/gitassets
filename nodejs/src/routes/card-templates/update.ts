@@ -24,7 +24,7 @@ export async function updateCardTemplate(app: FastifyTypedInstance) {
     },
     async (request, reply) => {
       const { id } = request.params;
-      const { sub: userId } = request.user!;
+      const { id: userId } = request.user!;
 
       const cardTemplateFound = await CardTemplateService.findById(id);
 

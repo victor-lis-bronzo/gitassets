@@ -8,9 +8,12 @@ import {
   CreateCardTemplateType,
   UpdateCardTemplateType,
 } from "@/schemas/card-template";
+import { UserIdType } from "@/schemas/user";
 
 export class CardTemplateService {
-  static async create(data: CreateCardTemplateType): Promise<CardTemplateType> {
+  static async create(
+    data: CreateCardTemplateType & { userId: UserIdType }
+  ): Promise<CardTemplateType> {
     const cardTemplate = await prisma.cardTemplate.create({
       data,
     });

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { userId } from "../user";
 
 export const CardVisibilitySchema = z.enum(["PRIVATE", "PUBLIC"]);
 
@@ -14,12 +15,14 @@ export const CardTemplateSchema = z.object({
   fields: z.record(z.any(), z.any()).optional(),
   createdAt: z.date(),
   updatedAt: z.date(),
+  userId: userId,
 });
 
 export const CreateCardTemplateSchema = CardTemplateSchema.omit({
   id: true,
   createdAt: true,
   updatedAt: true,
+  userId: true, // Omit userId from creation schema
 });
 
 export const UpdateCardTemplateSchema = CreateCardTemplateSchema.partial();
