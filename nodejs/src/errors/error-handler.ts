@@ -14,7 +14,7 @@ export const errorHandler: FastifyErrorHandler = (error, request, reply) => {
       message: "Invalid Input",
       errors: error.flatten().fieldErrors,
       details: {
-        issues: error.validation,
+        issues: error,
         method: request.method,
         url: request.url,
       },
@@ -65,10 +65,11 @@ export const errorHandler: FastifyErrorHandler = (error, request, reply) => {
     });
   }
 
+  console.log("Unhandled error:", error);
   return reply.status(500).send({
     message: "Internal Server Error",
     details: {
-      issues: error.validation,
+      // issues: error,
       method: request.method,
       url: request.url,
     },
