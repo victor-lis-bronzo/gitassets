@@ -34,7 +34,7 @@ The project is structured as a typical Node.js application with a strong focus o
 - Node.js and pnpm
 - Docker
 
-### Setup
+<!-- ### Setup
 
 1.  Install dependencies for the Node.js application:
 
@@ -59,7 +59,7 @@ The project is structured as a typical Node.js application with a strong focus o
 2.  Run the Node.js application in development mode:
     ```bash
     pnpm run dev
-    ```
+    ``` -->
 
 The application will be available at `http://localhost:3000`.
 Swagger API documentation is available at `http://localhost:3000/`.
@@ -67,13 +67,14 @@ Swagger API documentation is available at `http://localhost:3000/`.
 ### Key Scripts
 
 - `pnpm run dev`: Start the application in development mode with watch.
-- `pnpm run build`: Build the application for production.
+- `pnpm run build`: Build the application for production. 
 - `pnpm run start`: Start the application in production mode.
 - `pnpm run docker-compose`: Start the PostgreSQL database using Docker.
 - `pnpm run generate`: Generate the Prisma client.
 - `pnpm run migrate`: Create and apply a new database migration.
 - `pnpm run studio`: Open the Prisma Studio to view and edit data.
 - `pnpm run seed`: Seed the database with initial data.
+Obs: Only the developer should run these commands; the AI does not need to execute them.
 
 ## Development Conventions
 

@@ -5,6 +5,7 @@ import {
   GetCardTemplateResponseSchema,
 } from "@/schemas/card-template";
 import { CardTemplateService } from "@/services/card-template";
+import { UserCardService } from "@/services/user-card";
 
 export async function createCardTemplate(app: FastifyTypedInstance) {
   app.withTypeProvider<ZodTypeProvider>().post(
@@ -23,6 +24,11 @@ export async function createCardTemplate(app: FastifyTypedInstance) {
       const cardTemplate = await CardTemplateService.create({
         ...request.body,
         userId: request.user!.id,
+      });
+
+      await UserCardService.create({
+        userId: request.user!.id,
+        cardId: cardTemplate.id,
       });
 
       return reply.status(201).send({
