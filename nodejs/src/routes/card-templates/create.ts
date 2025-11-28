@@ -26,10 +26,13 @@ export async function createCardTemplate(app: FastifyTypedInstance) {
         userId: request.user!.id,
       });
 
-      await UserCardService.create({
-        userId: request.user!.id,
-        cardId: cardTemplate.id,
-      });
+      await UserCardService.create(
+        request.user!.id,
+        {
+          templateId: cardTemplate.id,
+          data: {},
+        }
+      );
 
       return reply.status(201).send({
         cardTemplate,
