@@ -77,7 +77,7 @@ app.setSerializerCompiler(serializerCompiler);
 
 app.addHook("preHandler", printRequestData);
 
-app.register(GuestRoutes, { prefix: "/guest" });
+app.register(GuestRoutes);
 
 app.register((app) => {
   app.addHook("onRequest", authenticate);

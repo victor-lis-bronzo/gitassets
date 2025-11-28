@@ -1,8 +1,6 @@
 import { FastifyTypedInstance } from "@/@types/fastify";
-import { getDeliveryByCode } from "./delivery/get-by-code";
-import { updateDeliveryState } from "./delivery/update-state";
+import { getCardSvgGuest } from "./get-card-svg";
 
 export async function GuestRoutes(app: FastifyTypedInstance) {
-  // app.register(getDeliveryByCode, { prefix: "/deliveries" });
-  // app.register(updateDeliveryState, { prefix: "/deliveries"})
+  app.register(getCardSvgGuest);
 }

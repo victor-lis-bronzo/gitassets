@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { NotFoundError } from "@/errors/not-found";
+import { NotAuthorizedError } from "@/errors/not-authorized";
 import {
   UserCardIdType,
   UserCardSchema,
@@ -69,5 +70,25 @@ export class UserCardService {
     await prisma.userCard.delete({
       where: { id, userId },
     });
+  }
+
+  static async getGuestCardSvgData(userCardId: UserCardIdType): Promise<{ svgContent: string; data: Record<string, any> }> {
+    const userCard = await prisma.userCard.findUnique({
+      where: { id: userCardId },
+      include: {
+        template: true, // Eager load the CardTemplate
+      },
+    });
+
+    if (!userCard) {
+      throw new NotFoundError("User card not found");
+    }
+    
+    const cardData = userCard.data as Record<string, any>; 
+
+    return {
+      svgContent: userCard.template.svgContent,
+      data: cardData,
+    };
   }
 }
