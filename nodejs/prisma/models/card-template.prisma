@@ -28,4 +28,5 @@ model CardTemplate {
   price Float @default(0)
 
   instances UserCard[]
+  payments  Payment[]
 }

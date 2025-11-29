@@ -1,0 +1,16 @@
+model Payment {
+  id             String @id @default(cuid())
+
+  cardTemplateId String
+  cardTemplate CardTemplate @relation(fields: [cardTemplateId], references: [id])
+
+  userId       String
+  user   User  @relation(fields: [userId], references: [id])
+
+  status           PaymentStatus @default(PENDING)
+
+  paymentGatewayId String?       @unique
+  
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+}

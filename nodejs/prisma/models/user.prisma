@@ -8,4 +8,5 @@ model User {
 
   cardTemplates CardTemplate[]
   cards         UserCard[]
+  payments      Payment[]
 }
