@@ -1,4 +1,4 @@
-import { FastifyTypedInstance } from "@/types/fastify";
+import { FastifyTypedInstance } from "@/@types/fastify";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
 

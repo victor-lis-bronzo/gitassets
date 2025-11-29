@@ -1,6 +1,6 @@
+import { FastifyTypedInstance } from "@/@types/fastify";
 import { CreatePreferenceSchema } from "@/schemas/mercado-pago/preference/create";
 import { MercadoPagoService } from "@/services/mercado-pago-service";
-import { FastifyTypedInstance } from "@/types/fastify";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
 
