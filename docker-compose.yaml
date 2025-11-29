@@ -1,11 +1,7 @@
-networks:
-  gitcards-network:
-    driver: bridge
-
 services:
   db:
     image: bitnami/postgresql:latest
-    container_name: postgres_db
+    container_name: gitcards_postgres_db
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
@@ -34,9 +30,10 @@ services:
       - db
     networks:
       - gitcards-network
+
   nginx:
     image: nginx
-    container_name: nginx
+    container_name: gitcards_nginx
     restart: unless-stopped
     ports:
       - "80:80"
@@ -51,6 +48,11 @@ services:
     command: >
       /bin/sh -c "envsubst '$$GITCARDS_API_DOMAIN' < /etc/nginx/templates/nginx.conf.template > /etc/nginx/conf.d/default.conf
       && nginx -g 'daemon off;'"
+
 volumes:
   db-data:
     driver: local
+
+networks:
+  gitcards-network:
+    driver: bridge
