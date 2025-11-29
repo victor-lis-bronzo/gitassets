@@ -10,8 +10,10 @@ import { InvalidSignature } from "@/errors/invalid-signature";
 export class MercadoPagoService {
   static async createPayment({
     paymentData,
+    external_reference,
   }: {
     paymentData: CreatePreferenceType;
+    external_reference?: string;
   }): Promise<{ preference_id: string; payment_url: string }> {
     const preference = await mpPreference.create({
       body: {
@@ -23,17 +25,10 @@ export class MercadoPagoService {
             quantity: paymentData.quantity,
           },
         ],
+        external_reference,
         // payment_methods: {
-        //   excluded_payment_types: [
-        //     { id: "credit_card" }, // Exclui cartão de crédito
-        //     { id: "debit_card" }, // Exclui cartão de débito
-        //     { id: "ticket" }, // Exclui boleto
-        //   ],
-        //   installments: 1,
+        //   default_payment_method_id: "pix",
         // },
-        payment_methods: {
-          default_payment_method_id: "pix",
-        },
         back_urls: {
           success: `/payment/success`,
           failure: `/payment/failure`,
@@ -64,19 +59,15 @@ export class MercadoPagoService {
     }
   }
 
-  static async getPaymentStatus({
+  static async getPayment({
     payment_id,
-  }: Pick<GetPaymentType, "payment_id">): Promise<{
-    status: "approved" | "pending" | "rejected";
-  }> {
+  }: Pick<GetPaymentType, "payment_id">): Promise<any> {
     try {
       const payment = await mpPayment.get({ id: payment_id });
       console.log(
         `[Webhook] [Payment ID: ${payment.id}] [Status: ${payment.status}]`
       );
-      return {
-        status: payment.status as "approved" | "pending" | "rejected",
-      };
+      return payment;
     } catch {
       throw new NotFoundError();
     }

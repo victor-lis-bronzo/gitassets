@@ -4,6 +4,7 @@ import { getCardTemplates } from "./get-many";
 import { getCardTemplate } from "./get-one";
 import { updateCardTemplate } from "./update";
 import { deleteCardTemplate } from "./delete";
+import { buyCardTemplate } from "./buy";
 
 export async function CardTemplatesRoutes(app: FastifyTypedInstance) {
   app.register(createCardTemplate);
@@ -11,4 +12,5 @@ export async function CardTemplatesRoutes(app: FastifyTypedInstance) {
   app.register(getCardTemplate);
   app.register(updateCardTemplate);
   app.register(deleteCardTemplate);
+  app.register(buyCardTemplate);
 }
