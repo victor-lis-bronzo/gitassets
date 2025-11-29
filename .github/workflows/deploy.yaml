@@ -1,0 +1,38 @@
+name: Deploy
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: "Production"
+
+    steps:
+      - name: Configure SSH Agent
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Add host to known_hosts
+        run: |
+          if [ -z "${{ secrets.REMOTE_HOST }}" ]; then
+            echo "ERROR: secrets.REMOTE_HOST is not defined" >&2
+            exit 1
+          fi
+          ssh-keyscan -H "${{ secrets.REMOTE_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Deploy to server
+        run: |
+          ssh root@${{ secrets.REMOTE_HOST }} << 'EOF'
+            if [ -z "${{ secrets.REMOTE_PROJECT_PATH }}" ]; then
+              echo "ERROR: secrets.REMOTE_PROJECT_PATH is not defined" >&2
+              exit 1
+            fi
+            cd ${{ secrets.REMOTE_PROJECT_PATH }}
+            git pull
+            docker compose up -d --build
+          EOF
