@@ -48,6 +48,21 @@ export class PaymentService {
     return z.array(PaymentSchema).parse(payments);
   }
 
+  static async update(
+    id: PaymentIdType,
+    userId: UserIdType,
+    data: Partial<UpdatePaymentType>
+  ): Promise<PaymentType> {
+    await PaymentService.findById(id, userId);
+
+    const payment = await prisma.payment.update({
+      where: { id, userId },
+      data,
+    });
+
+    return PaymentSchema.parse(payment);
+  }
+
   static async updateStatus(
     paymentGatewayId: string,
     data: UpdatePaymentType

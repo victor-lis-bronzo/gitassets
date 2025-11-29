@@ -5,7 +5,6 @@ import { MercadoPagoService } from "@/services/mercado-pago-service";
 import { z } from "zod";
 import { NotFoundError } from "@/errors/not-found";
 import { CardTemplateService } from "@/services/card-template";
-import { authenticate } from "@/middlewares/authenticate";
 import { PaymentService } from "@/services";
 
 export async function buyCardTemplate(app: FastifyTypedInstance) {
@@ -19,7 +18,6 @@ export async function buyCardTemplate(app: FastifyTypedInstance) {
         response: {
           201: z.object({
             message: z.string(),
-            preference_id: z.string(),
             payment_url: z.string(),
           }),
         },
@@ -37,6 +35,11 @@ export async function buyCardTemplate(app: FastifyTypedInstance) {
         throw new NotFoundError("Card template not found");
       }
 
+      const payment = await PaymentService.create(userId, {
+        cardTemplateId: cardTemplate.id,
+        amount: cardTemplate.price || 0,
+      });
+
       const { preference_id, payment_url } =
         await MercadoPagoService.createPayment({
           paymentData: {
@@ -45,18 +48,17 @@ export async function buyCardTemplate(app: FastifyTypedInstance) {
             quantity: 1,
             unit_price: cardTemplate.price || 0,
           },
-          external_reference: JSON.stringify({ userId, cardTemplateId }),
+          external_reference: payment.id,
         });
 
       await PaymentService.create(userId, {
-        paymentGatewayId: preference_id,
         cardTemplateId: cardTemplate.id,
         amount: cardTemplate.price || 0,
+        paymentGatewayId: preference_id,
       });
 
       return reply.status(201).send({
         message: "Preference created successfully",
-        preference_id,
         payment_url,
       });
     }

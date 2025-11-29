@@ -6,8 +6,10 @@ import {
 } from "@/schemas/mercado-pago/payment/webhook";
 import { MercadoPagoService } from "@/services/mercado-pago-service";
 import { UserCardService } from "@/services/user-card";
+import { PaymentService } from "@/services/payment";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
+import { PaymentStatusSchema } from "@/schemas/payment";
 
 export function paymentWebhook(app: FastifyTypedInstance) {
   app.withTypeProvider<ZodTypeProvider>().post(
@@ -45,23 +47,25 @@ export function paymentWebhook(app: FastifyTypedInstance) {
 
       if (!isValid) throw new NotAuthorizedError("Invalid signature");
 
-      const payment = await MercadoPagoService.getPayment({
+      const mpPayment = await MercadoPagoService.getPayment({
         payment_id,
       });
 
-      if (payment.status === "approved") {
-        const { external_reference } = payment;
+      const preferenceId = mpPayment.order.id;
 
-        if (external_reference) {
-          const { userId, cardTemplateId } = JSON.parse(external_reference);
+      const paymentStatus = PaymentStatusSchema.parse(
+        mpPayment.status.toUpperCase()
+      );
 
-          if (userId && cardTemplateId) {
-            await UserCardService.create(userId, {
-              templateId: cardTemplateId,
-              data: {},
-            });
-          }
-        }
+      const internalPayment = await PaymentService.updateStatus(preferenceId, {
+        status: paymentStatus,
+      });
+
+      if (paymentStatus === "APPROVED") {
+        await UserCardService.create(internalPayment.userId, {
+          templateId: internalPayment.cardTemplateId,
+          data: {},
+        });
       }
 
       return reply.status(200).send({
