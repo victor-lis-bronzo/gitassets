@@ -15,3 +15,13 @@ export const CardVisibility = {
 } as const
 
 export type CardVisibility = (typeof CardVisibility)[keyof typeof CardVisibility]
+
+
+export const PaymentStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]

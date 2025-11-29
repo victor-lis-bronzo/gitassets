@@ -6,6 +6,7 @@ import { z } from "zod";
 import { NotFoundError } from "@/errors/not-found";
 import { CardTemplateService } from "@/services/card-template";
 import { authenticate } from "@/middlewares/authenticate";
+import { PaymentService } from "@/services";
 
 export async function buyCardTemplate(app: FastifyTypedInstance) {
   app.withTypeProvider<ZodTypeProvider>().post(
@@ -46,6 +47,12 @@ export async function buyCardTemplate(app: FastifyTypedInstance) {
           },
           external_reference: JSON.stringify({ userId, cardTemplateId }),
         });
+
+      await PaymentService.create(userId, {
+        paymentGatewayId: preference_id,
+        cardTemplateId: cardTemplate.id,
+        amount: cardTemplate.price || 0,
+      });
 
       return reply.status(201).send({
         message: "Preference created successfully",
