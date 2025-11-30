@@ -16,8 +16,8 @@ RUN pnpm install --prod
 # Copie o restante dos arquivos da aplicação
 COPY . .
 
-ARG DATABASE_URL
-ENV DATABASE_URL=$DATABASE_URL
+# ARG DATABASE_URL
+ENV DATABASE_URL="postgresql://build:build@localhost:5432/build_db"
 
 # Gere o Prisma Client
 RUN pnpm run generate
