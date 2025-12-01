@@ -53,6 +53,9 @@ importers:
       input:
         specifier: ^1.0.1
         version: 1.0.1
+      jwt-decode:
+        specifier: ^4.0.0
+        version: 4.0.0
       lucide:
         specifier: ^0.555.0
         version: 0.555.0
@@ -1134,6 +1137,10 @@ packages:
 
   jose@4.15.9:
     resolution: {integrity: sha512-1vUQX+IdDMVPj4k8kOxgUqlcK518yluMuGZwqlr44FS1ppZB/5GWh4rZG89erpOBOJjU/OBsnCVFfapsRz6nEA==}
+
+  jwt-decode@4.0.0:
+    resolution: {integrity: sha512-+KJGIyHgkGuIq3IEBNftfhW/LfWhXUIY6OmyVWjliu5KH1y0fw7VQ8YndE2O4qZdMSd9SqbnC8GOcZEy0Om7sA==}
+    engines: {node: '>=18'}
 
   kilt@1.1.1:
     resolution: {integrity: sha512-j6qVf+w10bxAvgCDyLx6tfza3lpPmjFMkg0HcVvWIvCL4CQ1VMeN6VNWhKDBGTeqc1iBz3pHPbgVfGeQNYQuoQ==}
@@ -2543,6 +2550,8 @@ snapshots:
       topo: 1.1.0
 
   jose@4.15.9: {}
+
+  jwt-decode@4.0.0: {}
 
   kilt@1.1.1:
     dependencies:
