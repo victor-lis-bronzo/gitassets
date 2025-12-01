@@ -36,6 +36,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { getServerSession } from "next-auth";
+import { nextAuthOptions } from "./api/auth/[...nextauth]/auth";
 
 // ----------------------------------------------------------------------
 // TYPES & MOCK DATA (Alinhados com models/schema.prisma)
@@ -160,7 +162,9 @@ const categories = [
 // COMPONENT
 // ----------------------------------------------------------------------
 
-export default function Home() {
+export default async function Home() {
+  const session = await getServerSession(nextAuthOptions)
+  console.log('Session on Home Page:', session);
   return (
     <div className="min-h-screen bg-[#0B1121] text-gray-100 font-sans selection:bg-blue-500/30 flex flex-col">
       {/* 1. Header/Navigation */}

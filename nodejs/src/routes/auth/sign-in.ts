@@ -29,8 +29,11 @@ export function signIn(app: FastifyTypedInstance) {
 
       const token = AuthService.generateToken(user);
 
+      const { password: _, ...userWithoutPassword } = user;
+
       reply.header("Authorization", `Bearer ${token}`).send({
         token,
+        user: userWithoutPassword,
       });
     }
   );

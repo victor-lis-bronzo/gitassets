@@ -12,11 +12,7 @@ export const nextAuthOptions: NextAuthOptions = {
       },
       async authorize(credentials, req) {
         try {
-          // console.log("[NextAuth] authorize credentials", credentials);
-          // console.log("[NextAuth] .process.env.API_URL", process.env.API_URL);
-
           const signInUrl = `${process.env.API_URL}/auth/sign-in`;
-          // console.log("[NextAuth] fetch url", signInUrl);
 
           const response = await fetch(signInUrl, {
             method: "POST",
@@ -24,34 +20,22 @@ export const nextAuthOptions: NextAuthOptions = {
               "Content-Type": "application/json",
             },
             body: JSON.stringify(credentials),
-          })
-            .then((res) => {
-              console.log("[NextAuth] authorize response status", res.status);
-              return res;
-            })
-            .catch((error) => {
-              console.error("[NextAuth] authorize fetch error", error);
-              return null;
-            });
-
-          if (!response) {
-            console.error("[NextAuth] authorize fetch failed");
-            return null;
-          }
+          });
 
           if (!response.ok) {
             console.error("[NextAuth] authorize error", response.statusText);
             return null;
           }
 
-          const user = await response.json();
+          const backendResponse = await response.json();
+          console.log("Backend response:", backendResponse);
 
-          // console.log("[NextAuth] authorize response", user);
-
-          if (user) {
+          if (backendResponse && backendResponse.token && backendResponse.user) {
             return {
-              ...user,
-              sessionVersion: user.sessionVersion,
+              id: backendResponse.user.id,
+              name: backendResponse.user.name,
+              email: backendResponse.user.email,
+              token: backendResponse.token,
             };
           }
 
@@ -73,30 +57,24 @@ export const nextAuthOptions: NextAuthOptions = {
   callbacks: {
     async jwt({ token, user }: any) {
       if (user) {
-        // Na primeira vez (login), salvamos os dados do 'authorize' no token do NextAuth
         token.accessToken = user.token;
+        token.user = {
+          id: user.id,
+          name: user.name,
+          email: user.email,
+        };
       }
       return token;
     },
     async session({ session, token }: any) {
-      // O 'token.accessToken' é a nossa fonte segura de dados, vinda do backend.
+      if (token.user) {
+        session.user.id = token.user.id;
+        session.user.name = token.user.name;
+        session.user.email = token.user.email;
+      }
       if (token.accessToken) {
-        // Decodificamos o token do backend para obter o payload.
-        const decodedToken = jwtDecode<{
-          user: { id: string; name: string; email: string };
-        }>(token.accessToken);
-
-        // Montamos o objeto 'user' da sessão com o formato desejado.
-        session.user = {
-          id: decodedToken.user.id,
-          name: decodedToken.user.name,
-          email: decodedToken.user.email,
-        };
-
-        // Também passamos o token de acesso para o front-end.
         session.accessToken = token.accessToken;
       }
-
       return session;
     },
   },
