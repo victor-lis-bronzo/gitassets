@@ -1,7 +1,7 @@
 services:
   db:
-    image: bitnami/postgresql:latest
     container_name: gitcards_postgres_db
+    image: bitnami/postgresql:latest
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
@@ -15,10 +15,10 @@ services:
       - gitcards-network
     
   api:
+    container_name: gitcards_api
     build:
       context: ./nodejs
       dockerfile: Dockerfile
-    container_name: gitcards_api
     restart: unless-stopped
     environment:
       - DATABASE_URL=${DATABASE_URL}
@@ -35,8 +35,8 @@ services:
       - gitcards-network
 
   nginx:
-    image: nginx
     container_name: gitcards_nginx
+    image: nginx
     restart: unless-stopped
     ports:
       - "80:80"
@@ -53,8 +53,8 @@ services:
       && nginx -g 'daemon off;'"
 
   certbot:
+    container_name: gitcards_certbot
     image: certbot/certbot
-    container_name: certbot
     volumes:
       - ./certbot/conf:/etc/letsencrypt
       - ./certbot/www:/var/www/certbot
