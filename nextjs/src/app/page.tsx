@@ -193,12 +193,6 @@ export default function Home() {
             >
               Customizer
             </Button>
-            <Button
-              variant="ghost"
-              className="text-gray-300 hover:text-white hover:bg-gray-800/50"
-            >
-              Sell Assets
-            </Button>
           </nav>
 
           {/* Actions */}
@@ -248,13 +242,13 @@ export default function Home() {
           <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-purple-600/5 rounded-full blur-[100px] -z-10 pointer-events-none" />
 
           <div className="container mx-auto px-6 text-center">
-            <Badge
+            {/* <Badge
               variant="secondary"
               className="mb-8 py-1.5 px-4 bg-blue-500/10 border-blue-500/20 text-blue-400 hover:bg-blue-500/20 transition-colors uppercase tracking-wider font-semibold"
             >
               <Star className="w-3 h-3 fill-current mr-2" /> New Collection v2.0
               Released
-            </Badge>
+            </Badge> */}
 
             <h2 className="text-5xl md:text-7xl font-bold text-white leading-tight mb-6 tracking-tight">
               Elevate Your{" "}
@@ -277,13 +271,13 @@ export default function Home() {
               >
                 Explore Assets <ChevronRight className="w-4 h-4 ml-2" />
               </Button>
-              <Button
+              {/* <Button
                 size="lg"
                 variant="outline"
                 className="border-gray-700 text-gray-300 hover:bg-gray-800 hover:text-white rounded-full px-8 py-6 text-base"
               >
                 <Github className="w-5 h-5 mr-2" /> View on GitHub
-              </Button>
+              </Button> */}
             </div>
 
             {/* Abstract Preview Mockup */}
@@ -420,14 +414,14 @@ export default function Home() {
                       <h4 className="text-lg font-semibold text-white group-hover:text-blue-400 transition-colors cursor-pointer truncate pr-2">
                         {asset.name}
                       </h4>
-                      <div className="flex items-center gap-1 bg-gray-800 px-1.5 py-0.5 rounded text-xs text-yellow-500 flex-shrink-0">
+                      {/* <div className="flex items-center gap-1 bg-gray-800 px-1.5 py-0.5 rounded text-xs text-yellow-500 flex-shrink-0">
                         <Star className="w-3 h-3 fill-current" />
                         <span>{asset.metadata.rating}</span>
-                      </div>
+                      </div> */}
                     </div>
 
                     <p className="text-xs text-gray-500 mb-4">
-                      {asset.metadata.reviews} sales • By {asset.user.name}
+                      By {asset.user.name}
                     </p>
                   </CardContent>
 
@@ -439,13 +433,13 @@ export default function Home() {
                       }).format(asset.price)}
                     </span>
                     <div className="flex-1"></div>
-                    <Button
+                    {/* <Button
                       variant="outline"
                       size="sm"
                       className="border-gray-700 text-gray-300 hover:bg-gray-800 hover:text-white"
                     >
                       Edit
-                    </Button>
+                    </Button> */}
                     <Button
                       size="sm"
                       className="bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-900/20"
