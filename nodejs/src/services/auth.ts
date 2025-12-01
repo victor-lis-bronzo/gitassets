@@ -26,9 +26,20 @@ export class AuthService {
   }
 
   static generateToken(user: UserWithoutPasswordType) {
-    const token = jwt.sign({ id: user.id }, env.JWT_SECRET, {
-      expiresIn: "7d",
-    });
+    const token = jwt.sign(
+      {
+        user: {
+          id: user.id,
+          name: user.name,
+          email: user.email,
+        },
+      },
+      env.JWT_SECRET,
+      {
+        subject: user.id,
+        expiresIn: "7d",
+      }
+    );
 
     return token;
   }

@@ -74,7 +74,6 @@ export const nextAuthOptions: NextAuthOptions = {
     async jwt({ token, user }: any) {
       if (user) {
         // Na primeira vez (login), salvamos os dados do 'authorize' no token do NextAuth
-        token.user = user.user;
         token.accessToken = user.token;
       }
       return token;
@@ -84,15 +83,14 @@ export const nextAuthOptions: NextAuthOptions = {
       if (token.accessToken) {
         // Decodificamos o token do backend para obter o payload.
         const decodedToken = jwtDecode<{
-          user: { id: number; username: string; name: string; type: string };
+          user: { id: string; name: string; email: string };
         }>(token.accessToken);
 
         // Montamos o objeto 'user' da sessão com o formato desejado.
         session.user = {
-          sub: decodedToken.user.id, // 'sub' (subject) geralmente é o ID do usuário
-          username: decodedToken.user.username,
+          id: decodedToken.user.id,
           name: decodedToken.user.name,
-          type: decodedToken.user.type,
+          email: decodedToken.user.email,
         };
 
         // Também passamos o token de acesso para o front-end.
