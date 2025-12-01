@@ -28,8 +28,8 @@ The project follows a modular structure using the Next.js App Router, emphasizin
     - **`api/auth`**: NextAuth.js route handlers.
     - **`guest`**: Public routes for guests.
     - **`login`**: Authentication pages.
-- **`src/modules`**: Encapsulates feature-specific logic and UI components. This is the core organizational pattern.
-    - Modules often contain sub-folders like `form` (handlers and schemas) or specific view components.
+    - **`ui`**: This directory contains visual reference components and pages (`/ui/marketplace`, `/ui/customize`, `/ui/profile`, `/ui/sign`). **These files should not be altered, as they serve purely as visual examples and will not be integrated into the final application logic.**
+- **`src/modules`**: Encapsulates feature-specific logic and UI components. This is the core organizational pattern. Modules are intended for more granular, domain-specific components and functionalities, in contrast to the more generic and reusable components found in `src/components`. Modules often contain sub-folders like `form` (handlers and schemas) or specific view components.
 - **`src/components`**: Reusable UI components.
     - **`ui`**: Base components (buttons, dialogs, inputs) typically from Shadcn/ui.
     - **`form`**: Specialized form field wrappers and submit buttons.
@@ -65,7 +65,7 @@ The project follows a modular structure using the Next.js App Router, emphasizin
 
 2.  Open [http://localhost:3000](http://localhost:3000) in your browser to see the application.
 
-The main page can be modified by editing `src/app/page.tsx`. The page will auto-update as you make changes.
+The main page can be modified by editing `src/app/page.tsx`. The page will auto-update as you edit the file.
 
 ### Key Scripts
 
