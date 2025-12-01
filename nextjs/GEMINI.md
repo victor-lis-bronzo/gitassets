@@ -17,7 +17,7 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with `create-next-
     - **TanStack Query**: Gerenciamento de estado assíncrono e cache de API.
 - **Forms & Validation**: React Hook Form, Zod
 - **Authentication**: NextAuth.js
-- **Networking**: Axios (HTTP Client), Native WebSocket
+- **Networking**: React Query (Axios)
 
 ### Architecture
 
