@@ -52,6 +52,13 @@ services:
       /bin/sh -c "envsubst '$$GITCARDS_API_DOMAIN' < /etc/nginx/templates/nginx.conf.template > /etc/nginx/conf.d/default.conf
       && nginx -g 'daemon off;'"
 
+  certbot:
+    image: certbot/certbot
+    container_name: certbot
+    volumes:
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
+
 volumes:
   db-data:
     driver: local
