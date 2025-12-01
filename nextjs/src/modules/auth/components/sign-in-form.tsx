@@ -1,8 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { Mail, Lock, Loader2, Github } from "lucide-react";
-import { useState } from "react";
+import { Mail, Lock, Loader2 } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { signIn } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,13 +20,37 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
-export function SignInForm() {
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+const signInSchema = z.object({
+  email: z.string().email({ message: "Invalid email address." }),
+  password: z.string().min(1, { message: "Password is required." }),
+});
 
-  const handleAuth = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
-    setTimeout(() => setIsLoading(false), 2000);
+type SignInFormValues = z.infer<typeof signInSchema>;
+
+export function SignInForm() {
+  const router = useRouter();
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<SignInFormValues>({
+    resolver: zodResolver(signInSchema),
+  });
+
+  const handleSignIn = async (data: SignInFormValues) => {
+    const result = await signIn("credentials", {
+      redirect: false,
+      email: data.email,
+      password: data.password,
+    });
+
+    if (result?.error) {
+      toast.error("Invalid credentials. Please try again.");
+    } else if (result?.ok) {
+      toast.success("Signed in successfully!");
+      router.push("/");
+    }
   };
 
   return (
@@ -33,7 +62,7 @@ export function SignInForm() {
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <form onSubmit={handleAuth} className="space-y-4">
+        <form onSubmit={handleSubmit(handleSignIn)} className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="email-signin" className="text-gray-300">
               Email
@@ -45,8 +74,11 @@ export function SignInForm() {
                 placeholder="name@example.com"
                 type="email"
                 className="pl-9 bg-gray-900/50 border-gray-700 text-white focus-visible:ring-blue-600"
-                required
+                {...register("email")}
               />
+              {errors.email && (
+                <p className="text-red-500 text-xs mt-1">{errors.email.message}</p>
+              )}
             </div>
           </div>
           <div className="space-y-2">
@@ -68,40 +100,25 @@ export function SignInForm() {
                 placeholder="••••••••"
                 type="password"
                 className="pl-9 bg-gray-900/50 border-gray-700 text-white focus-visible:ring-blue-600"
-                required
+                {...register("password")}
               />
+              {errors.password && (
+                <p className="text-red-500 text-xs mt-1">{errors.password.message}</p>
+              )}
             </div>
           </div>
           <Button
             type="submit"
             className="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium shadow-lg shadow-blue-900/20"
-            disabled={isLoading}
+            disabled={isSubmitting}
           >
-            {isLoading ? (
+            {isSubmitting ? (
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
             ) : (
               "Sign In"
             )}
           </Button>
         </form>
-
-        {/* <div className="relative">
-          <div className="absolute inset-0 flex items-center">
-            <span className="w-full border-t border-gray-800" />
-          </div>
-          <div className="relative flex justify-center text-xs uppercase">
-            <span className="bg-[#0F1629] px-2 text-gray-500">
-              Or continue with
-            </span>
-          </div>
-        </div>
-
-        <Button
-          variant="outline"
-          className="w-full border-gray-700 bg-gray-900/50 text-gray-300 hover:bg-gray-800 hover:text-white transition-all"
-        >
-          <Github className="mr-2 h-4 w-4" /> GitHub
-        </Button> */}
       </CardContent>
     </Card>
   );

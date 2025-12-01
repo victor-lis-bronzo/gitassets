@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import { Mail, Lock, User, ArrowRight, Loader2 } from "lucide-react";
-import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+import { useSignUpMutation } from "@/hooks/api/auth/use-sign-up";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,13 +20,37 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
-export function SignUpForm() {
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+const signUpSchema = z.object({
+  name: z.string().min(1, { message: "Full name is required." }),
+  email: z.string().email({ message: "Invalid email address." }),
+  password: z.string().min(6, { message: "Password must be at least 6 characters." }),
+});
 
-  const handleAuth = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
-    setTimeout(() => setIsLoading(false), 2000);
+type SignUpFormValues = z.infer<typeof signUpSchema>;
+
+export function SignUpForm() {
+  const router = useRouter();
+  const signUpMutation = useSignUpMutation();
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<SignUpFormValues>({
+    resolver: zodResolver(signUpSchema),
+  });
+
+  const handleSignUp = async (data: SignUpFormValues) => {
+    signUpMutation.mutate(data, {
+      onSuccess: () => {
+        toast.success("Account created successfully! Please sign in.");
+        router.push("/login");
+      },
+      onError: (error: any) => {
+        const message = error.response?.data?.message || "An error occurred during sign up.";
+        toast.error(message);
+      },
+    });
   };
 
   return (
@@ -33,7 +62,7 @@ export function SignUpForm() {
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <form onSubmit={handleAuth} className="space-y-4">
+        <form onSubmit={handleSubmit(handleSignUp)} className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="name-signup" className="text-gray-300">
               Full Name
@@ -45,8 +74,11 @@ export function SignUpForm() {
                 placeholder="John Doe"
                 type="text"
                 className="pl-9 bg-gray-900/50 border-gray-700 text-white focus-visible:ring-blue-600"
-                required
+                {...register("name")}
               />
+               {errors.name && (
+                <p className="text-red-500 text-xs mt-1">{errors.name.message}</p>
+              )}
             </div>
           </div>
           <div className="space-y-2">
@@ -60,8 +92,11 @@ export function SignUpForm() {
                 placeholder="name@example.com"
                 type="email"
                 className="pl-9 bg-gray-900/50 border-gray-700 text-white focus-visible:ring-blue-600"
-                required
+                {...register("email")}
               />
+              {errors.email && (
+                <p className="text-red-500 text-xs mt-1">{errors.email.message}</p>
+              )}
             </div>
           </div>
           <div className="space-y-2">
@@ -75,16 +110,19 @@ export function SignUpForm() {
                 placeholder="Create a password"
                 type="password"
                 className="pl-9 bg-gray-900/50 border-gray-700 text-white focus-visible:ring-blue-600"
-                required
+                {...register("password")}
               />
+              {errors.password && (
+                <p className="text-red-500 text-xs mt-1">{errors.password.message}</p>
+              )}
             </div>
           </div>
           <Button
             type="submit"
             className="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium shadow-lg shadow-blue-900/20"
-            disabled={isLoading}
+            disabled={signUpMutation.isPending}
           >
-            {isLoading ? (
+            {signUpMutation.isPending ? (
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
             ) : (
               <span className="flex items-center">
