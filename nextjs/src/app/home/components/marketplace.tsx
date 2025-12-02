@@ -4,11 +4,11 @@ import { Separator } from "@/components/ui/separator";
 import { CategoryFilters } from "./category-filters";
 import { PriceFilters } from "./price-filters";
 import { FeaturedAssets } from "./featured-assets";
-import { CardTemplateWithUser } from "../types";
 import { FeaturedAssetsHeader } from "./featured-assets-header";
+import { CardTemplate } from "@/_types/card-template";
 
 type MarketplaceProps = {
-  assets: CardTemplateWithUser[];
+  assets: CardTemplate[];
 };
 
 export function Marketplace({ assets }: MarketplaceProps) {

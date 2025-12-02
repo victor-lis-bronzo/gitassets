@@ -22,7 +22,6 @@ export async function useServerAPI({
 }: ServerAPIOptions) {
   const session = await getServerSession(nextAuthOptions);
   const apiUrl = `${process.env.API_URL}`;
-  // console.log(`SERVER API URL: ${apiUrl}`);
 
   if (method === "GET") {
     return await fetch(`${apiUrl}/${url}?${new URLSearchParams(params)}`, {
