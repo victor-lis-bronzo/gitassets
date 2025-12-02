@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ImageIcon } from "lucide-react";
 import { CardTemplate } from "@/_types/card-template";
 import Image from "next/image";
+import ExampleCardImage from "./example-card-image";
 
 type FeaturedAssetsProps = {
   assets: CardTemplate[];
@@ -24,14 +25,7 @@ export function FeaturedAssets({ assets }: FeaturedAssetsProps) {
             <div className="absolute inset-0 bg-black/10"></div>
             <div className="w-full h-full bg-gray-900/90 rounded-lg shadow-xl backdrop-blur-sm border border-white/10 flex items-center justify-center relative transform group-hover:scale-105 group-hover:-translate-y-1 transition-transform duration-500">
               {/* <ImageIcon className="text-gray-600 w-10 h-10 group-hover:text-gray-400 transition-colors" /> */}
-              <Image
-                src={`data:image/svg+xml;utf8,${encodeURIComponent(
-                  asset.svgContent
-                )}`}
-                alt={asset.name}
-                fill
-                className="object-contain"
-              />
+              <ExampleCardImage asset={asset} />
             </div>
           </div>
 

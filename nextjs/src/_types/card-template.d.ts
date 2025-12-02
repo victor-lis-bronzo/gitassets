@@ -3,7 +3,7 @@ export type CardTemplate = {
   name: string;
   visibility: "PUBLIC" | "PRIVATE";
   svgContent: string;
-  fields: any;
+  fields: Record<string, string>;
   createdAt: Date;
   updatedAt: Date;
   userId: string;
