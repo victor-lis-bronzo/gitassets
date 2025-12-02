@@ -1,12 +1,16 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import jwt from "jsonwebtoken";
 import { UserService } from "@/services/user";
-import { UserIdType } from "@/schemas/user";
 
 type PayloadResponse = {
-  id: UserIdType;
+  sub: string;
   iat: number;
   exp: number;
+  user: {
+    id: string;
+    name: string;
+    email: string;
+  };
 };
 
 export async function authenticate(
@@ -29,7 +33,9 @@ export async function authenticate(
       process.env.JWT_SECRET as string
     ) as PayloadResponse;
 
-    const user = await UserService.findById(payload.id as UserIdType);
+    console.log("✅ Token da API validado com sucesso:", payload);
+
+    const user = await UserService.findById(payload.user.id);
 
     if (!user || !user.id) {
       return reply.status(401).send({ error: "Usuário não encontrado" });
