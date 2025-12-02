@@ -15,7 +15,7 @@ export function Marketplace({ assets }: MarketplaceProps) {
   return (
     <section className="container mx-auto px-6 py-12 flex flex-col lg:flex-row gap-10">
       <aside className="w-full lg:w-64 flex-shrink-0 space-y-8">
-        <CategoryFilters />
+        {/* <CategoryFilters /> */}
         <Separator className="bg-gray-800" />
         <PriceFilters />
       </aside>
