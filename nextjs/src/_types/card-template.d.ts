@@ -8,15 +8,18 @@ export type CardTemplate = {
   updatedAt: Date;
   userId: string;
   price: number;
-};
-
-export type CardTemplateWithUser = {
-  id: string;
-  name: string;
-  price: number;
-  visibility: "PRIVATE" | "PUBLIC";
-  userId: string;
   user: {
     name: string | null;
   };
 };
+
+// export type CardTemplateWithUser = {
+//   id: string;
+//   name: string;
+//   price: number;
+//   visibility: "PRIVATE" | "PUBLIC";
+//   userId: string;
+//   user: {
+//     name: string | null;
+//   };
+// };

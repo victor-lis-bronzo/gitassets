@@ -7,6 +7,8 @@ import {
   CardTemplateType,
   CreateCardTemplateType,
   UpdateCardTemplateType,
+  CardTemplateWithUserSchema,
+  CardTemplateWithUserType,
 } from "@/schemas/card-template";
 import { UserIdType } from "@/schemas/user";
 
@@ -33,9 +35,17 @@ export class CardTemplateService {
     return CardTemplateSchema.parse(cardTemplate);
   }
 
-  static async findMany(): Promise<CardTemplateType[]> {
-    const cardTemplates = await prisma.cardTemplate.findMany();
-    return z.array(CardTemplateSchema).parse(cardTemplates);
+  static async findMany(): Promise<CardTemplateWithUserType[]> {
+    const cardTemplates = await prisma.cardTemplate.findMany({
+      include: {
+        user: {
+          select: {
+            name: true,
+          },
+        },
+      },
+    });
+    return z.array(CardTemplateWithUserSchema).parse(cardTemplates);
   }
 
   static async update(
