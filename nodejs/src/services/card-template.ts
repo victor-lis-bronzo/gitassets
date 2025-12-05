@@ -17,7 +17,10 @@ export class CardTemplateService {
     data: CreateCardTemplateType & { userId: UserIdType }
   ): Promise<CardTemplateType> {
     const cardTemplate = await prisma.cardTemplate.create({
-      data,
+      data: {
+        ...data,
+        fields: JSON.stringify(data.fields),
+      },
     });
 
     return CardTemplateSchema.parse(cardTemplate);
@@ -54,9 +57,16 @@ export class CardTemplateService {
   ): Promise<CardTemplateType> {
     await CardTemplateService.findById(id);
 
+    const updateData: any = { ...data };
+    if (Object.prototype.hasOwnProperty.call(data, "fields")) {
+      updateData.fields = JSON.stringify((data as any).fields);
+    } else {
+      delete updateData.fields;
+    }
+
     const cardTemplate = await prisma.cardTemplate.update({
       where: { id },
-      data,
+      data: updateData,
     });
 
     return CardTemplateSchema.parse(cardTemplate);

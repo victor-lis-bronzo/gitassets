@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { userId } from "./user-id";
+import { userRole } from "./user-role";
 
 export const UserSchema = z.object({
   id: userId,
@@ -8,6 +9,7 @@ export const UserSchema = z.object({
   password: z.string(),
   createdAt: z.date(),
   updatedAt: z.date(),
+  role: userRole,
 });
 
 export type UserType = z.infer<typeof UserSchema>;
