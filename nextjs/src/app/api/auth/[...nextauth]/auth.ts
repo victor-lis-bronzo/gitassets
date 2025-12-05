@@ -30,7 +30,11 @@ export const nextAuthOptions: NextAuthOptions = {
           const backendResponse = await response.json();
           console.log("Backend response:", backendResponse);
 
-          if (backendResponse && backendResponse.token && backendResponse.user) {
+          if (
+            backendResponse &&
+            backendResponse.token &&
+            backendResponse.user
+          ) {
             return {
               id: backendResponse.user.id,
               name: backendResponse.user.name,
@@ -52,7 +56,7 @@ export const nextAuthOptions: NextAuthOptions = {
   },
   session: {
     strategy: "jwt",
-    maxAge: 12 * 60 * 60, // 12 horas
+    maxAge: 24 * 60 * 60 * 7, // 7 days
   },
   callbacks: {
     async jwt({ token, user }: any) {
@@ -75,6 +79,7 @@ export const nextAuthOptions: NextAuthOptions = {
       if (token.accessToken) {
         session.accessToken = token.accessToken;
       }
+      session.exp = token.exp;
       return session;
     },
   },

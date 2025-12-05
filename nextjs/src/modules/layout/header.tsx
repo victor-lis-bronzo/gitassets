@@ -5,7 +5,7 @@ import { Search, ShoppingCart, Box, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useSession } from "next-auth/react";
-import { UserMenu } from "../../app/home/components/user-menu";
+import { UserMenu } from "../../app/(public)/home/components/user-menu";
 
 export function Header() {
   const { data: session } = useSession();

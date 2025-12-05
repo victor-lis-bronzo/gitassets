@@ -9,12 +9,10 @@ export default async function Home() {
 
   return (
     <div className="min-h-screen bg-[#0B1121] text-gray-100 font-sans selection:bg-blue-500/30 flex flex-col">
-      <Header />
       <main className="flex-1 pt-16">
         <Hero />
         <Marketplace assets={cardTemplates} />
       </main>
-      <Footer />
     </div>
   );
 }
