@@ -27,7 +27,7 @@ export const getAllCardTemplatesFn = async ({ query }: { query?: string }) => {
     });
 
     if (!response?.ok) {
-      console.error("Failed to fetch card templates");
+      console.error("Failed to fetch card templates", response);
       return [];
     }
 
