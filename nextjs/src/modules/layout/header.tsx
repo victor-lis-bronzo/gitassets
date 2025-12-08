@@ -1,14 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { Search, ShoppingCart, Box, Menu } from "lucide-react";
+import { Box, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { useSession } from "next-auth/react";
 import { UserMenu } from "../../app/(public)/home/components/user-menu";
+import { useRouter } from "next/navigation";
 
 export function Header() {
   const { data: session } = useSession();
+  const router = useRouter()
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-[#0B1121]/80 backdrop-blur-md border-b border-gray-800">
@@ -26,35 +27,37 @@ export function Header() {
           <Button
             variant="ghost"
             className="text-gray-300 hover:text-white hover:bg-gray-800/50"
+            onClick={() => router.push('/marketplace')}
           >
             Marketplace
           </Button>
           <Button
             variant="ghost"
             className="text-gray-300 hover:text-white hover:bg-gray-800/50"
+            onClick={() => router.push('/marketplace')}
           >
             Customizer
           </Button>
         </nav>
 
         <div className="flex items-center gap-3">
-          <div className="relative hidden lg:block w-64">
+          {/* <div className="relative hidden lg:block w-64">
             <Input
               type="text"
               placeholder="Search assets..."
               className="bg-gray-900/50 border-gray-700 text-gray-200 pl-10 rounded-full focus-visible:ring-blue-500"
             />
             <Search className="w-4 h-4 text-gray-500 absolute top-1/2 -translate-y-1/2 left-3.5" />
-          </div>
+          </div> */}
 
-          <Button
+          {/* <Button
             variant="ghost"
             size="icon"
             className="relative hover:bg-gray-800 text-gray-400 hover:text-white rounded-full"
           >
             <ShoppingCart className="w-5 h-5" />
             <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-blue-500 rounded-full ring-2 ring-[#0B1121]"></span>
-          </Button>
+          </Button> */}
 
           {session?.user ? (
             <UserMenu user={session.user} />

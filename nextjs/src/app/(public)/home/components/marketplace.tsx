@@ -17,10 +17,6 @@ export function Marketplace() {
     price,
   });
 
-  useEffect(() => {
-    console.log("Filters changed:", { price, query });
-  }, [price, query]);
-
   return (
     <section className="container mx-auto px-6 py-12 flex flex-col lg:flex-row gap-10">
       <aside className="w-full lg:w-64 flex-shrink-0 space-y-8">

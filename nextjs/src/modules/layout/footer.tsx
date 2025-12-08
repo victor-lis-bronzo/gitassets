@@ -3,7 +3,7 @@ import { Box, Github, Globe } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="bg-[#050914] border-t border-gray-800 mt-20">
+    <footer className="bg-[#0B1121]/80 backdrop-blur-md border-t border-gray-800">
       <div className="container mx-auto px-6 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           <div className="col-span-1 md:col-span-1">

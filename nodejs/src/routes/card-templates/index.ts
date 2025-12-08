@@ -8,7 +8,7 @@ import { buyCardTemplate } from "./buy";
 
 export async function CardTemplatesRoutes(app: FastifyTypedInstance) {
   app.register(createCardTemplate);
-  app.register(getCardTemplates);
+  // app.register(getCardTemplates);
   app.register(getCardTemplate);
   app.register(updateCardTemplate);
   app.register(deleteCardTemplate);
