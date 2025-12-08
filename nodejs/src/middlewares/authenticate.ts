@@ -1,6 +1,7 @@
+import { env } from "@/config/env";
+import { UserService } from "@/services/user";
 import { FastifyReply, FastifyRequest } from "fastify";
 import jwt from "jsonwebtoken";
-import { UserService } from "@/services/user";
 
 type PayloadResponse = {
   sub: string;
@@ -30,10 +31,10 @@ export async function authenticate(
 
     const payload = jwt.verify(
       token,
-      process.env.JWT_SECRET as string
+      env.JWT_SECRET
     ) as PayloadResponse;
 
-    console.log("✅ Token da API validado com sucesso:", payload);
+    // console.log("✅ Token da API validado com sucesso:", payload);
 
     const user = await UserService.findById(payload.user.id);
 

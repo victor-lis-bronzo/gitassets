@@ -1,3 +1,4 @@
+import { Prisma } from "@prisma/generated/prisma/client";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { NotFoundError } from "@/errors/not-found";
@@ -38,8 +39,31 @@ export class CardTemplateService {
     return CardTemplateSchema.parse(cardTemplate);
   }
 
-  static async findMany(): Promise<CardTemplateWithUserType[]> {
+  static async findMany(options?: {
+    query?: string;
+    price?: number;
+  }): Promise<CardTemplateWithUserType[]> {
+    console.log("CardTemplateService.findMany - options:", options);
+    const where: Prisma.CardTemplateWhereInput = {};
+
+    if (options?.query) {
+      where.name = {
+        contains: options.query,
+        mode: "insensitive",
+      };
+    }
+
+    if (options?.price !== undefined) {
+      where.price = {
+        lte: options.price,
+      };
+
+    }
+
+    console.log("CardTemplateService.findMany - where:", where);
+
     const cardTemplates = await prisma.cardTemplate.findMany({
+      where,
       include: {
         user: {
           select: {
