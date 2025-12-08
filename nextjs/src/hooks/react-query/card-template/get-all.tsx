@@ -6,16 +6,28 @@ import { useQuery } from "@tanstack/react-query";
 export type UseGetAllCardTemplatesOptions = {
   enabled?: boolean;
   query?: string;
+  price?: number | null;
   initialData?: CardTemplate[];
 };
 
-export const getAllCardTemplatesFn = async ({ query }: { query?: string }) => {
+export const getAllCardTemplatesFn = async ({ query, price }: { query?: string; price?: number | null }) => {
   const isClientSide = typeof window !== "undefined";
+
+  const params = {} as Record<string, string | number | null>;
+
+  if (query) {
+    params.query = query;
+  }
+
+  if (price !== undefined && price !== null) {
+    params.price = price;
+  }
+
   if (isClientSide) {
     const response = await api.get<{ cardTemplates: CardTemplate[] }>(
       "/card-templates",
       {
-        params: { query },
+        params,
       }
     );
     return response.data.cardTemplates as CardTemplate[];
@@ -23,7 +35,7 @@ export const getAllCardTemplatesFn = async ({ query }: { query?: string }) => {
     const response = await useServerAPI({
       method: "GET",
       url: `card-templates`,
-      params: { query },
+      params,
     });
 
     if (!response?.ok) {
@@ -39,10 +51,9 @@ export default function useGetAllCardTemplates(
   options?: UseGetAllCardTemplatesOptions
 ) {
   return useQuery({
-    queryKey: options?.query
-      ? ["card-templates", options?.query]
-      : ["card-templates"],
-    queryFn: () => getAllCardTemplatesFn({ query: options?.query }),
+    queryKey: ["card-templates", { query: options?.query, price: options?.price }],
+
+    queryFn: () => getAllCardTemplatesFn({ query: options?.query, price: options?.price }),
     enabled: options?.enabled,
     initialData: options?.initialData,
     staleTime: 1000 * 60 * 1,

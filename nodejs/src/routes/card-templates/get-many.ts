@@ -23,7 +23,7 @@ export async function getCardTemplates(app: FastifyTypedInstance) {
     async (request, reply) => {
       const { query, price } = request.query;
 
-      console.log("getCardTemplates - query:", query, "price:", price);
+      console.log("Fetching card templates with filters:", { query, price });
       const cardTemplates = await CardTemplateService.findMany({
         query,
         price,

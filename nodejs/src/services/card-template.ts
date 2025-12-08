@@ -43,7 +43,6 @@ export class CardTemplateService {
     query?: string;
     price?: number;
   }): Promise<CardTemplateWithUserType[]> {
-    console.log("CardTemplateService.findMany - options:", options);
     const where: Prisma.CardTemplateWhereInput = {};
 
     if (options?.query) {
@@ -54,13 +53,22 @@ export class CardTemplateService {
     }
 
     if (options?.price !== undefined) {
-      where.price = {
-        lte: options.price,
-      };
-
+      switch (options.price) {
+        case 0:
+          where.price = 0;
+          break;
+        case 10:
+          where.price = {
+            lt: 10,
+          };
+          break;
+        case 20:
+          where.price = {
+            lte: 20,
+          };
+          break;
+      }
     }
-
-    console.log("CardTemplateService.findMany - where:", where);
 
     const cardTemplates = await prisma.cardTemplate.findMany({
       where,
