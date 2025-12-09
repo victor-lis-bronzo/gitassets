@@ -34,7 +34,7 @@ export function Header() {
           <Button
             variant="ghost"
             className="text-gray-300 hover:text-white hover:bg-gray-800/50"
-            onClick={() => router.push('/marketplace')}
+            onClick={() => router.push('/customize')}
           >
             Customizer
           </Button>
