@@ -385,6 +385,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   CardTemplate: 'CardTemplate',
+  CreditPackage: 'CreditPackage',
   Payment: 'Payment',
   UserCard: 'UserCard',
   User: 'User'
@@ -403,7 +404,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "cardTemplate" | "payment" | "userCard" | "user"
+    modelProps: "cardTemplate" | "creditPackage" | "payment" | "userCard" | "user"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -478,6 +479,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.CardTemplateCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.CardTemplateCountAggregateOutputType> | number
+        }
+      }
+    }
+    CreditPackage: {
+      payload: Prisma.$CreditPackagePayload<ExtArgs>
+      fields: Prisma.CreditPackageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CreditPackageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPackagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CreditPackageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPackagePayload>
+        }
+        findFirst: {
+          args: Prisma.CreditPackageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPackagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CreditPackageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPackagePayload>
+        }
+        findMany: {
+          args: Prisma.CreditPackageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPackagePayload>[]
+        }
+        create: {
+          args: Prisma.CreditPackageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPackagePayload>
+        }
+        createMany: {
+          args: Prisma.CreditPackageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CreditPackageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPackagePayload>[]
+        }
+        delete: {
+          args: Prisma.CreditPackageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPackagePayload>
+        }
+        update: {
+          args: Prisma.CreditPackageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPackagePayload>
+        }
+        deleteMany: {
+          args: Prisma.CreditPackageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CreditPackageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CreditPackageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPackagePayload>[]
+        }
+        upsert: {
+          args: Prisma.CreditPackageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPackagePayload>
+        }
+        aggregate: {
+          args: Prisma.CreditPackageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCreditPackage>
+        }
+        groupBy: {
+          args: Prisma.CreditPackageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CreditPackageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CreditPackageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CreditPackageCountAggregateOutputType> | number
         }
       }
     }
@@ -751,16 +826,28 @@ export const CardTemplateScalarFieldEnum = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   userId: 'userId',
-  price: 'price'
+  creditCost: 'creditCost'
 } as const
 
 export type CardTemplateScalarFieldEnum = (typeof CardTemplateScalarFieldEnum)[keyof typeof CardTemplateScalarFieldEnum]
 
 
+export const CreditPackageScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  price: 'price',
+  credits: 'credits',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CreditPackageScalarFieldEnum = (typeof CreditPackageScalarFieldEnum)[keyof typeof CreditPackageScalarFieldEnum]
+
+
 export const PaymentScalarFieldEnum = {
   id: 'id',
   amount: 'amount',
-  cardTemplateId: 'cardTemplateId',
+  creditPackageId: 'creditPackageId',
   userId: 'userId',
   status: 'status',
   paymentGatewayId: 'paymentGatewayId',
@@ -790,6 +877,7 @@ export const UserScalarFieldEnum = {
   password: 'password',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
+  credits: 'credits',
   role: 'role'
 } as const
 
@@ -907,6 +995,20 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
+ * Reference to a field of type 'Int'
+ */
+export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+/**
+ * Reference to a field of type 'Int[]'
+ */
+export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -945,20 +1047,6 @@ export type EnumUserRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
  * Reference to a field of type 'UserRole[]'
  */
 export type ListEnumUserRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserRole[]'>
-    
-
-
-/**
- * Reference to a field of type 'Int'
- */
-export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-/**
- * Reference to a field of type 'Int[]'
- */
-export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
 
 /**
@@ -1057,6 +1145,7 @@ export type PrismaClientOptions = ({
 }
 export type GlobalOmitConfig = {
   cardTemplate?: Prisma.CardTemplateOmit
+  creditPackage?: Prisma.CreditPackageOmit
   payment?: Prisma.PaymentOmit
   userCard?: Prisma.UserCardOmit
   user?: Prisma.UserOmit

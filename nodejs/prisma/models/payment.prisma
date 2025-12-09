@@ -3,8 +3,8 @@ model Payment {
 
   amount        Float
 
-  cardTemplateId String
-  cardTemplate CardTemplate @relation(fields: [cardTemplateId], references: [id])
+  creditPackageId String
+  creditPackage   CreditPackage @relation(fields: [creditPackageId], references: [id])
 
   userId       String
   user   User  @relation(fields: [userId], references: [id])

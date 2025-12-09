@@ -27,11 +27,11 @@ export type AggregateCardTemplate = {
 }
 
 export type CardTemplateAvgAggregateOutputType = {
-  price: number | null
+  creditCost: number | null
 }
 
 export type CardTemplateSumAggregateOutputType = {
-  price: number | null
+  creditCost: number | null
 }
 
 export type CardTemplateMinAggregateOutputType = {
@@ -42,7 +42,7 @@ export type CardTemplateMinAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   userId: string | null
-  price: number | null
+  creditCost: number | null
 }
 
 export type CardTemplateMaxAggregateOutputType = {
@@ -53,7 +53,7 @@ export type CardTemplateMaxAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   userId: string | null
-  price: number | null
+  creditCost: number | null
 }
 
 export type CardTemplateCountAggregateOutputType = {
@@ -65,17 +65,17 @@ export type CardTemplateCountAggregateOutputType = {
   createdAt: number
   updatedAt: number
   userId: number
-  price: number
+  creditCost: number
   _all: number
 }
 
 
 export type CardTemplateAvgAggregateInputType = {
-  price?: true
+  creditCost?: true
 }
 
 export type CardTemplateSumAggregateInputType = {
-  price?: true
+  creditCost?: true
 }
 
 export type CardTemplateMinAggregateInputType = {
@@ -86,7 +86,7 @@ export type CardTemplateMinAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   userId?: true
-  price?: true
+  creditCost?: true
 }
 
 export type CardTemplateMaxAggregateInputType = {
@@ -97,7 +97,7 @@ export type CardTemplateMaxAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   userId?: true
-  price?: true
+  creditCost?: true
 }
 
 export type CardTemplateCountAggregateInputType = {
@@ -109,7 +109,7 @@ export type CardTemplateCountAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   userId?: true
-  price?: true
+  creditCost?: true
   _all?: true
 }
 
@@ -208,7 +208,7 @@ export type CardTemplateGroupByOutputType = {
   createdAt: Date
   updatedAt: Date
   userId: string
-  price: number
+  creditCost: number
   _count: CardTemplateCountAggregateOutputType | null
   _avg: CardTemplateAvgAggregateOutputType | null
   _sum: CardTemplateSumAggregateOutputType | null
@@ -243,10 +243,9 @@ export type CardTemplateWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"CardTemplate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CardTemplate"> | Date | string
   userId?: Prisma.StringFilter<"CardTemplate"> | string
-  price?: Prisma.FloatFilter<"CardTemplate"> | number
+  creditCost?: Prisma.IntFilter<"CardTemplate"> | number
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   instances?: Prisma.UserCardListRelationFilter
-  payments?: Prisma.PaymentListRelationFilter
 }
 
 export type CardTemplateOrderByWithRelationInput = {
@@ -258,10 +257,9 @@ export type CardTemplateOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  price?: Prisma.SortOrder
+  creditCost?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   instances?: Prisma.UserCardOrderByRelationAggregateInput
-  payments?: Prisma.PaymentOrderByRelationAggregateInput
 }
 
 export type CardTemplateWhereUniqueInput = Prisma.AtLeast<{
@@ -276,10 +274,9 @@ export type CardTemplateWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"CardTemplate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CardTemplate"> | Date | string
   userId?: Prisma.StringFilter<"CardTemplate"> | string
-  price?: Prisma.FloatFilter<"CardTemplate"> | number
+  creditCost?: Prisma.IntFilter<"CardTemplate"> | number
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   instances?: Prisma.UserCardListRelationFilter
-  payments?: Prisma.PaymentListRelationFilter
 }, "id">
 
 export type CardTemplateOrderByWithAggregationInput = {
@@ -291,7 +288,7 @@ export type CardTemplateOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  price?: Prisma.SortOrder
+  creditCost?: Prisma.SortOrder
   _count?: Prisma.CardTemplateCountOrderByAggregateInput
   _avg?: Prisma.CardTemplateAvgOrderByAggregateInput
   _max?: Prisma.CardTemplateMaxOrderByAggregateInput
@@ -311,7 +308,7 @@ export type CardTemplateScalarWhereWithAggregatesInput = {
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"CardTemplate"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"CardTemplate"> | Date | string
   userId?: Prisma.StringWithAggregatesFilter<"CardTemplate"> | string
-  price?: Prisma.FloatWithAggregatesFilter<"CardTemplate"> | number
+  creditCost?: Prisma.IntWithAggregatesFilter<"CardTemplate"> | number
 }
 
 export type CardTemplateCreateInput = {
@@ -322,10 +319,9 @@ export type CardTemplateCreateInput = {
   fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
-  price?: number
+  creditCost?: number
   user: Prisma.UserCreateNestedOneWithoutCardTemplatesInput
   instances?: Prisma.UserCardCreateNestedManyWithoutTemplateInput
-  payments?: Prisma.PaymentCreateNestedManyWithoutCardTemplateInput
 }
 
 export type CardTemplateUncheckedCreateInput = {
@@ -337,9 +333,8 @@ export type CardTemplateUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   userId: string
-  price?: number
+  creditCost?: number
   instances?: Prisma.UserCardUncheckedCreateNestedManyWithoutTemplateInput
-  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCardTemplateInput
 }
 
 export type CardTemplateUpdateInput = {
@@ -350,10 +345,9 @@ export type CardTemplateUpdateInput = {
   fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  creditCost?: Prisma.IntFieldUpdateOperationsInput | number
   user?: Prisma.UserUpdateOneRequiredWithoutCardTemplatesNestedInput
   instances?: Prisma.UserCardUpdateManyWithoutTemplateNestedInput
-  payments?: Prisma.PaymentUpdateManyWithoutCardTemplateNestedInput
 }
 
 export type CardTemplateUncheckedUpdateInput = {
@@ -365,9 +359,8 @@ export type CardTemplateUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  creditCost?: Prisma.IntFieldUpdateOperationsInput | number
   instances?: Prisma.UserCardUncheckedUpdateManyWithoutTemplateNestedInput
-  payments?: Prisma.PaymentUncheckedUpdateManyWithoutCardTemplateNestedInput
 }
 
 export type CardTemplateCreateManyInput = {
@@ -379,7 +372,7 @@ export type CardTemplateCreateManyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   userId: string
-  price?: number
+  creditCost?: number
 }
 
 export type CardTemplateUpdateManyMutationInput = {
@@ -390,7 +383,7 @@ export type CardTemplateUpdateManyMutationInput = {
   fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  creditCost?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type CardTemplateUncheckedUpdateManyInput = {
@@ -402,7 +395,7 @@ export type CardTemplateUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  creditCost?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type CardTemplateCountOrderByAggregateInput = {
@@ -414,11 +407,11 @@ export type CardTemplateCountOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  price?: Prisma.SortOrder
+  creditCost?: Prisma.SortOrder
 }
 
 export type CardTemplateAvgOrderByAggregateInput = {
-  price?: Prisma.SortOrder
+  creditCost?: Prisma.SortOrder
 }
 
 export type CardTemplateMaxOrderByAggregateInput = {
@@ -429,7 +422,7 @@ export type CardTemplateMaxOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  price?: Prisma.SortOrder
+  creditCost?: Prisma.SortOrder
 }
 
 export type CardTemplateMinOrderByAggregateInput = {
@@ -440,11 +433,11 @@ export type CardTemplateMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  price?: Prisma.SortOrder
+  creditCost?: Prisma.SortOrder
 }
 
 export type CardTemplateSumOrderByAggregateInput = {
-  price?: Prisma.SortOrder
+  creditCost?: Prisma.SortOrder
 }
 
 export type CardTemplateScalarRelationFilter = {
@@ -474,26 +467,12 @@ export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
-export type FloatFieldUpdateOperationsInput = {
+export type IntFieldUpdateOperationsInput = {
   set?: number
   increment?: number
   decrement?: number
   multiply?: number
   divide?: number
-}
-
-export type CardTemplateCreateNestedOneWithoutPaymentsInput = {
-  create?: Prisma.XOR<Prisma.CardTemplateCreateWithoutPaymentsInput, Prisma.CardTemplateUncheckedCreateWithoutPaymentsInput>
-  connectOrCreate?: Prisma.CardTemplateCreateOrConnectWithoutPaymentsInput
-  connect?: Prisma.CardTemplateWhereUniqueInput
-}
-
-export type CardTemplateUpdateOneRequiredWithoutPaymentsNestedInput = {
-  create?: Prisma.XOR<Prisma.CardTemplateCreateWithoutPaymentsInput, Prisma.CardTemplateUncheckedCreateWithoutPaymentsInput>
-  connectOrCreate?: Prisma.CardTemplateCreateOrConnectWithoutPaymentsInput
-  upsert?: Prisma.CardTemplateUpsertWithoutPaymentsInput
-  connect?: Prisma.CardTemplateWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.CardTemplateUpdateToOneWithWhereWithoutPaymentsInput, Prisma.CardTemplateUpdateWithoutPaymentsInput>, Prisma.CardTemplateUncheckedUpdateWithoutPaymentsInput>
 }
 
 export type CardTemplateCreateNestedOneWithoutInstancesInput = {
@@ -552,74 +531,6 @@ export type CardTemplateUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.CardTemplateScalarWhereInput | Prisma.CardTemplateScalarWhereInput[]
 }
 
-export type CardTemplateCreateWithoutPaymentsInput = {
-  id?: string
-  name: string
-  visibility?: $Enums.CardVisibility
-  svgContent: string
-  fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  price?: number
-  user: Prisma.UserCreateNestedOneWithoutCardTemplatesInput
-  instances?: Prisma.UserCardCreateNestedManyWithoutTemplateInput
-}
-
-export type CardTemplateUncheckedCreateWithoutPaymentsInput = {
-  id?: string
-  name: string
-  visibility?: $Enums.CardVisibility
-  svgContent: string
-  fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  userId: string
-  price?: number
-  instances?: Prisma.UserCardUncheckedCreateNestedManyWithoutTemplateInput
-}
-
-export type CardTemplateCreateOrConnectWithoutPaymentsInput = {
-  where: Prisma.CardTemplateWhereUniqueInput
-  create: Prisma.XOR<Prisma.CardTemplateCreateWithoutPaymentsInput, Prisma.CardTemplateUncheckedCreateWithoutPaymentsInput>
-}
-
-export type CardTemplateUpsertWithoutPaymentsInput = {
-  update: Prisma.XOR<Prisma.CardTemplateUpdateWithoutPaymentsInput, Prisma.CardTemplateUncheckedUpdateWithoutPaymentsInput>
-  create: Prisma.XOR<Prisma.CardTemplateCreateWithoutPaymentsInput, Prisma.CardTemplateUncheckedCreateWithoutPaymentsInput>
-  where?: Prisma.CardTemplateWhereInput
-}
-
-export type CardTemplateUpdateToOneWithWhereWithoutPaymentsInput = {
-  where?: Prisma.CardTemplateWhereInput
-  data: Prisma.XOR<Prisma.CardTemplateUpdateWithoutPaymentsInput, Prisma.CardTemplateUncheckedUpdateWithoutPaymentsInput>
-}
-
-export type CardTemplateUpdateWithoutPaymentsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  visibility?: Prisma.EnumCardVisibilityFieldUpdateOperationsInput | $Enums.CardVisibility
-  svgContent?: Prisma.StringFieldUpdateOperationsInput | string
-  fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
-  user?: Prisma.UserUpdateOneRequiredWithoutCardTemplatesNestedInput
-  instances?: Prisma.UserCardUpdateManyWithoutTemplateNestedInput
-}
-
-export type CardTemplateUncheckedUpdateWithoutPaymentsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  visibility?: Prisma.EnumCardVisibilityFieldUpdateOperationsInput | $Enums.CardVisibility
-  svgContent?: Prisma.StringFieldUpdateOperationsInput | string
-  fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
-  instances?: Prisma.UserCardUncheckedUpdateManyWithoutTemplateNestedInput
-}
-
 export type CardTemplateCreateWithoutInstancesInput = {
   id?: string
   name: string
@@ -628,9 +539,8 @@ export type CardTemplateCreateWithoutInstancesInput = {
   fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
-  price?: number
+  creditCost?: number
   user: Prisma.UserCreateNestedOneWithoutCardTemplatesInput
-  payments?: Prisma.PaymentCreateNestedManyWithoutCardTemplateInput
 }
 
 export type CardTemplateUncheckedCreateWithoutInstancesInput = {
@@ -642,8 +552,7 @@ export type CardTemplateUncheckedCreateWithoutInstancesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   userId: string
-  price?: number
-  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCardTemplateInput
+  creditCost?: number
 }
 
 export type CardTemplateCreateOrConnectWithoutInstancesInput = {
@@ -670,9 +579,8 @@ export type CardTemplateUpdateWithoutInstancesInput = {
   fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  creditCost?: Prisma.IntFieldUpdateOperationsInput | number
   user?: Prisma.UserUpdateOneRequiredWithoutCardTemplatesNestedInput
-  payments?: Prisma.PaymentUpdateManyWithoutCardTemplateNestedInput
 }
 
 export type CardTemplateUncheckedUpdateWithoutInstancesInput = {
@@ -684,8 +592,7 @@ export type CardTemplateUncheckedUpdateWithoutInstancesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
-  payments?: Prisma.PaymentUncheckedUpdateManyWithoutCardTemplateNestedInput
+  creditCost?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type CardTemplateCreateWithoutUserInput = {
@@ -696,9 +603,8 @@ export type CardTemplateCreateWithoutUserInput = {
   fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
-  price?: number
+  creditCost?: number
   instances?: Prisma.UserCardCreateNestedManyWithoutTemplateInput
-  payments?: Prisma.PaymentCreateNestedManyWithoutCardTemplateInput
 }
 
 export type CardTemplateUncheckedCreateWithoutUserInput = {
@@ -709,9 +615,8 @@ export type CardTemplateUncheckedCreateWithoutUserInput = {
   fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
-  price?: number
+  creditCost?: number
   instances?: Prisma.UserCardUncheckedCreateNestedManyWithoutTemplateInput
-  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCardTemplateInput
 }
 
 export type CardTemplateCreateOrConnectWithoutUserInput = {
@@ -752,7 +657,7 @@ export type CardTemplateScalarWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"CardTemplate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CardTemplate"> | Date | string
   userId?: Prisma.StringFilter<"CardTemplate"> | string
-  price?: Prisma.FloatFilter<"CardTemplate"> | number
+  creditCost?: Prisma.IntFilter<"CardTemplate"> | number
 }
 
 export type CardTemplateCreateManyUserInput = {
@@ -763,7 +668,7 @@ export type CardTemplateCreateManyUserInput = {
   fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
-  price?: number
+  creditCost?: number
 }
 
 export type CardTemplateUpdateWithoutUserInput = {
@@ -774,9 +679,8 @@ export type CardTemplateUpdateWithoutUserInput = {
   fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  creditCost?: Prisma.IntFieldUpdateOperationsInput | number
   instances?: Prisma.UserCardUpdateManyWithoutTemplateNestedInput
-  payments?: Prisma.PaymentUpdateManyWithoutCardTemplateNestedInput
 }
 
 export type CardTemplateUncheckedUpdateWithoutUserInput = {
@@ -787,9 +691,8 @@ export type CardTemplateUncheckedUpdateWithoutUserInput = {
   fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  creditCost?: Prisma.IntFieldUpdateOperationsInput | number
   instances?: Prisma.UserCardUncheckedUpdateManyWithoutTemplateNestedInput
-  payments?: Prisma.PaymentUncheckedUpdateManyWithoutCardTemplateNestedInput
 }
 
 export type CardTemplateUncheckedUpdateManyWithoutUserInput = {
@@ -800,7 +703,7 @@ export type CardTemplateUncheckedUpdateManyWithoutUserInput = {
   fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  creditCost?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -810,12 +713,10 @@ export type CardTemplateUncheckedUpdateManyWithoutUserInput = {
 
 export type CardTemplateCountOutputType = {
   instances: number
-  payments: number
 }
 
 export type CardTemplateCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   instances?: boolean | CardTemplateCountOutputTypeCountInstancesArgs
-  payments?: boolean | CardTemplateCountOutputTypeCountPaymentsArgs
 }
 
 /**
@@ -835,13 +736,6 @@ export type CardTemplateCountOutputTypeCountInstancesArgs<ExtArgs extends runtim
   where?: Prisma.UserCardWhereInput
 }
 
-/**
- * CardTemplateCountOutputType without action
- */
-export type CardTemplateCountOutputTypeCountPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.PaymentWhereInput
-}
-
 
 export type CardTemplateSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -852,10 +746,9 @@ export type CardTemplateSelect<ExtArgs extends runtime.Types.Extensions.Internal
   createdAt?: boolean
   updatedAt?: boolean
   userId?: boolean
-  price?: boolean
+  creditCost?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   instances?: boolean | Prisma.CardTemplate$instancesArgs<ExtArgs>
-  payments?: boolean | Prisma.CardTemplate$paymentsArgs<ExtArgs>
   _count?: boolean | Prisma.CardTemplateCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["cardTemplate"]>
 
@@ -868,7 +761,7 @@ export type CardTemplateSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   createdAt?: boolean
   updatedAt?: boolean
   userId?: boolean
-  price?: boolean
+  creditCost?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["cardTemplate"]>
 
@@ -881,7 +774,7 @@ export type CardTemplateSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   createdAt?: boolean
   updatedAt?: boolean
   userId?: boolean
-  price?: boolean
+  creditCost?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["cardTemplate"]>
 
@@ -894,14 +787,13 @@ export type CardTemplateSelectScalar = {
   createdAt?: boolean
   updatedAt?: boolean
   userId?: boolean
-  price?: boolean
+  creditCost?: boolean
 }
 
-export type CardTemplateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "visibility" | "svgContent" | "fields" | "createdAt" | "updatedAt" | "userId" | "price", ExtArgs["result"]["cardTemplate"]>
+export type CardTemplateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "visibility" | "svgContent" | "fields" | "createdAt" | "updatedAt" | "userId" | "creditCost", ExtArgs["result"]["cardTemplate"]>
 export type CardTemplateInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   instances?: boolean | Prisma.CardTemplate$instancesArgs<ExtArgs>
-  payments?: boolean | Prisma.CardTemplate$paymentsArgs<ExtArgs>
   _count?: boolean | Prisma.CardTemplateCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CardTemplateIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -916,7 +808,6 @@ export type $CardTemplatePayload<ExtArgs extends runtime.Types.Extensions.Intern
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
     instances: Prisma.$UserCardPayload<ExtArgs>[]
-    payments: Prisma.$PaymentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -927,7 +818,7 @@ export type $CardTemplatePayload<ExtArgs extends runtime.Types.Extensions.Intern
     createdAt: Date
     updatedAt: Date
     userId: string
-    price: number
+    creditCost: number
   }, ExtArgs["result"]["cardTemplate"]>
   composites: {}
 }
@@ -1324,7 +1215,6 @@ export interface Prisma__CardTemplateClient<T, Null = never, ExtArgs extends run
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   instances<T extends Prisma.CardTemplate$instancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CardTemplate$instancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserCardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  payments<T extends Prisma.CardTemplate$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CardTemplate$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1362,7 +1252,7 @@ export interface CardTemplateFieldRefs {
   readonly createdAt: Prisma.FieldRef<"CardTemplate", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"CardTemplate", 'DateTime'>
   readonly userId: Prisma.FieldRef<"CardTemplate", 'String'>
-  readonly price: Prisma.FieldRef<"CardTemplate", 'Float'>
+  readonly creditCost: Prisma.FieldRef<"CardTemplate", 'Int'>
 }
     
 
@@ -1780,30 +1670,6 @@ export type CardTemplate$instancesArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.UserCardScalarFieldEnum | Prisma.UserCardScalarFieldEnum[]
-}
-
-/**
- * CardTemplate.payments
- */
-export type CardTemplate$paymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Payment
-   */
-  select?: Prisma.PaymentSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Payment
-   */
-  omit?: Prisma.PaymentOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PaymentInclude<ExtArgs> | null
-  where?: Prisma.PaymentWhereInput
-  orderBy?: Prisma.PaymentOrderByWithRelationInput | Prisma.PaymentOrderByWithRelationInput[]
-  cursor?: Prisma.PaymentWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.PaymentScalarFieldEnum | Prisma.PaymentScalarFieldEnum[]
 }
 
 /**

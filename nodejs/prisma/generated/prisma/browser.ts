@@ -23,6 +23,11 @@ export * from './enums.js';
  */
 export type CardTemplate = Prisma.CardTemplateModel
 /**
+ * Model CreditPackage
+ * 
+ */
+export type CreditPackage = Prisma.CreditPackageModel
+/**
  * Model Payment
  * 
  */

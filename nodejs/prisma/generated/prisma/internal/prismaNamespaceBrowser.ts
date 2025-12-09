@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   CardTemplate: 'CardTemplate',
+  CreditPackage: 'CreditPackage',
   Payment: 'Payment',
   UserCard: 'UserCard',
   User: 'User'
@@ -82,16 +83,28 @@ export const CardTemplateScalarFieldEnum = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   userId: 'userId',
-  price: 'price'
+  creditCost: 'creditCost'
 } as const
 
 export type CardTemplateScalarFieldEnum = (typeof CardTemplateScalarFieldEnum)[keyof typeof CardTemplateScalarFieldEnum]
 
 
+export const CreditPackageScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  price: 'price',
+  credits: 'credits',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CreditPackageScalarFieldEnum = (typeof CreditPackageScalarFieldEnum)[keyof typeof CreditPackageScalarFieldEnum]
+
+
 export const PaymentScalarFieldEnum = {
   id: 'id',
   amount: 'amount',
-  cardTemplateId: 'cardTemplateId',
+  creditPackageId: 'creditPackageId',
   userId: 'userId',
   status: 'status',
   paymentGatewayId: 'paymentGatewayId',
@@ -121,6 +134,7 @@ export const UserScalarFieldEnum = {
   password: 'password',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
+  credits: 'credits',
   role: 'role'
 } as const
 

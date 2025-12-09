@@ -2,12 +2,14 @@ import prisma from "../src/config/prisma";
 import bcrypt from "bcrypt";
 
 async function main() {
+  // Create Users
   const adminUser = await prisma.user.create({
     data: {
       name: "Admin",
       email: "admin@gitcards.com",
       password: await bcrypt.hash("password", 10),
       role: "ADMIN",
+      credits: 1000,
     },
   });
 
@@ -17,6 +19,50 @@ async function main() {
       email: "user@gitcards.com",
       password: await bcrypt.hash("password", 10),
       role: "USER",
+      credits: 0,
+    },
+  });
+
+  const userWithCredits = await prisma.user.create({
+    data: {
+      name: "User with Credits",
+      email: "richuser@gitcards.com",
+      password: await bcrypt.hash("password", 10),
+      role: "USER",
+      credits: 150,
+    },
+  });
+
+  const smallPackage = await prisma.creditPackage.create({
+    data: {
+      name: "Small Credit Pack",
+      price: 2.5,
+      credits: 50,
+    },
+  });
+
+  const mediumPackage = await prisma.creditPackage.create({
+    data: {
+      name: "Medium Credit Pack",
+      price: 5.0,
+      credits: 100,
+    },
+  });
+
+  const largePackage = await prisma.creditPackage.create({
+    data: {
+      name: "Large Credit Pack",
+      price: 10.0,
+      credits: 250,
+    },
+  });
+
+  await prisma.payment.create({
+    data: {
+      amount: mediumPackage.price,
+      creditPackageId: mediumPackage.id,
+      userId: userWithCredits.id,
+      status: "APPROVED",
     },
   });
 
@@ -32,26 +78,27 @@ async function main() {
         card_title: "string",
         github: "string",
       },
-      price: 0,
+      creditCost: 0,
       visibility: "PUBLIC",
       userId: adminUser.id,
     },
   });
 
-  const personalTemplate = await prisma.cardTemplate.create({
+  const premiumTemplate = await prisma.cardTemplate.create({
     data: {
-      name: "My Personal Template",
+      name: "Premium Animated Template",
       svgContent: `<svg width="300" height="150" xmlns="http://www.w3.org/2000/svg">
                       <rect width="100%" height="100%" fill="#333" />
                       <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="20" fill="#fff">{{github_username}}</text>
                    </svg>`,
       fields: { github_username: "string" },
-      price: 10,
+      creditCost: 75,
       visibility: "PRIVATE",
-      userId: regularUser.id,
+      userId: userWithCredits.id,
     },
   });
 
+  // Create User Cards
   await prisma.userCard.create({
     data: {
       data: {
@@ -66,10 +113,10 @@ async function main() {
   await prisma.userCard.create({
     data: {
       data: {
-        github_username: "admin-github-profile",
+        github_username: "credits-user-profile",
       },
-      templateId: personalTemplate.id,
-      userId: adminUser.id,
+      templateId: premiumTemplate.id,
+      userId: userWithCredits.id,
     },
   });
 
