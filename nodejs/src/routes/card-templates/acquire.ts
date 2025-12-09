@@ -20,7 +20,6 @@ export async function acquireCardTemplate(app: FastifyTypedInstance) {
         },
         security: [{ bearerAuth: [] }],
       },
-      preHandler: [app.authenticate],
     },
     async (request, reply) => {
       const { id } = request.params;

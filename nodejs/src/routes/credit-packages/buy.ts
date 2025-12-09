@@ -5,7 +5,7 @@ import { NotFoundError } from "@/errors/not-found";
 import { PaymentService } from "@/services";
 import { CreditPackageService } from "@/services/credit-package";
 import { MercadoPagoService } from "@/services/mercado-pago-service";
-import { CreditPackageParamsSchema } from "@/schemas/credit-package";
+import { CreditPackageParamsSchema } from "@/schemas/credit-package/base";
 
 export async function buyCreditPackage(app: FastifyTypedInstance) {
   app.withTypeProvider<ZodTypeProvider>().post(
@@ -22,8 +22,7 @@ export async function buyCreditPackage(app: FastifyTypedInstance) {
           }),
         },
         security: [{ bearerAuth: [] }],
-      },
-      preHandler: [app.authenticate],
+      }
     },
     async (request, reply) => {
       const { id } = request.params;

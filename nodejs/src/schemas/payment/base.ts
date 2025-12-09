@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { userId } from "../user";
+import { paymentId } from "./payment-id";
 import { creditPackageId } from "../credit-package";
 import { PaymentStatusSchema } from "./payment-status";
 
