@@ -24,6 +24,7 @@ import { GuestRoutes } from "./routes/_guest";
 import { CardTemplatesRoutes } from "./routes/card-templates";
 import { UserCardRoutes } from "./routes/user-cards";
 import { MercadoPagoRoutes } from "./routes/mercado-pago";
+import { CreditPackagesRoutes } from "./routes/credit-packages";
 
 export const app = fastify();
 
@@ -87,6 +88,7 @@ app.register((app) => {
   app.register(UsersRoutes, { prefix: "/users" });
   app.register(CardTemplatesRoutes, { prefix: "/card-templates" });
   app.register(UserCardRoutes, { prefix: "/user-cards" });
+  app.register(CreditPackagesRoutes, { prefix: "/credit-packages" });
 });
 
 app.listen({ port: env.PORT, host: "0.0.0.0" }).then(async () => {

@@ -1,20 +1,20 @@
 import { FastifyTypedInstance } from "@/@types/fastify";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
-import { BuyCardTemplateSchema } from "@/schemas/card-template/buy";
-import { MercadoPagoService } from "@/services/mercado-pago-service";
 import { z } from "zod";
 import { NotFoundError } from "@/errors/not-found";
-import { CardTemplateService } from "@/services/card-template";
 import { PaymentService } from "@/services";
+import { CreditPackageService } from "@/services/credit-package";
+import { MercadoPagoService } from "@/services/mercado-pago-service";
+import { CreditPackageParamsSchema } from "@/schemas/credit-package";
 
-export async function buyCardTemplate(app: FastifyTypedInstance) {
+export async function buyCreditPackage(app: FastifyTypedInstance) {
   app.withTypeProvider<ZodTypeProvider>().post(
-    "/:cardTemplateId/buy",
+    "/:id/buy",
     {
       schema: {
-        summary: "Buy a new card template",
-        tags: ["Card Templates"],
-        params: BuyCardTemplateSchema,
+        summary: "Buy a credit package",
+        tags: ["Credit Packages"],
+        params: CreditPackageParamsSchema,
         response: {
           201: z.object({
             message: z.string(),
@@ -23,37 +23,35 @@ export async function buyCardTemplate(app: FastifyTypedInstance) {
         },
         security: [{ bearerAuth: [] }],
       },
-      // preHandler: [app.authenticate],
+      preHandler: [app.authenticate],
     },
     async (request, reply) => {
-      const { cardTemplateId } = request.params;
+      const { id } = request.params;
       const userId = request.user!.id;
 
-      const cardTemplate = await CardTemplateService.findById(cardTemplateId);
+      const creditPackage = await CreditPackageService.findById(id);
 
-      if (!cardTemplate) {
-        throw new NotFoundError("Card template not found");
+      if (!creditPackage) {
+        throw new NotFoundError("Credit package not found");
       }
 
       const payment = await PaymentService.create(userId, {
-        cardTemplateId: cardTemplate.id,
-        amount: cardTemplate.price || 0,
+        creditPackageId: creditPackage.id,
+        amount: creditPackage.price,
       });
 
       const { preference_id, payment_url } =
         await MercadoPagoService.createPayment({
           paymentData: {
-            id: cardTemplate.id,
-            description: cardTemplate.name,
+            id: creditPackage.id,
+            description: creditPackage.name,
             quantity: 1,
-            unit_price: cardTemplate.price || 0,
+            unit_price: creditPackage.price,
           },
           external_reference: payment.id,
         });
 
-      await PaymentService.create(userId, {
-        cardTemplateId: cardTemplate.id,
-        amount: cardTemplate.price || 0,
+      await PaymentService.update(payment.id, userId, {
         paymentGatewayId: preference_id,
       });
 

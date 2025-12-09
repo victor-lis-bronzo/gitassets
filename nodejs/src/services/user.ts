@@ -2,8 +2,9 @@ import { prisma } from "@/lib/prisma";
 import bcrypt from "bcrypt";
 import { NotFoundError } from "@/errors/not-found";
 import { SignUpType } from "@/schemas/auth/sign-up";
-import { UserWithoutPasswordType } from "@/schemas/user";
+import { UserIdType, UserWithoutPasswordType } from "@/schemas/user";
 import { NotAuthorizedError } from "@/errors/not-authorized";
+import { InsufficientCreditsError } from "@/errors/insufficient-credits";
 
 export class UserService {
   static async create(data: SignUpType): Promise<UserWithoutPasswordType> {
@@ -44,6 +45,46 @@ export class UserService {
 
     const { password, ...userWithoutPassword } = user;
 
+    return userWithoutPassword;
+  }
+
+  static async addCredits(
+    id: UserIdType,
+    amount: number
+  ): Promise<UserWithoutPasswordType> {
+    const user = await prisma.user.update({
+      where: { id },
+      data: {
+        credits: {
+          increment: amount,
+        },
+      },
+    });
+
+    const { password, ...userWithoutPassword } = user;
+    return userWithoutPassword;
+  }
+
+  static async deductCredits(
+    id: UserIdType,
+    amount: number
+  ): Promise<UserWithoutPasswordType> {
+    const user = await UserService.findById(id);
+
+    if (user.credits < amount) {
+      throw new InsufficientCreditsError();
+    }
+
+    const updatedUser = await prisma.user.update({
+      where: { id },
+      data: {
+        credits: {
+          decrement: amount,
+        },
+      },
+    });
+
+    const { password, ...userWithoutPassword } = updatedUser;
     return userWithoutPassword;
   }
 }

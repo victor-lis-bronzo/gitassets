@@ -7,6 +7,7 @@ export const UserSchema = z.object({
   email: z.string().email(),
   name: z.string().nullable(),
   password: z.string(),
+  credits: z.number().int(),
   createdAt: z.date(),
   updatedAt: z.date(),
   role: userRole,

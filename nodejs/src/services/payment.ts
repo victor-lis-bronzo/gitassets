@@ -10,6 +10,9 @@ import {
 } from "@/schemas/payment";
 
 import { UserIdType } from "@/schemas/user";
+import { UserService } from "./user";
+import { CreditPackageService } from "./credit-package";
+import { PaymentStatus } from "@prisma/generated/prisma/client";
 
 export class PaymentService {
   static async create(
@@ -75,6 +78,13 @@ export class PaymentService {
       where: { id: existingPayment.id },
       data,
     });
+
+    if (payment.status === PaymentStatus.APPROVED) {
+      const creditPackage = await CreditPackageService.findById(
+        payment.creditPackageId
+      );
+      await UserService.addCredits(payment.userId, creditPackage.credits);
+    }
 
     return PaymentSchema.parse(payment);
   }

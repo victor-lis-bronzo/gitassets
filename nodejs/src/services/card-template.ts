@@ -12,6 +12,9 @@ import {
   CardTemplateWithUserType,
 } from "@/schemas/card-template";
 import { UserIdType } from "@/schemas/user";
+import { UserService } from "./user";
+import { UserCardService } from "./user-card";
+import { UserCardType } from "@/schemas/user-card";
 
 export class CardTemplateService {
   static async create(
@@ -41,7 +44,7 @@ export class CardTemplateService {
 
   static async findMany(options?: {
     query?: string;
-    price?: number;
+    creditCost?: number;
   }): Promise<CardTemplateWithUserType[]> {
     const where: Prisma.CardTemplateWhereInput = {};
 
@@ -52,21 +55,13 @@ export class CardTemplateService {
       };
     }
 
-    if (options?.price !== undefined) {
-      switch (options.price) {
-        case 0:
-          where.price = 0;
-          break;
-        case 10:
-          where.price = {
-            lt: 10,
-          };
-          break;
-        case 20:
-          where.price = {
-            lte: 20,
-          };
-          break;
+    if (options?.creditCost !== undefined) {
+      if (options.creditCost === 0) {
+        where.creditCost = 0;
+      } else {
+        where.creditCost = {
+          lte: options.creditCost,
+        };
       }
     }
 
@@ -110,5 +105,20 @@ export class CardTemplateService {
     await prisma.cardTemplate.delete({
       where: { id },
     });
+  }
+
+  static async acquireWithCredits(
+    cardTemplateId: CardTemplateIdType,
+    userId: UserIdType
+  ): Promise<UserCardType> {
+    const cardTemplate = await CardTemplateService.findById(cardTemplateId);
+    await UserService.deductCredits(userId, cardTemplate.creditCost);
+
+    const userCard = await UserCardService.create(userId, {
+      templateId: cardTemplate.id,
+      data: {},
+    });
+
+    return userCard;
   }
 }

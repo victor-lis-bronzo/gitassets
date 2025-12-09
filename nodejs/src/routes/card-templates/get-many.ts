@@ -13,7 +13,7 @@ export async function getCardTemplates(app: FastifyTypedInstance) {
         tags: ["Card Templates"],
         querystring: z.object({
           query: z.string().optional(),
-          price: z.coerce.number().optional(),
+          creditCost: z.coerce.number().optional(),
         }),
         response: {
           200: GetCardTemplatesResponseSchema,
@@ -21,12 +21,11 @@ export async function getCardTemplates(app: FastifyTypedInstance) {
       },
     },
     async (request, reply) => {
-      const { query, price } = request.query;
+      const { query, creditCost } = request.query;
 
-      console.log("Fetching card templates with filters:", { query, price });
       const cardTemplates = await CardTemplateService.findMany({
         query,
-        price,
+        creditCost,
       });
 
       return reply.status(200).send({

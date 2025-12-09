@@ -5,7 +5,6 @@ import {
   PaymentWebhookSchema,
 } from "@/schemas/mercado-pago/payment/webhook";
 import { MercadoPagoService } from "@/services/mercado-pago-service";
-import { UserCardService } from "@/services/user-card";
 import { PaymentService } from "@/services/payment";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
@@ -57,16 +56,9 @@ export function paymentWebhook(app: FastifyTypedInstance) {
         mpPayment.status.toUpperCase()
       );
 
-      const internalPayment = await PaymentService.updateStatus(preferenceId, {
+      await PaymentService.updateStatus(preferenceId, {
         status: paymentStatus,
       });
-
-      if (paymentStatus === "APPROVED") {
-        await UserCardService.create(internalPayment.userId, {
-          templateId: internalPayment.cardTemplateId,
-          data: {},
-        });
-      }
 
       return reply.status(200).send({
         message: "Webhook recebido e processado com sucesso.",
