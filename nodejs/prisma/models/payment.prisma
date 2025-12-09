@@ -1,6 +1,8 @@
 model Payment {
   id             String @id @default(cuid())
 
+  amount        Float
+
   cardTemplateId String
   cardTemplate CardTemplate @relation(fields: [cardTemplateId], references: [id])
 

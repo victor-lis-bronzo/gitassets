@@ -8,6 +8,7 @@ export const CreatePaymentSchema = PaymentSchema.omit({
   userId: true,
   status: true,
   paymentGatewayId: true,
+  // amount: true,
 }).merge(z.object({
   paymentGatewayId: z.string().optional(),
 }));
