@@ -3,7 +3,7 @@ import { ZodTypeProvider } from "fastify-type-provider-zod";
 import {
   CardTemplateParamsSchema,
   GetCardTemplateResponseSchema,
-} from "@/schemas/card-template";
+} from "@schemas/card-template";
 import { CardTemplateService } from "@/services/card-template";
 
 export async function getCardTemplate(app: FastifyTypedInstance) {

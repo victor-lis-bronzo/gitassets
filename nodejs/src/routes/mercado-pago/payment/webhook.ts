@@ -3,12 +3,12 @@ import { NotAuthorizedError } from "@/errors/not-authorized";
 import {
   PaymentSignatureSchema,
   PaymentWebhookSchema,
-} from "@/schemas/mercado-pago/payment/webhook";
+} from "@schemas/mercado-pago/payment/webhook";
 import { MercadoPagoService } from "@/services/mercado-pago-service";
 import { PaymentService } from "@/services/payment";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
-import { PaymentStatusSchema } from "@/schemas/payment";
+import { PaymentStatusSchema } from "@schemas/payment";
 
 export function paymentWebhook(app: FastifyTypedInstance) {
   app.withTypeProvider<ZodTypeProvider>().post(

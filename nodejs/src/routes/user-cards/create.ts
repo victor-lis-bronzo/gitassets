@@ -4,7 +4,7 @@ import {
   CreateUserCardSchema,
   CreateUserCardType,
   GetUserCardResponseSchema,
-} from "@/schemas/user-card";
+} from "@schemas/user-card";
 import { UserCardService } from "@/services/user-card";
 
 export async function createUserCard(app: FastifyTypedInstance) {

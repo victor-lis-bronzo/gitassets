@@ -4,8 +4,8 @@ import { CardTemplateService } from "@/services/card-template";
 import {
   CardTemplateParamsSchema,
   GetCardTemplateResponseSchema,
-} from "@/schemas/card-template";
-import { GetUserCardResponseSchema } from "@/schemas/user-card";
+} from "@schemas/card-template";
+import { GetUserCardResponseSchema } from "@schemas/user-card";
 
 export async function acquireCardTemplate(app: FastifyTypedInstance) {
   app.withTypeProvider<ZodTypeProvider>().post(

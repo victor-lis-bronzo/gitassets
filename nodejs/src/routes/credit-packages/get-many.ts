@@ -1,6 +1,6 @@
 import { FastifyTypedInstance } from "@/@types/fastify";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
-import { GetCreditPackagesResponseSchema } from "@/schemas/credit-package/base";
+import { GetCreditPackagesResponseSchema } from "@schemas/credit-package/base";
 import { CreditPackageService } from "@/services/credit-package";
 
 export async function getCreditPackages(app: FastifyTypedInstance) {

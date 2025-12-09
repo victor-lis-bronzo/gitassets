@@ -4,7 +4,7 @@ import {
   UserCardParamsSchema,
   UpdateUserCardSchema,
   GetUserCardResponseSchema,
-} from "@/schemas/user-card";
+} from "@schemas/user-card";
 import { UserCardService } from "@/services/user-card";
 import { NotAuthorizedError } from "@/errors/not-authorized";
 

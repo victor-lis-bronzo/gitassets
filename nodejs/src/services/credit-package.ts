@@ -5,7 +5,7 @@ import {
   CreditPackageIdType,
   CreditPackageSchema,
   CreditPackageType,
-} from "@/schemas/credit-package/base";
+} from "@schemas/credit-package/base";
 
 export class CreditPackageService {
   static async findById(id: CreditPackageIdType): Promise<CreditPackageType> {

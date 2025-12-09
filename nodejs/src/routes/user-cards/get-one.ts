@@ -3,7 +3,7 @@ import { ZodTypeProvider } from "fastify-type-provider-zod";
 import {
   UserCardParamsSchema,
   GetUserCardResponseSchema,
-} from "@/schemas/user-card";
+} from "@schemas/user-card";
 import { UserCardService } from "@/services/user-card";
 
 export async function getUserCard(app: FastifyTypedInstance) {

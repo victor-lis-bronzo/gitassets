@@ -3,8 +3,8 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { env } from "@/config/env";
 import { InvalidCredentials } from "@/errors/invalid-credentials";
-import { SignInType } from "@/schemas/auth/sign-in";
-import { UserType, UserWithoutPasswordType } from "@/schemas/user";
+import { SignInType } from "@schemas/auth/sign-in";
+import { UserType, UserWithoutPasswordType } from "@schemas/user";
 
 export class AuthService {
   static async signIn({ email, password }: SignInType): Promise<UserType> {

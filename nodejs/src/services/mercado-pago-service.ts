@@ -1,9 +1,9 @@
 import { env } from "@/config/env";
 import { NotFoundError } from "@/errors/not-found";
 import { mpPayment, mpPreference } from "@/lib/mercado-pago/mercado-pago";
-import { CreatePreferenceType } from "@/schemas/mercado-pago/preference/create";
-import { GetPaymentType } from "@/schemas/mercado-pago/payment/get";
-import { GetPreferenceType } from "@/schemas/mercado-pago/preference/get";
+import { CreatePreferenceType } from "@schemas/mercado-pago/preference/create";
+import { GetPaymentType } from "@schemas/mercado-pago/payment/get";
+import { GetPreferenceType } from "@schemas/mercado-pago/preference/get";
 import crypto from "crypto";
 import { InvalidSignature } from "@/errors/invalid-signature";
 

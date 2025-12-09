@@ -1,6 +1,6 @@
 import { FastifyTypedInstance } from "@/@types/fastify";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
-import { SignUpResponseSchema, SignUpSchema } from "../../schemas/auth/sign-up";
+import { SignUpResponseSchema, SignUpSchema } from "@schemas/auth/sign-up";
 import { UserService } from "@/services/user";
 
 export async function signUp(app: FastifyTypedInstance) {

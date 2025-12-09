@@ -2,7 +2,7 @@ import { FastifyTypedInstance } from "@/@types/fastify";
 import { authenticate } from "@/middlewares/authenticate";
 import {
   ProfileResponseSchema,
-} from "@/schemas/user";
+} from "@schemas/user";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
 
 export async function getProfile(app: FastifyTypedInstance) {

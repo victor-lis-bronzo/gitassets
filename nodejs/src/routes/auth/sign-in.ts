@@ -4,7 +4,7 @@ import { AuthService } from "@/services/auth";
 import { FastifyTypedInstance } from "@/@types/fastify";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
-import { SignInResponseSchema, SignInSchema } from "../../schemas/auth/sign-in";
+import { SignInResponseSchema, SignInSchema } from "@schemas/auth/sign-in";
 
 export function signIn(app: FastifyTypedInstance) {
   app.withTypeProvider<ZodTypeProvider>().post(

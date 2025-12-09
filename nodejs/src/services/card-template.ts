@@ -10,11 +10,11 @@ import {
   UpdateCardTemplateType,
   CardTemplateWithUserSchema,
   CardTemplateWithUserType,
-} from "@/schemas/card-template";
-import { UserIdType } from "@/schemas/user";
+} from "@schemas/card-template";
+import { UserIdType } from "@schemas/user";
 import { UserService } from "./user";
 import { UserCardService } from "./user-card";
-import { UserCardType } from "@/schemas/user-card";
+import { UserCardType } from "@schemas/user-card";
 
 export class CardTemplateService {
   static async create(

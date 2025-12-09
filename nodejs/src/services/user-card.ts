@@ -8,9 +8,9 @@ import {
   UserCardType,
   CreateUserCardType,
   UpdateUserCardType,
-} from "@/schemas/user-card";
+} from "@schemas/user-card";
 
-import { UserIdType } from "@/schemas/user";
+import { UserIdType } from "@schemas/user";
 
 export class UserCardService {
   static async create(

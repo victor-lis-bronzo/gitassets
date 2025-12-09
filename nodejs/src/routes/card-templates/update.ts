@@ -4,7 +4,7 @@ import {
   CardTemplateParamsSchema,
   UpdateCardTemplateSchema,
   GetCardTemplateResponseSchema,
-} from "@/schemas/card-template";
+} from "@schemas/card-template";
 import { CardTemplateService } from "@/services/card-template";
 import { NotAuthorizedError } from "@/errors/not-authorized";
 

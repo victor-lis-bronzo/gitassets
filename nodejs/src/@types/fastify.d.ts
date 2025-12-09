@@ -1,4 +1,4 @@
-import { UserWithoutPasswordType } from "@/schemas/user";
+import { UserWithoutPasswordType } from "@schemas/user";
 import type {
   FastifyBaseLogger,
   FastifyInstance,

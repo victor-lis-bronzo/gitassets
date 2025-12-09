@@ -7,9 +7,9 @@ import {
   PaymentType,
   CreatePaymentType,
   UpdatePaymentType,
-} from "@/schemas/payment";
+} from "@schemas/payment";
 
-import { UserIdType } from "@/schemas/user";
+import { UserIdType } from "@schemas/user";
 import { UserService } from "./user";
 import { CreditPackageService } from "./credit-package";
 import { PaymentStatus } from "@prisma/generated/prisma/client";

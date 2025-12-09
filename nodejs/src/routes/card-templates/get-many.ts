@@ -1,6 +1,6 @@
 import { FastifyTypedInstance } from "@/@types/fastify";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
-import { GetCardTemplatesResponseSchema } from "@/schemas/card-template";
+import { GetCardTemplatesResponseSchema } from "@schemas/card-template";
 import { CardTemplateService } from "@/services/card-template";
 import z from "zod";
 
