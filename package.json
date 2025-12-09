@@ -1,5 +1,6 @@
 {
   "name": "gitcards",
+  "type": "module",
   "version": "1.0.0",
   "description": "Backend for GitCards",
   "main": "index.js",

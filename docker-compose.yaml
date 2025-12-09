@@ -14,25 +14,25 @@ services:
     networks:
       - gitcards-network
     
-  api:
-    container_name: gitcards_api
-    build:
-      context: ./nodejs
-      dockerfile: Dockerfile
-    restart: unless-stopped
-    environment:
-      - DATABASE_URL=${DATABASE_URL}
-      - JWT_SECRET=${JWT_SECRET}
-      - PORT=${PORT}
-      - MERCADO_PAGO_ACCESS_TOKEN=${MERCADO_PAGO_ACCESS_TOKEN}
-      - MERCADO_PAGO_WEBHOOK_URL=${MERCADO_PAGO_WEBHOOK_URL}
-      - MERCADO_PAGO_WEBHOOK_SECRET=${MERCADO_PAGO_WEBHOOK_SECRET}
-    depends_on:
-      - db
-    ports:
-      - "3333:3435"
-    networks:
-      - gitcards-network
+  # api:
+  #   container_name: gitcards_api
+  #   build:
+  #     context: ./nodejs
+  #     dockerfile: Dockerfile
+  #   restart: unless-stopped
+  #   environment:
+  #     - DATABASE_URL=${DATABASE_URL}
+  #     - JWT_SECRET=${JWT_SECRET}
+  #     - PORT=${PORT}
+  #     - MERCADO_PAGO_ACCESS_TOKEN=${MERCADO_PAGO_ACCESS_TOKEN}
+  #     - MERCADO_PAGO_WEBHOOK_URL=${MERCADO_PAGO_WEBHOOK_URL}
+  #     - MERCADO_PAGO_WEBHOOK_SECRET=${MERCADO_PAGO_WEBHOOK_SECRET}
+  #   depends_on:
+  #     - db
+  #   ports:
+  #     - "3333:3435"
+  #   networks:
+  #     - gitcards-network
 
   nginx:
     container_name: gitcards_nginx
