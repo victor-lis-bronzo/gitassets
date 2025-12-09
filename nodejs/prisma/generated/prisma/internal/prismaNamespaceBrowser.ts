@@ -90,6 +90,7 @@ export type CardTemplateScalarFieldEnum = (typeof CardTemplateScalarFieldEnum)[k
 
 export const PaymentScalarFieldEnum = {
   id: 'id',
+  amount: 'amount',
   cardTemplateId: 'cardTemplateId',
   userId: 'userId',
   status: 'status',
