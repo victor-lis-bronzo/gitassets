@@ -15,6 +15,7 @@ export class MercadoPagoService {
     paymentData: CreatePreferenceType;
     external_reference?: string;
   }): Promise<{ preference_id: string; payment_url: string }> {
+    const baseUrl = process.env.API_BASE_URL || "http://localhost:3435"; // Defina isso no seu env
     const preference = await mpPreference.create({
       body: {
         items: [
@@ -30,9 +31,9 @@ export class MercadoPagoService {
         //   default_payment_method_id: "pix",
         // },
         back_urls: {
-          success: `/payment/success`,
-          failure: `/payment/failure`,
-          pending: `/payment/pending`,
+          success: `${baseUrl}/payment/success`,
+          failure: `${baseUrl}/payment/failure`,
+          pending: `${baseUrl}/payment/pending`,
         },
       },
     });
