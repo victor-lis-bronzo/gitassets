@@ -5,6 +5,7 @@ import {
   hasZodFastifySchemaValidationErrors,
   isResponseSerializationError,
 } from "fastify-type-provider-zod";
+import { InsufficientCreditsError } from "./insufficient-credits";
 
 type FastifyErrorHandler = FastifyInstance["errorHandler"];
 
@@ -47,6 +48,16 @@ export const errorHandler: FastifyErrorHandler = (error, request, reply) => {
 
   if (error instanceof NotFoundError) {
     return reply.status(404).send({
+      message: error.message,
+      details: {
+        method: request.method,
+        url: request.url,
+      },
+    });
+  }
+
+  if (error instanceof InsufficientCreditsError) {
+    return reply.status(402).send({
       message: error.message,
       details: {
         method: request.method,
