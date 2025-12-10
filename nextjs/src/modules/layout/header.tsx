@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useSession } from "next-auth/react";
 import { UserMenu } from "../../app/(public)/home/components/user-menu";
 import { useRouter } from "next/navigation";
+import { CoinsIcon } from "lucide-react";
 
 export function Header() {
   const { data: session } = useSession();
@@ -60,7 +61,13 @@ export function Header() {
           </Button> */}
 
           {session?.user ? (
-            <UserMenu user={session.user} />
+            <>
+              <UserMenu user={session.user} />
+              <span className="flex justify-center items-center">
+                <CoinsIcon className="w-5 h-5 inline-block text-yellow-400 mr-1.5" />
+                <h1 className="text-white font-bold">{session.user.credits} credits</h1>
+              </span>
+            </>
           ) : (
             <Button
               variant="outline"

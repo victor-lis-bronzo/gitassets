@@ -9,22 +9,22 @@ import { FeaturedAssetsHeader } from "./featured-assets-header";
 import { PriceFilters } from "./price-filters";
 
 export function Marketplace() {
-  const [price, setPrice] = useState<number | null>(null);
+  const [creditCost, setCreditCost] = useState<number | null>(null);
   const [query, setQuery] = useState("");
 
   const { data: assets, isLoading } = useGetAllCardTemplates({
     query,
-    price,
+    creditCost,
   });
 
   return (
     <section className="container mx-auto px-6 py-12 flex flex-col lg:flex-row gap-10">
       <aside className="w-full lg:w-64 flex-shrink-0 space-y-8">
         <Separator className="bg-gray-800" />
-        <PriceFilters 
-          selectedPrice={price} 
+        <PriceFilters
+          selectedPrice={creditCost}
           onPriceChange={(value) => {
-            setPrice(value);
+            setCreditCost(value);
           }}
         />
       </aside>

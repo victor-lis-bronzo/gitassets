@@ -38,6 +38,8 @@ export const nextAuthOptions: NextAuthOptions = {
               id: backendResponse.user.id,
               name: backendResponse.user.name,
               email: backendResponse.user.email,
+              credits: backendResponse.user.credits,
+              role: backendResponse.user.role,
               token: backendResponse.token,
             };
           }
@@ -65,6 +67,8 @@ export const nextAuthOptions: NextAuthOptions = {
           id: user.id,
           name: user.name,
           email: user.email,
+          credits: user.credits,
+          role: user.role,
         };
       }
       return token;
@@ -74,6 +78,8 @@ export const nextAuthOptions: NextAuthOptions = {
         session.user.id = token.user.id;
         session.user.name = token.user.name;
         session.user.email = token.user.email;
+        session.user.credits = token.user.credits;
+        session.user.role = token.user.role;
       }
       if (token.accessToken) {
         session.accessToken = token.accessToken;

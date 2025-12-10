@@ -49,26 +49,24 @@ export function FeaturedAssets({ assets }: FeaturedAssetsProps) {
             </DialogContent>
           </Dialog>
 
-          <CardContent className="p-5 flex-1 flex flex-col">
+          <CardContent className="px-5 py-2 flex-1 flex flex-col">
             <div className="flex justify-between items-start mb-2">
               <h4 className="text-lg font-semibold text-white group-hover:text-blue-400 transition-colors cursor-pointer truncate pr-2">
                 {asset.name}
               </h4>
             </div>
-            <p className="text-xs text-gray-500 mb-4">By {asset.user.name}</p>
+            <p className="text-xs text-gray-500">By {asset.user.name}</p>
           </CardContent>
 
-          <CardFooter className="p-5 pt-0 mt-auto flex items-center gap-3 border-t border-gray-800/50 pt-4">
+          <CardFooter className="px-5 py-0 mt-auto flex items-center gap-3 border-t border-gray-800/50 pt-4">
             <span className="text-lg font-bold text-white">
               {asset.creditCost} Credits
             </span>
             <div className="flex-1"></div>
             <Button
               size="sm"
-              className="bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-900/20"
-              onClick={() => {
-                buyCardTemplate({ cardTemplateId: asset.id });
-              }}
+              className="bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-900/20 cursor-pointer"
+              variant="default"
             >
               Buy
             </Button>

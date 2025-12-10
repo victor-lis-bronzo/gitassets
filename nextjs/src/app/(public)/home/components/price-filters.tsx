@@ -6,8 +6,8 @@ import { Button } from "@/components/ui/button";
 
 const PRICE_OPTIONS = [
   { label: "Free Assets", value: 0 },
-  { label: "Under $10", value: 10 },
-  { label: "Premium (under $20)", value: 20 },
+  { label: "Under 100 credits", value: 100 },
+  { label: "Premium (under 200 credits)", value: 200 },
 ];
 
 type PriceFiltersProps = {
