@@ -1,11 +1,10 @@
-import { UserCard } from "@/_types/user-card";
+import { UserCardType } from "@schemas/user-card";
 import api from "@/config/api/client";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-export type UpdateUserCardPayload = Partial<Pick<UserCard, "data" | "templateId">>;
-
+export type UpdateUserCardPayload = Partial<Pick<UserCardType, "data" | "templateId">>;
 export const updateUserCardFn = async ({ id, payload }: { id: string; payload: UpdateUserCardPayload }) => {
-  const response = await api.put<{ userCard: UserCard }>(
+  const response = await api.put<{ userCard: UserCardType }>(
     `/user-cards/${id}`,
     payload
   );

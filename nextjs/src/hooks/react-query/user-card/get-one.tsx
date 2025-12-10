@@ -1,18 +1,18 @@
-import { UserCard } from "@/_types/user-card";
+import { UserCardType } from "@schemas/user-card";
 import api from "@/config/api/client";
 import { useQuery } from "@tanstack/react-query";
 
 export type UseGetUserCardOptions = {
   id: string;
   enabled?: boolean;
-  initialData?: UserCard;
+  initialData?: UserCardType;
 };
 
 export const getUserCardFn = async (id: string) => {
-  const response = await api.get<{ userCard: UserCard }>(
+  const response = await api.get<{ userCard: UserCardType }>(
     `/user-cards/${id}`
   );
-  return response.data.userCard as UserCard;
+  return response.data.userCard as UserCardType;
 };
 
 export default function useGetUserCard(

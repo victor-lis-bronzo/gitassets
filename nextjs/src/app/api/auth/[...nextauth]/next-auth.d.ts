@@ -1,9 +1,9 @@
-import { OperatorType } from "@packages/schemas/auth/operator";
+import { UserWithoutPasswordType } from "@schemas/user";
 import { DefaultSession } from "next-auth";
 
 declare module "next-auth" {
   interface Session {
-    user: OperatorType & DefaultSession["user"];
+    user: UserWithoutPasswordType & DefaultSession["user"];
     accessToken?: string;
   }
 }

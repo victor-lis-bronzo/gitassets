@@ -1,8 +1,9 @@
-import { CardTemplate } from "@/_types/card-template";
+import { CardTemplateType } from "@schemas/card-template";
 
-export default function ExampleCardImage({ asset }: { asset: CardTemplate }) {
-  const processedSvg = Object.keys(asset.fields).reduce((svg, key) => {
-    return svg.replaceAll(`{{${key}}}`, asset.fields[key]);
+export default function ExampleCardImage({ asset }: { asset: CardTemplateType }) {
+  const fields = asset.fields as Record<string, string> || {};
+  const processedSvg = Object.keys(fields).reduce((svg, key) => {
+    return svg.replaceAll(`{{${key}}}`, fields[key]);
   }, asset.svgContent);
 
   return (

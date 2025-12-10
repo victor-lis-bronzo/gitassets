@@ -1,6 +1,6 @@
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { CardTemplate } from "@/_types/card-template";
+import { CardTemplateWithUserType } from "@schemas/card-template";
 import ExampleCardImage from "./example-card-image";
 import {
   Dialog,
@@ -11,7 +11,7 @@ import {
 import useBuyCardTemplate from "@/hooks/react-query/card-template/buy";
 
 type FeaturedAssetsProps = {
-  assets: CardTemplate[];
+  assets: CardTemplateWithUserType[];
 };
 
 export function FeaturedAssets({ assets }: FeaturedAssetsProps) {
@@ -60,10 +60,7 @@ export function FeaturedAssets({ assets }: FeaturedAssetsProps) {
 
           <CardFooter className="p-5 pt-0 mt-auto flex items-center gap-3 border-t border-gray-800/50 pt-4">
             <span className="text-lg font-bold text-white">
-              {new Intl.NumberFormat("pt-BR", {
-                style: "currency",
-                currency: "BRL",
-              }).format(asset.price)}
+              {asset.creditCost} Credits
             </span>
             <div className="flex-1"></div>
             <Button

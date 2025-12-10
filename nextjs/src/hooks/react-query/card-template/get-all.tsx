@@ -1,4 +1,4 @@
-import { CardTemplate } from "@/_types/card-template";
+import { CardTemplateWithUserType } from "@schemas/card-template";
 import api from "@/config/api/client";
 import { useServerAPI } from "@/config/api/server";
 import { useQuery } from "@tanstack/react-query";
@@ -6,11 +6,11 @@ import { useQuery } from "@tanstack/react-query";
 export type UseGetAllCardTemplatesOptions = {
   enabled?: boolean;
   query?: string;
-  price?: number | null;
-  initialData?: CardTemplate[];
+  creditCost?: number | null;
+  initialData?: CardTemplateWithUserType[];
 };
 
-export const getAllCardTemplatesFn = async ({ query, price }: { query?: string; price?: number | null }) => {
+export const getAllCardTemplatesFn = async ({ query, creditCost }: { query?: string; creditCost?: number | null }) => {
   const isClientSide = typeof window !== "undefined";
 
   const params = {} as Record<string, string | number | null>;
@@ -19,18 +19,18 @@ export const getAllCardTemplatesFn = async ({ query, price }: { query?: string; 
     params.query = query;
   }
 
-  if (price !== undefined && price !== null) {
-    params.price = price;
+  if (creditCost !== undefined && creditCost !== null) {
+    params.creditCost = creditCost;
   }
 
   if (isClientSide) {
-    const response = await api.get<{ cardTemplates: CardTemplate[] }>(
+    const response = await api.get<{ cardTemplates: CardTemplateWithUserType[] }>(
       "/card-templates",
       {
         params,
       }
     );
-    return response.data.cardTemplates as CardTemplate[];
+    return response.data.cardTemplates as CardTemplateWithUserType[];
   } else {
     const response = await useServerAPI({
       method: "GET",
@@ -43,7 +43,7 @@ export const getAllCardTemplatesFn = async ({ query, price }: { query?: string; 
       return [];
     }
 
-    return (await response?.json()).cardTemplates as CardTemplate[];
+    return (await response?.json()).cardTemplates as CardTemplateWithUserType[];
   }
 };
 
@@ -51,9 +51,9 @@ export default function useGetAllCardTemplates(
   options?: UseGetAllCardTemplatesOptions
 ) {
   return useQuery({
-    queryKey: ["card-templates", { query: options?.query, price: options?.price }],
+    queryKey: ["card-templates", { query: options?.query, creditCost: options?.creditCost }],
 
-    queryFn: () => getAllCardTemplatesFn({ query: options?.query, price: options?.price }),
+    queryFn: () => getAllCardTemplatesFn({ query: options?.query, creditCost: options?.creditCost }),
     enabled: options?.enabled,
     initialData: options?.initialData,
     staleTime: 1000 * 60 * 1,

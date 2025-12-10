@@ -1,18 +1,18 @@
-import { CardTemplate } from "@/_types/card-template";
+import { CardTemplateType } from "@schemas/card-template";
 import api from "@/config/api/client";
 import { useQuery } from "@tanstack/react-query";
 
 export type UseGetCardTemplateOptions = {
   id: string;
   enabled?: boolean;
-  initialData?: CardTemplate;
+  initialData?: CardTemplateType;
 };
 
 export const getCardTemplateFn = async (id: string) => {
-  const response = await api.get<{ cardTemplate: CardTemplate }>(
+  const response = await api.get<{ cardTemplate: CardTemplateType }>(
     `/card-templates/${id}`
   );
-  return response.data.cardTemplate as CardTemplate;
+  return response.data.cardTemplate as CardTemplateType;
 };
 
 export default function useGetCardTemplate(
