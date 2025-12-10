@@ -8,7 +8,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import useBuyCardTemplate from "@/hooks/react-query/card-template/buy";
+import useAcquireCardTemplate from "@/hooks/react-query/card-template/acquire";
 
 type FeaturedAssetsProps = {
   assets: CardTemplateWithUserType[];
@@ -16,7 +16,7 @@ type FeaturedAssetsProps = {
 
 export function FeaturedAssets({ assets }: FeaturedAssetsProps) {
   const featureCards = assets || [];
-  const { mutate: buyCardTemplate } = useBuyCardTemplate();
+  const { mutate: acquireCardTemplate } = useAcquireCardTemplate();
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
@@ -67,6 +67,11 @@ export function FeaturedAssets({ assets }: FeaturedAssetsProps) {
               size="sm"
               className="bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-900/20 cursor-pointer"
               variant="default"
+              onClick={() => {
+                acquireCardTemplate({
+                  cardTemplateId: asset.id,
+                });
+              }}
             >
               Buy
             </Button>

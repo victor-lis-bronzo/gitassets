@@ -4,19 +4,15 @@ import { AxiosError } from "axios";
 import { useSession } from "next-auth/react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import { GetUserCardResponseType } from "@schemas/user-card";
 
-export type BuyCardTemplateResponse = {
-  message: string;
-  payment_url: string;
-};
-
-export const buyCardTemplateFn = async ({
+export const acquireCardTemplateFn = async ({
   cardTemplateId,
 }: {
   cardTemplateId: string;
 }) => {
-  const response = await api.post<BuyCardTemplateResponse>(
-    `/card-templates/${cardTemplateId}/buy`
+  const response = await api.post<GetUserCardResponseType>(
+    `/card-templates/${cardTemplateId}/acquire`
   );
   return response.data;
 };
@@ -25,12 +21,12 @@ type ApiError = {
   message: string;
 };
 
-export default function useBuyCardTemplate() {
+export default function useAcquireCardTemplate() {
   const { status } = useSession();
   const router = useRouter();
 
   return useMutation<
-    BuyCardTemplateResponse,
+    GetUserCardResponseType,
     AxiosError<ApiError> | Error,
     { cardTemplateId: string }
   >({
@@ -38,16 +34,16 @@ export default function useBuyCardTemplate() {
       if (status !== "authenticated") {
         throw new Error("UNAUTHENTICATED");
       }
-      return buyCardTemplateFn(variables);
+      return acquireCardTemplateFn(variables);
     },
     onSuccess: (data) => {
-      toast.success(data.message || "Redirecting to payment...");
-      window.location.href = data.payment_url;
+      toast.success("Card acquired successfully!");
+      router.push(`/customizer`);
     },
     onError: (error) => {
       if (error instanceof Error && error.message === "UNAUTHENTICATED") {
-        toast.error("You must be logged in to make a purchase.");
-        router.push("/login");  
+        toast.error("You must be logged in to acquire a card.");
+        router.push("/login");
       } else if (error instanceof AxiosError) {
         const errorMessage =
           error.response?.data?.message || "An unexpected error occurred.";
