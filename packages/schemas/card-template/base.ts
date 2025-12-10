@@ -3,7 +3,7 @@ import { userId } from "../user";
 import { cardTemplateId } from "./card-template-id";
 import { CardVisibilitySchema } from "./visibility";
 
-const FieldDefinitionSchema = z.object({
+export const FieldDefinitionSchema = z.object({
   key: z.string(),
   label: z.string(),
   type: z.enum(["text", "number", "color", "select", "boolean"]),
@@ -12,6 +12,8 @@ const FieldDefinitionSchema = z.object({
   options: z.array(z.object({ label: z.string(), value: z.string() })).optional(),
   description: z.string().optional(),
 });
+
+export type FieldDefinitionType = z.infer<typeof FieldDefinitionSchema>;
 
 export const CardTemplateSchema = z.object({
   id: cardTemplateId,

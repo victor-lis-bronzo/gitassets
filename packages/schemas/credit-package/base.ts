@@ -1,7 +1,8 @@
 import { z } from "zod";
+import { creditPackageId } from "./credit-package-id";
 
 export const CreditPackageSchema = z.object({
-  id: z.string().cuid(),
+  id: creditPackageId,
   name: z.string(),
   price: z.number(),
   credits: z.number().int(),
@@ -18,9 +19,8 @@ export const GetCreditPackagesResponseSchema = z.object({
 });
 
 export const CreditPackageParamsSchema = z.object({
-  id: z.string().cuid(),
+  id: creditPackageId,
 });
 
 
 export type CreditPackageType = z.infer<typeof CreditPackageSchema>;
-export type CreditPackageIdType = CreditPackageType["id"];

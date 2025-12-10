@@ -20,7 +20,6 @@ The project is structured as a typical NestJS application with modules, controll
 
 - It uses `Prisma` for database access, with the service encapsulated in a `PrismaModule`.
 - The application is divided into feature modules like `AuthModule` and `UsersModule`.
-- It uses Data Transfer Objects (DTOs) for validating request payloads.
 - The database schemas are defined in `nestjs/prisma/models`.
 - The application is containerized using Docker, with a `docker-compose.yaml` file for setting up the PostgreSQL database.
 
