@@ -1,88 +1,89 @@
-# Gemini Project Context: GitCards Backend
+# Gemini Project Context: GitCards
 
-This document provides a comprehensive overview of the GitCards backend project, intended to be used as a context for AI-powered development assistance.
+This document provides a comprehensive overview of the GitCards monorepo project, intended to be used as a context for AI-powered development assistance. The project is a full-stack application with a Next.js frontend and a Node.js (Fastify) backend.
 
-## Project Overview
+## Global Conventions
 
-This is a NestJS-based backend for the "GitCards" application. It uses a modern TypeScript stack and follows the standard NestJS project structure.
+- **Typings RULE**: The `nextjs` and `nodejs` packages **MUST NOT** contain individual or "local" TypeScript typings. **ALL** type definitions **MUST** be centralized in the `packages/schemas` directory to ensure consistency and a single source of truth across the monorepo. Any new typings must be added there, and existing local typings must be migrated.
+
+## Frontend (Next.js)
+
+This is a [Next.js](https://nextjs.org/) project bootstrapped with `create-next-app`. It serves as the frontend for the Git Cards application. The project uses the App Router paradigm introduced in Next.js 13.
 
 ### Main Technologies
 
-- **Framework**: NestJS (v11) with Fastify
+- **Framework**: Next.js
 - **Language**: TypeScript
-- **Database ORM**: Prisma (v7)
+- **Styling**: Tailwind CSS
+- **UI Framework**: React
+- **UI Components**: Shadcn/ui (Radix UI Primitives), Lucide React, Phosphor Icons
+- **State Management & Data Fetching**:
+    - **TanStack Query**: Asynchronous state management and API caching.
+- **Forms & Validation**: React Hook Form, Zod
+- **Authentication**: NextAuth.js
+- **Networking**: React Query (Axios)
+
+### Architecture
+
+The project follows a modular structure using the Next.js App Router, emphasizing separation of concerns through specialized directories.
+
+- **`src/app`**: Contains the main application routes, layouts, and providers.
+    - **`(authenticated)`**: Route group for pages requiring authentication.
+    - **`api/auth`**: NextAuth.js route handlers.
+    - **`guest`**: Public routes for guests.
+    - **`login`**: Authentication pages.
+    - **`ui`**: This directory contains visual reference components and pages (`/ui/marketplace`, `/ui/customize`, `/ui/profile`, `/ui/sign`). **These files should not be altered, as they serve purely as visual examples and will not be integrated into the final application logic.**
+- **`src/modules`**: Encapsulates feature-specific logic and UI components.
+- **`src/components`**: Reusable UI components.
+- **`src/hooks`**: Custom React hooks, especially for API calls using TanStack Query.
+- **`src/lib`**: Utility libraries and configurations (e.g., Axios clients).
+- **`src/config`**: Configuration files (e.g., environment variable validation).
+
+### Building and Running (in `./nextjs`)
+
+- **Install dependencies**: `pnpm install`
+- **Run development server**: `pnpm run dev` (http://localhost:3000)
+- **Build for production**: `pnpm run build`
+- **Start production server**: `pnpm run start`
+
+### Development Conventions
+
+- **Styling**: Utility-first CSS with Tailwind CSS.
+- **Data Fetching**: API calls are abstracted into custom hooks in `src/hooks/api`.
+- **Path Aliases**: `@/*` maps to `src/*`.
+
+## Backend (Node.js)
+
+This is a Fastify-based backend for the "GitCards" application.
+
+### Main Technologies
+
+- **Framework**: Fastify
+- **Language**: TypeScript
+- **Database ORM**: Prisma
 - **Database**: PostgreSQL (managed via Docker)
 - **API Documentation**: Swagger (OpenAPI)
 
 ### Architecture
 
-The project is structured as a typical NestJS application with modules, controllers, and services.
+- **`src/services`**: Encapsulates business logic and database interactions.
+- **`src/routes`**: Handles request parsing and response formatting.
+- **`src/schemas`**: Contains Zod schemas for request validation and response shaping.
+- **`prisma/models`**: Defines the database schema.
+- The application is containerized using Docker.
 
-- It uses `Prisma` for database access, with the service encapsulated in a `PrismaModule`.
-- The application is divided into feature modules like `AuthModule` and `UsersModule`.
-- The database schemas are defined in `nestjs/prisma/models`.
-- The application is containerized using Docker, with a `docker-compose.yaml` file for setting up the PostgreSQL database.
+### Building and Running (in `./nodejs`)
 
-## Building and Running
+- **Prerequisites**: Node.js, pnpm, Docker
+- **Run development server**: `pnpm run dev` (http://localhost:3001 - assuming different port from frontend)
+- **Start database**: `pnpm run docker-compose`
+- **Build for production**: `pnpm run build`
+- **Run migrations**: `pnpm run migrate`
+- **Seed database**: `pnpm run seed`
 
-### Prerequisites
+### Development Conventions
 
-- Node.js and npm (or pnpm/yarn)
-- Docker
+- **API**: The API is documented using Swagger, with DTOs defined via Zod.
+- **Database**: The database schema is managed with Prisma.
 
-### Setup
-
-1.  Install dependencies for the NestJS application:
-
-    ```bash
-    cd nestjs
-    pnpm install
-    ```
-
-2.  Create a `.env` file in the `nestjs` directory with the following variables for the database connection:
-    ```
-    DATABASE_URL="postgresql://<user>:<password>@localhost:5000/<database>"
-    ```
-    Replace `<user>`, `<password>`, and `<database>` with the values from your `docker-compose.yaml` environment variables.
-
-### Running the Application
-
-1.  Start the PostgreSQL database using Docker:
-
-    ```bash
-    docker-compose up -d
-    ```
-
-2.  Run the NestJS application in development mode:
-    ```bash
-    cd nestjs
-    pnpm run start:dev
-    ```
-
-The application will be available at `http://localhost:3000`.
-Swagger API documentation is available at `http://localhost:3000/swagger`.
-
-### Key Scripts
-
-All scripts should be run from the `nestjs` directory.
-
-- `npm run build`: Build the application for production.
-- `npm run start`: Start the application in production mode.
-- `npm run start:dev`: Start the application in development mode with watch.
-- `npm run lint`: Lint the codebase.
-- `npm run format`: Format the codebase with Prettier.
-- `npm test`: Run unit tests.
-- `npm run test:e2e`: Run end-to-end tests.
-
-### Prisma Commands
-
-- `npx prisma generate`: Generate the Prisma client.
-- `npx prisma migrate dev`: Create and apply a new database migration.
-- `npx prisma studio`: Open the Prisma Studio to view and edit data.
-
-## Development Conventions
-
-- **Coding Style**: The project uses ESLint and Prettier for code linting and formatting.
-- **Commits**: No formal convention is established, but it is recommended to follow conventional commit standards.
-- **Testing**: Unit and end-to-end tests are written using Jest.
-- **API**: The API is documented using Swagger. DTOs are used for request validation.
+*This document was generated by an AI assistant by combining information from `nextjs/GEMINI.md` and `nodejs/GEMINI.md`.*
