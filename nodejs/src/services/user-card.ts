@@ -1,13 +1,13 @@
-import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { NotFoundError } from "@/errors/not-found";
-import { NotAuthorizedError } from "@/errors/not-authorized";
 import {
   UserCardIdType,
   UserCardSchema,
   UserCardType,
   CreateUserCardType,
   UpdateUserCardType,
+  GetUserCardsResponseSchema,
+  GetUserCardsResponseType,
 } from "@schemas/user-card";
 
 import { UserIdType } from "@schemas/user";
@@ -42,11 +42,25 @@ export class UserCardService {
     return UserCardSchema.parse(userCard);
   }
 
-  static async findMany(userId: UserIdType): Promise<UserCardType[]> {
+  static async findMany(
+    userId: UserIdType
+  ): Promise<GetUserCardsResponseType["userCards"]> {
     const userCards = await prisma.userCard.findMany({
       where: { userId },
+      include: {
+        template: {
+          select: {
+            svgContent: true,
+            name: true,
+            fields: true,
+          },
+        },
+      },
     });
-    return z.array(UserCardSchema).parse(userCards);
+
+    console.log("Fetched user cards:", userCards);
+    console.log("Number of user cards fetched:", userCards.map((_) => _.template.fields));
+    return GetUserCardsResponseSchema.parse({ userCards }).userCards;
   }
 
   static async update(
@@ -72,7 +86,9 @@ export class UserCardService {
     });
   }
 
-  static async getGuestCardSvgData(userCardId: UserCardIdType): Promise<{ svgContent: string; data: Record<string, any> }> {
+  static async getGuestCardSvgData(
+    userCardId: UserCardIdType
+  ): Promise<{ svgContent: string; data: Record<string, any> }> {
     const userCard = await prisma.userCard.findUnique({
       where: { id: userCardId },
       include: {
@@ -83,8 +99,8 @@ export class UserCardService {
     if (!userCard) {
       throw new NotFoundError("User card not found");
     }
-    
-    const cardData = userCard.data as Record<string, any>; 
+
+    const cardData = userCard.data as Record<string, any>;
 
     return {
       svgContent: userCard.template.svgContent,

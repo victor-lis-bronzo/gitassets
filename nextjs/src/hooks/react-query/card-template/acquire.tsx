@@ -38,7 +38,7 @@ export default function useAcquireCardTemplate() {
     },
     onSuccess: (data) => {
       toast.success("Card acquired successfully!");
-      router.push(`/customizer`);
+      router.push(`/customize`);
     },
     onError: (error) => {
       if (error instanceof Error && error.message === "UNAUTHENTICATED") {
