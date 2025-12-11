@@ -43,6 +43,10 @@ The project follows a modular structure using the Next.js App Router, emphasizin
 - **`src/_types`**: TypeScript type definitions and overrides (e.g., extending NextAuth session types).
 - **`src/utils`**: Helper functions for specific logic (e.g., formatting, auth checks).
 
+### Naming Convention
+
+The files and folders must be named following `kebab-case`.
+
 ## Building and Running
 
 ### Prerequisites

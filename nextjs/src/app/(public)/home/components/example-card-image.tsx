@@ -1,6 +1,8 @@
 import { CardTemplateType } from "@schemas/card-template";
 
-export default function ExampleCardImage({ asset }: { asset: CardTemplateType }) {
+type ExampleCardImageType = Pick<CardTemplateType, 'svgContent' | 'name' | 'fields'>;
+
+export default function ExampleCardImage({ asset }: { asset: ExampleCardImageType }) {
   const fields = asset.fields as Record<string, string> || {};
   const processedSvg = Object.keys(fields).reduce((svg, key) => {
     return svg.replaceAll(`{{${key}}}`, fields[key]);
