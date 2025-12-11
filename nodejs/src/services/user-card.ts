@@ -8,6 +8,8 @@ import {
   UpdateUserCardType,
   GetUserCardsResponseSchema,
   GetUserCardsResponseType,
+  GetUserCardResponseSchema,
+  GetUserCardResponseType,
 } from "@schemas/user-card";
 
 import { UserIdType } from "@schemas/user";
@@ -30,16 +32,19 @@ export class UserCardService {
   static async findById(
     id: UserCardIdType,
     userId: UserIdType
-  ): Promise<UserCardType> {
+  ): Promise<GetUserCardResponseType["userCard"]> {
     const userCard = await prisma.userCard.findUnique({
       where: { id, userId },
+      include: {
+        template: true,
+      },
     });
 
     if (!userCard) {
       throw new NotFoundError("User card not found");
     }
 
-    return UserCardSchema.parse(userCard);
+    return GetUserCardResponseSchema.parse({ userCard }).userCard;
   }
 
   static async findMany(
@@ -57,12 +62,8 @@ export class UserCardService {
         },
       },
     });
-
-    console.log("Fetched user cards:", userCards);
-    console.log("Number of user cards fetched:", userCards.map((_) => _.template.fields));
     return GetUserCardsResponseSchema.parse({ userCards }).userCards;
   }
-
   static async update(
     id: string,
     userId: UserIdType,
