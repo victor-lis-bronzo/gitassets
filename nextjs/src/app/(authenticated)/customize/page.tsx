@@ -27,6 +27,8 @@ import useGetUserCards from "@/hooks/react-query/user-card/get-all";
 import { useSession } from "next-auth/react";
 import { redirect } from "next/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
+import ExampleCardImage from "@/app/(public)/home/components/example-card-image";
+import { CardTemplateType } from "@schemas/card-template";
 
 export default function CustomizeDashboard() {
   const session = useSession();
@@ -81,7 +83,9 @@ export default function CustomizeDashboard() {
               <div className={`w-full h-40 bg-gradient-to-br from-gray-600/20 to-gray-500/20 relative flex items-center justify-center p-6 group-hover:brightness-110 transition-all`}>
                 <div className="absolute inset-0 bg-black/10"></div>
                 <div className="w-full h-full bg-gray-900/90 rounded-lg shadow-xl backdrop-blur-sm border border-white/10 flex items-center justify-center relative transform group-hover:scale-105 transition-transform duration-500">
-                  <LayoutTemplate className="text-gray-600 w-8 h-8" />
+                  <div className="w-full h-full bg-gray-900/90 rounded-lg shadow-xl backdrop-blur-sm border border-white/10 flex items-center justify-center relative transform group-hover:scale-105 group-hover:-translate-y-1 transition-transform duration-500">
+                    <ExampleCardImage asset={card.template as CardTemplateType} />
+                  </div>
                 </div>
                 <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 backdrop-blur-[2px]">
                   <Link href={`/customize/${card.id}`}>
@@ -92,27 +96,16 @@ export default function CustomizeDashboard() {
                 </div>
               </div>
 
-              <CardContent className="p-4 flex-1">
+              <CardContent className="px-4 flex-1">
                 <div className="flex justify-between items-start mb-2">
                   <h4 className="text-base font-semibold text-white group-hover:text-blue-400 transition-colors truncate">
-                    Card {card.templateId.substring(0, 6)}...
+                    {card.template.name}
                   </h4>
                 </div>
                 <p className="text-xs text-gray-500 flex items-center gap-1.5">
                   <Clock className="w-3 h-3" /> Edited {new Date(card.updatedAt).toLocaleDateString()}
                 </p>
               </CardContent>
-
-              <Separator className="bg-gray-800" />
-
-              <CardFooter className="p-3 bg-gray-900/50 flex justify-between">
-                <Badge variant="outline" className="border-gray-700 text-gray-400 text-[10px] font-normal">
-                  Card
-                </Badge>
-                <Button variant="ghost" size="icon" className="h-7 w-7 text-gray-400 hover:text-white">
-                  <Download className="w-3.5 h-3.5" />
-                </Button>
-              </CardFooter>
             </Card>
           ))}
         </div>
