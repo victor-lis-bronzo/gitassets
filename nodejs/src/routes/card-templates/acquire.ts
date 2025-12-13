@@ -5,7 +5,7 @@ import {
   CardTemplateParamsSchema,
   GetCardTemplateResponseSchema,
 } from "@schemas/card-template";
-import { GetUserCardResponseSchema } from "@schemas/user-card";
+import { GetUserCardResponseSchema, UserCardSchema } from "@schemas/user-card";
 
 export async function acquireCardTemplate(app: FastifyTypedInstance) {
   app.withTypeProvider<ZodTypeProvider>().post(
@@ -16,7 +16,7 @@ export async function acquireCardTemplate(app: FastifyTypedInstance) {
         tags: ["Card Templates"],
         params: CardTemplateParamsSchema,
         response: {
-          200: GetUserCardResponseSchema,
+          200: UserCardSchema,
         },
         security: [{ bearerAuth: [] }],
       },
@@ -27,9 +27,7 @@ export async function acquireCardTemplate(app: FastifyTypedInstance) {
 
       const userCard = await CardTemplateService.acquireWithCredits(id, userId);
 
-      return reply.status(200).send({
-        userCard,
-      });
+      return reply.status(200).send(userCard);
     }
   );
 }

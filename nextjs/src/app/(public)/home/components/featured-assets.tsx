@@ -50,11 +50,9 @@ export function FeaturedAssets({ assets }: FeaturedAssetsProps) {
           </Dialog>
 
           <CardContent className="px-5 py-2 flex-1 flex flex-col">
-            <div className="flex justify-between items-start mb-2">
-              <h4 className="text-lg font-semibold text-white group-hover:text-blue-400 transition-colors cursor-pointer truncate pr-2">
-                {asset.name}
-              </h4>
-            </div>
+            <h4 className="text-lg font-semibold text-white group-hover:text-blue-400 transition-colors cursor-pointer truncate pr-2">
+              {asset.name}
+            </h4>
             <p className="text-xs text-gray-500">By {asset.user.name}</p>
           </CardContent>
 
