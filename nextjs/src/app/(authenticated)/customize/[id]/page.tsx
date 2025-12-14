@@ -38,8 +38,6 @@ export default function CustomizePage() {
     redirect("/customize");
   }
 
-  const fieldsAsArray = (Object.keys(userCard?.template.fields) as any[]) || [];
-
   return (
     <div className="min-h-screen flex flex-col bg-[#0B1121] text-gray-100 overflow-x-hidden font-sans">
       <EditorHeader card={userCard!} />

@@ -20,20 +20,23 @@ interface FieldDefinition {
 
 interface FormFieldProps {
   field: FieldDefinition;
-  formData: Record<string, any>;
-  onInputChange: (key: string, value: any) => void;
+  value: any;
+  onChange: (value: any) => void;
 }
 
-export function FormField({ field, formData, onInputChange }: FormFieldProps) {
+export function FormField({ field, value, onChange }: FormFieldProps) {
   return (
-    <div key={field.key} className="space-y-2">
+    <div className="space-y-2">
       <div className="flex justify-between">
-        <Label htmlFor={field.key} className="text-gray-300 text-sm font-medium">
+        <Label
+          htmlFor={field.key}
+          className="text-gray-300 text-sm font-medium"
+        >
           {field.label}
         </Label>
         {field.type === "color" && (
           <span className="text-xs text-gray-500 font-mono uppercase">
-            {formData[field.key]}
+            {value}
           </span>
         )}
       </div>
@@ -42,8 +45,8 @@ export function FormField({ field, formData, onInputChange }: FormFieldProps) {
         <Input
           id={field.key}
           type={field.type}
-          value={formData[field.key] || ""}
-          onChange={(e) => onInputChange(field.key, e.target.value)}
+          value={value || ""}
+          onChange={(e) => onChange(e.target.value)}
           placeholder={field.placeholder}
           className="bg-gray-900 border-gray-700 text-white focus-visible:ring-blue-500"
         />
@@ -54,25 +57,22 @@ export function FormField({ field, formData, onInputChange }: FormFieldProps) {
           <div className="relative w-10 h-10 rounded-md overflow-hidden border border-gray-700 shadow-sm shrink-0">
             <input
               type="color"
-              value={formData[field.key] || "#000000"}
-              onChange={(e) => onInputChange(field.key, e.target.value)}
+              value={value || "#000000"}
+              onChange={(e) => onChange(e.target.value)}
               className="absolute -top-2 -left-2 w-16 h-16 p-0 border-0 cursor-pointer"
             />
           </div>
           <Input
             type="text"
-            value={formData[field.key] || ""}
-            onChange={(e) => onInputChange(field.key, e.target.value)}
+            value={value || ""}
+            onChange={(e) => onChange(e.target.value)}
             className="bg-gray-900 border-gray-700 text-white font-mono flex-1 focus-visible:ring-blue-500"
           />
         </div>
       )}
 
       {field.type === "select" && field.options && (
-        <Select
-          value={formData[field.key]}
-          onValueChange={(val) => onInputChange(field.key, val)}
-        >
+        <Select value={value} onValueChange={onChange}>
           <SelectTrigger className="bg-gray-900 border-gray-700 text-white w-full">
             <SelectValue placeholder="Select an option" />
           </SelectTrigger>
@@ -87,9 +87,7 @@ export function FormField({ field, formData, onInputChange }: FormFieldProps) {
       )}
 
       {field.description && (
-        <p className="text-xs text-gray-500">
-          {field.description}
-        </p>
+        <p className="text-xs text-gray-500">{field.description}</p>
       )}
     </div>
   );

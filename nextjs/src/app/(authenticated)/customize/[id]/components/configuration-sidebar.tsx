@@ -1,8 +1,9 @@
-import { SlidersHorizontal, RefreshCcw } from "lucide-react";
+import { SlidersHorizontal, RefreshCcw, SaveIcon } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 import { FormField } from "./form-field";
 import { GetUserCardResponseType } from "@schemas/user-card";
+import { ConfigForm } from "./config-form";
 
 interface ConfigurationSidebarProps {
   card: GetUserCardResponseType["userCard"];
@@ -32,11 +33,17 @@ export function ConfigurationSidebar({ card }: ConfigurationSidebarProps) {
               field={field.value}
             />
           ))} */}
+          <ConfigForm fields={fieldsAsArray} />
         </div>
       </ScrollArea>
 
       <div className="p-4 border-t border-gray-800 bg-[#0F1629]">
-        <Button></Button>
+        <Button
+          variant="secondary"
+          className="w-full bg-blue-800 text-white hover:bg-blue-700"
+        >
+          Save Changes <SaveIcon className="w-4 h-4" />
+        </Button>
         {/* <Button
           variant="secondary"
           className="w-full bg-gray-800 text-gray-300 hover:bg-gray-700"
