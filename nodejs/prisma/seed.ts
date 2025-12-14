@@ -98,7 +98,6 @@ async function main() {
     },
   });
 
-  // Create User Cards
   await prisma.userCard.create({
     data: {
       data: {

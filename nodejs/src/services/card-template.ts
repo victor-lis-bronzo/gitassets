@@ -114,9 +114,13 @@ export class CardTemplateService {
     const cardTemplate = await CardTemplateService.findById(cardTemplateId);
     await UserService.deductCredits(userId, cardTemplate.creditCost);
 
+    if (!cardTemplate) {
+      throw new NotFoundError("Card template not found");
+    }
+
     const userCard = await UserCardService.create(userId, {
       templateId: cardTemplate.id,
-      data: {},
+      data: cardTemplate.fields,
     });
 
     return userCard;

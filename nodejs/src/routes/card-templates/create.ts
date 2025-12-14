@@ -6,6 +6,7 @@ import {
 } from "@schemas/card-template";
 import { CardTemplateService } from "@/services/card-template";
 import { UserCardService } from "@/services/user-card";
+import { NotFoundError } from "@/errors/not-found";
 
 export async function createCardTemplate(app: FastifyTypedInstance) {
   app.withTypeProvider<ZodTypeProvider>().post(
@@ -26,13 +27,14 @@ export async function createCardTemplate(app: FastifyTypedInstance) {
         userId: request.user!.id,
       });
 
-      await UserCardService.create(
-        request.user!.id,
-        {
-          templateId: cardTemplate.id,
-          data: {},
-        }
-      );
+      if (!cardTemplate) {
+        throw new NotFoundError("Card template not found");
+      }
+
+      await UserCardService.create(request.user!.id, {
+        templateId: cardTemplate.id,
+        data: cardTemplate.fields,
+      });
 
       return reply.status(201).send({
         cardTemplate,

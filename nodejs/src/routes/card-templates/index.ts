@@ -7,7 +7,7 @@ import { deleteCardTemplate } from "./delete";
 import { acquireCardTemplate } from "./acquire";
 
 export async function CardTemplatesRoutes(app: FastifyTypedInstance) {
-  app.register(createCardTemplate);
+  // app.register(createCardTemplate);
   app.register(getCardTemplates, { prefix: "many" });
   app.register(getCardTemplate, { prefix: "id" });
   app.register(updateCardTemplate);
