@@ -57,7 +57,7 @@ export function PreviewArea({ generatedSvg, onCopyCode }: PreviewAreaProps) {
           size="icon"
           className="rounded-full h-12 w-12 bg-gray-800 hover:bg-gray-700 text-white shadow-lg border border-gray-700"
           onClick={onCopyCode}
-          title="Copy Code"
+          title="Copy Card URL"
         >
           <Copy className="w-5 h-5" />
         </Button>
