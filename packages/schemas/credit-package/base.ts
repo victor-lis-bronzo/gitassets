@@ -14,6 +14,8 @@ export const GetCreditPackageResponseSchema = z.object({
   creditPackage: CreditPackageSchema,
 });
 
+export type GetCreditPackagesResponseType = z.infer<typeof GetCreditPackagesResponseSchema>;
+
 export const GetCreditPackagesResponseSchema = z.object({
   creditPackages: z.array(CreditPackageSchema),
 });
@@ -21,6 +23,5 @@ export const GetCreditPackagesResponseSchema = z.object({
 export const CreditPackageParamsSchema = z.object({
   id: creditPackageId,
 });
-
 
 export type CreditPackageType = z.infer<typeof CreditPackageSchema>;
