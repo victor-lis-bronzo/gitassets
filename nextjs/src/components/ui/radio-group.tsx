@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils/utils"
 function RadioGroup({
   className,
   ...props
-}: React.ComponentProps<typeof RadioGroupPrimitive.Root>) {
+}: React.ComponentProps<typeof RadioGroupPrimitive.Root> & { children?: React.ReactNode; className?: string }) {
   return (
     <RadioGroupPrimitive.Root
       data-slot="radio-group"
@@ -22,7 +22,7 @@ function RadioGroup({
 function RadioGroupItem({
   className,
   ...props
-}: React.ComponentProps<typeof RadioGroupPrimitive.Item>) {
+}: React.ComponentProps<typeof RadioGroupPrimitive.Item> & { children?: React.ReactNode; className?: string; id?: string }) {
   return (
     <RadioGroupPrimitive.Item
       data-slot="radio-group-item"

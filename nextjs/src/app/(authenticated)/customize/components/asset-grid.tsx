@@ -22,7 +22,7 @@ export function AssetGrid() {
 
       {isError && <p className="text-red-500">Error fetching your cards.</p>}
 
-      {userCards?.map((card) => (
+      {userCards?.map((card: any) => (
         <AssetCard key={card.id} card={card} />
       ))}
     </div>

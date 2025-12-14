@@ -42,7 +42,7 @@ export function CreditPackagesList() {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {data?.creditPackages.map((pkg) => (
+      {data?.creditPackages.map((pkg: any) => (
         <Card key={pkg.id} className="bg-gray-900 border-gray-800 text-white hover:border-blue-500/50 transition-colors">
           <CardHeader>
             <CardTitle className="text-xl flex items-center gap-2 text-white">

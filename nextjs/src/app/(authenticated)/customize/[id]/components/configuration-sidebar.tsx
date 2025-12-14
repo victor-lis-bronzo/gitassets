@@ -47,10 +47,10 @@ export function ConfigurationSidebar({ card }: ConfigurationSidebarProps) {
         data: values,
       },
       {
-        onSuccess: (data) => {
+        onSuccess: (data: any) => {
           toast.success("User card updated successfully!");
         },
-        onError: (error) => {
+        onError: (error: any) => {
           toast.error("Failed to update user card.");
         },
       }

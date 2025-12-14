@@ -1,23 +1,26 @@
 # Use uma imagem base do Node.js
 FROM node:20-slim
 
-# Instale o pnpm
-RUN npm install -g pnpm
+# Enable corepack for pnpm support
+RUN corepack enable && corepack prepare pnpm@latest --activate
 
 # Defina o diretório de trabalho raiz
 WORKDIR /app
 
-# Copie os pacotes compartilhados (acessados via ../packages)
+# Copie os arquivos de dependência do workspace
+COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
+
+# Copie os pacotes compartilhados
 COPY packages ./packages
 
 # Copie a aplicação nodejs
 COPY nodejs ./nodejs
 
-# Mude para o diretório da aplicação para instalar e buildar
-WORKDIR /app/nodejs
-
-# Instale as dependências
+# Instale as dependências no nível do workspace
 RUN pnpm install --frozen-lockfile
+
+# Mude para o diretório da aplicação para buildar
+WORKDIR /app/nodejs
 
 # Gere o Prisma Client
 RUN pnpm run generate
