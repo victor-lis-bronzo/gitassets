@@ -26,11 +26,11 @@ export async function updateUserCard(app: FastifyTypedInstance) {
       const { id } = request.params;
       const { id: userId } = request.user!;
 
+      console.log({ id, userId, body: request.body });
+
       const userCard = await UserCardService.update(id, userId, request.body);
 
-      return reply.status(200).send({
-        userCard,
-      });
+      return reply.status(200).send({ userCard });
     }
   );
 }

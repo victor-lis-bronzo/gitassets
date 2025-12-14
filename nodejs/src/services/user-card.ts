@@ -64,19 +64,23 @@ export class UserCardService {
     });
     return GetUserCardsResponseSchema.parse({ userCards }).userCards;
   }
+  
   static async update(
     id: string,
     userId: UserIdType,
     data: UpdateUserCardType
-  ): Promise<UserCardType> {
+  ): Promise<GetUserCardResponseType["userCard"]> {
     await UserCardService.findById(id, userId);
 
     const userCard = await prisma.userCard.update({
       where: { id, userId },
       data,
+      include: {
+        template: true,
+      },
     });
 
-    return UserCardSchema.parse(userCard);
+    return GetUserCardResponseSchema.parse({ userCard }).userCard;
   }
 
   static async delete(id: string, userId: UserIdType): Promise<void> {

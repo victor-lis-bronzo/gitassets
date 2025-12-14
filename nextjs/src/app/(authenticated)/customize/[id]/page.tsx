@@ -20,11 +20,11 @@ export default function CustomizePage() {
     isError,
   } = useGetUserCard({ id: params.id });
 
-  const handleCopyCode = () => {
-    const url = `${window.location.origin}/card/${params.id}`;
-    navigator.clipboard.writeText(url);
-    toast.success("Card URL copied to clipboard!");
-  };
+  // const handleCopyCode = () => {
+  //   const url = `${window.location.origin}/card/${params.id}`;
+  //   navigator.clipboard.writeText(url);
+  //   toast.success("Card URL copied to clipboard!");
+  // };
 
   if (isLoading) {
     return (

@@ -12,11 +12,6 @@ interface EditorHeaderProps {
 }
 
 export function EditorHeader({ card }: EditorHeaderProps) {
-  console.log(card);
-  const { mutate: updateUser, isPending: isUpdating } = useUpdateUserCard(
-    card.id
-  );
-
   return (
     <header className="h-14 border-b border-gray-800 bg-[#0B1121] flex items-center justify-between px-4 lg:px-6 shrink-0 z-10">
       <div className="flex items-center gap-4">
