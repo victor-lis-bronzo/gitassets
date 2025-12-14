@@ -4,20 +4,20 @@ FROM node:20-slim
 # Instale o pnpm
 RUN npm install -g pnpm
 
-# Defina o diretório de trabalho
+# Defina o diretório de trabalho raiz
 WORKDIR /app
 
-# Copie os arquivos de dependência
-COPY package.json pnpm-lock.yaml ./
+# Copie os pacotes compartilhados (acessados via ../packages)
+COPY packages ./packages
 
-# Instale as dependências de produção
-RUN pnpm install --prod
+# Copie a aplicação nodejs
+COPY nodejs ./nodejs
 
-# Copie o restante dos arquivos da aplicação
-COPY . .
+# Mude para o diretório da aplicação para instalar e buildar
+WORKDIR /app/nodejs
 
-# ARG DATABASE_URL
-ENV DATABASE_URL="postgresql://build:build@localhost:5432/build_db"
+# Instale as dependências
+RUN pnpm install --frozen-lockfile
 
 # Gere o Prisma Client
 RUN pnpm run generate
