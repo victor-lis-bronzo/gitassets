@@ -1,18 +1,34 @@
-import { CardTemplateType } from "@schemas/card-template";
+import { GetUserCardResponseType } from "@schemas/user-card";
+import { CardTemplateWithUserType } from "@schemas/card-template";
 
-type ExampleCardImageType = Pick<CardTemplateType, 'svgContent' | 'name' | 'fields'>;
+type ExampleCardImageProps = {
+  asset: CardTemplateWithUserType | GetUserCardResponseType["userCard"];
+};
 
-export default function ExampleCardImage({ asset }: { asset: ExampleCardImageType }) {
-  const fields = asset.fields as Record<string, string> || {};
-  const processedSvg = Object.keys(fields).reduce((svg, key) => {
-    return svg.replaceAll(`{{${key}}}`, fields[key]);
-  }, asset.svgContent);
+export default function ExampleCardImage({ asset }: ExampleCardImageProps) {
+  let svgContent: string;
+  let fieldsToPopulate: Record<string, any>;
+  let cardName: string;
+
+  if ("template" in asset) {
+    svgContent = asset.template.svgContent;
+    fieldsToPopulate = asset.data || {};
+    cardName = asset.template.name;
+  } else {
+    svgContent = asset.svgContent;
+    fieldsToPopulate = asset.fields || {};
+    cardName = asset.name;
+  }
+
+  const processedSvg = Object.keys(fieldsToPopulate).reduce((accSvg, key) => {
+    return accSvg.replaceAll(`{{${key}}}`, fieldsToPopulate[key]);
+  }, svgContent);
 
   return (
     <div
       className="w-full h-full flex items-center justify-center overflow-hidden rounded-lg [&>svg]:max-w-full [&>svg]:max-h-full"
       dangerouslySetInnerHTML={{ __html: processedSvg }}
-      aria-label={asset.name}
+      aria-label={cardName}
     />
   );
 }
