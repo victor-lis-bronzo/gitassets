@@ -27,12 +27,6 @@ export function PreviewArea({ generatedSvg, onCopyCode }: PreviewAreaProps) {
               >
                 <Box className="w-3 h-3 mr-1.5" /> Visual
               </TabsTrigger>
-              <TabsTrigger
-                value="code"
-                className="h-full px-3 text-xs data-[state=active]:bg-blue-600 data-[state=active]:text-white"
-              >
-                <Code className="w-3 h-3 mr-1.5" /> Source
-              </TabsTrigger>
             </TabsList>
           </Tabs>
         </div>
@@ -60,13 +54,6 @@ export function PreviewArea({ generatedSvg, onCopyCode }: PreviewAreaProps) {
           title="Copy Card URL"
         >
           <Copy className="w-5 h-5" />
-        </Button>
-        <Button
-          size="icon"
-          className="rounded-full h-12 w-12 bg-gray-800 hover:bg-gray-700 text-white shadow-lg border border-gray-700"
-          title="Share"
-        >
-          <Share2 className="w-5 h-5" />
         </Button>
       </div>
     </main>

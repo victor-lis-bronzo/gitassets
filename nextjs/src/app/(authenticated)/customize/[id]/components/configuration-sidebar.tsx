@@ -2,20 +2,19 @@ import { SlidersHorizontal, RefreshCcw } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 import { FormField } from "./form-field";
+import { GetUserCardResponseType } from "@schemas/user-card";
 
 interface ConfigurationSidebarProps {
-  fieldsAsArray: any[]; // Adjust type as needed
-  formData: Record<string, any>;
-  onInputChange: (key: string, value: any) => void;
-  onResetToDefaults: () => void;
+  card: GetUserCardResponseType["userCard"];
 }
 
-export function ConfigurationSidebar({
-  fieldsAsArray,
-  formData,
-  onInputChange,
-  onResetToDefaults,
-}: ConfigurationSidebarProps) {
+export function ConfigurationSidebar({ card }: ConfigurationSidebarProps) {
+  const { template } = card;
+  const fieldsAsArray = Object.keys(template.fields).map((key) => ({
+    key,
+    value: template.fields[key],
+  }));
+
   return (
     <aside className="w-full lg:w-[400px] border-r border-gray-800 bg-[#0F1629] flex flex-col shrink-0 z-10 shadow-xl">
       <div className="p-4 border-b border-gray-800 bg-[#0F1629]">
@@ -26,25 +25,25 @@ export function ConfigurationSidebar({
 
       <ScrollArea className="flex-1">
         <div className="p-6 space-y-6">
-          {fieldsAsArray.map((field: any) => (
+          {/* {fieldsAsArray.map((field) => (
+            <h1>{field.key}: {field.value}</h1>
             <FormField
               key={field.key}
-              field={field}
-              formData={formData}
-              onInputChange={onInputChange}
+              field={field.value}
             />
-          ))}
+          ))} */}
         </div>
       </ScrollArea>
 
       <div className="p-4 border-t border-gray-800 bg-[#0F1629]">
-        <Button
+        <Button></Button>
+        {/* <Button
           variant="secondary"
           className="w-full bg-gray-800 text-gray-300 hover:bg-gray-700"
           onClick={onResetToDefaults}
         >
           <RefreshCcw className="w-4 h-4 mr-2" /> Reset to Defaults
-        </Button>
+        </Button> */}
       </div>
     </aside>
   );
