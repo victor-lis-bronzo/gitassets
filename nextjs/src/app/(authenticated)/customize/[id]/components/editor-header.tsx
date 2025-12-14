@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Download, Save } from "lucide-react";
+import { ArrowLeft, CoinsIcon, Download, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
@@ -37,11 +37,11 @@ export function EditorHeader({ card }: EditorHeaderProps) {
       </div>
 
       <div className="flex items-center gap-2">
-        <span className="text-sm text-gray-500 mr-2 hidden sm:block">
-          Price:{" "}
-          <span className="text-white font-medium">
-            R$ {card.template.creditCost.toFixed(2)}
-          </span>
+        <span className="flex justify-center items-center">
+          <CoinsIcon className="w-5 h-5 inline-block text-yellow-400 mr-1.5" />
+          <h1 className="text-white font-bold">
+            {card.template.creditCost} credits
+          </h1>
         </span>
       </div>
     </header>
