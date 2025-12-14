@@ -2,7 +2,7 @@ import { SlidersHorizontal, RefreshCcw, SaveIcon } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 import { GetUserCardResponseType } from "@schemas/user-card";
-import { ConfigFormFields } from "./config-form";
+import { ConfigFormFields } from "./configuration-fields";
 import z from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -42,16 +42,19 @@ export function ConfigurationSidebar({ card }: ConfigurationSidebarProps) {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    updateUser({
-      data: values,
-    }, {
-      onSuccess: (data) => {
-        toast.success("User card updated successfully!");
+    updateUser(
+      {
+        data: values,
       },
-      onError: (error) => {
-        toast.error("Failed to update user card.");
+      {
+        onSuccess: (data) => {
+          toast.success("User card updated successfully!");
+        },
+        onError: (error) => {
+          toast.error("Failed to update user card.");
+        },
       }
-    });
+    );
   }
 
   return (

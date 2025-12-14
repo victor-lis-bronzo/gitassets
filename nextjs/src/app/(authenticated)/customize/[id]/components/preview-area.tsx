@@ -1,15 +1,43 @@
 "use client";
 
-import { Box, Code, Copy, Share2 } from "lucide-react";
+import { Box, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useMemo } from "react";
+import { GetUserCardResponseType } from "@schemas/user-card";
+import { toast } from "sonner";
 
 interface PreviewAreaProps {
-  generatedSvg: string;
-  onCopyCode: () => void;
+  card: GetUserCardResponseType["userCard"];
 }
 
-export function PreviewArea({ generatedSvg, onCopyCode }: PreviewAreaProps) {
+export function PreviewArea({ card }: PreviewAreaProps) {
+  const generatedSvg = useMemo(() => {
+    if (!card?.template.svgContent) return "";
+
+    let svg = card.template.svgContent;
+    const data = { ...card.data };
+
+    Object.keys(data).forEach((key) => {
+      const value = data[key];
+      const regex = new RegExp(`{{${key}}}`, "g");
+      svg = svg.replace(regex, String(value));
+    });
+
+    return svg;
+  }, [card]);
+
+  const handleCopyCode = () => {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+    if (apiUrl) {
+      const url = `${apiUrl}card/${card.id}`;
+      navigator.clipboard.writeText(url);
+      toast.success("Card URL copied to clipboard!");
+    } else {
+      toast.error("Ops, an Error... Please try again later.");
+    }
+  };
+
   return (
     <main className="flex-1 bg-[#050914] relative flex flex-col">
       <div className="h-12 border-b border-gray-800 flex items-center justify-between px-4 bg-[#0B1121]/50 backdrop-blur-sm">
@@ -50,7 +78,7 @@ export function PreviewArea({ generatedSvg, onCopyCode }: PreviewAreaProps) {
         <Button
           size="icon"
           className="rounded-full h-12 w-12 bg-gray-800 hover:bg-gray-700 text-white shadow-lg border border-gray-700"
-          onClick={onCopyCode}
+          onClick={handleCopyCode}
           title="Copy Card URL"
         >
           <Copy className="w-5 h-5" />

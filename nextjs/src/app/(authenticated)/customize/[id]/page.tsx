@@ -1,10 +1,8 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useMemo, useCallback } from "react";
 import { redirect, useParams } from "next/navigation";
 import useGetUserCard from "@/hooks/react-query/user-card/get-one";
-import useUpdateUserCard from "@/hooks/react-query/user-card/update";
-import { GetUserCardResponseType } from "@schemas/user-card";
 import { toast } from "sonner";
 
 import { EditorHeader } from "./components/editor-header";
@@ -19,12 +17,6 @@ export default function CustomizePage() {
     isLoading,
     isError,
   } = useGetUserCard({ id: params.id });
-
-  // const handleCopyCode = () => {
-  //   const url = `${window.location.origin}/card/${params.id}`;
-  //   navigator.clipboard.writeText(url);
-  //   toast.success("Card URL copied to clipboard!");
-  // };
 
   if (isLoading) {
     return (
@@ -43,8 +35,10 @@ export default function CustomizePage() {
       <EditorHeader card={userCard!} />
 
       <div className="flex-1 flex overflow-hidden">
-        <ConfigurationSidebar card={userCard!} />
-        {/* <PreviewArea generatedSvg={generatedSvg} onCopyCode={handleCopyCode} /> */}
+        <ConfigurationSidebar 
+          card={userCard!} 
+        />
+        <PreviewArea card={userCard!} />
       </div>
     </div>
   );
