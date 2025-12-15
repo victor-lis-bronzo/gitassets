@@ -12,8 +12,8 @@ server {
 }
 
 server {
-    listen 80;
-    server_name ${GITCARDS_WEB_DOMAIN};
+    listen 80 default_server;
+    server_name ${GITCARDS_WEB_DOMAIN} localhost;
 
     location / {
         proxy_pass http://web:3000;
