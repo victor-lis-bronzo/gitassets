@@ -1,12 +1,22 @@
 "use client";
 
-import { QueryClientProvider, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient, QueryClientProvider, } from "@tanstack/react-query"; // Importado QueryClient
 import { SessionProvider } from "next-auth/react";
 import { ThemeProvider } from "next-themes";
 import { ReactNode, useState } from "react";
 
 export function Providers({ children }: { children: ReactNode }) {
-  const queryClient = useQueryClient()
+  const [queryClient] = useState(
+    () =>
+      useQueryClient({
+        defaultOptions: {
+          queries: {
+            staleTime: 60 * 1000,
+          },
+        },
+      })
+  );
+
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
       <SessionProvider>
