@@ -3,7 +3,7 @@ import { Header } from "@/modules/layout/header";
 import { Hero } from "./components/hero";
 import { Marketplace } from "./components/marketplace";
 import { getAllCardTemplatesFn } from "@/hooks/react-query/card-template/get-all";
-import { CreditPackagesList } from "@/components/credit-packages/list";
+import { CreditPackagesList } from "@/app/(authenticated)/credits/components/credit-packages-list";
 
 export default async function Home() {
   const cardTemplates = await getAllCardTemplatesFn({});

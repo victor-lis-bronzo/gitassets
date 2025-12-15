@@ -23,7 +23,7 @@ export function CreditPackagesList() {
     }
 
     buyPackage(id, {
-      onSuccess: (data) => {
+      onSuccess: (data: any) => {
         window.location.href = data.payment_url;
       },
       onError: () => {

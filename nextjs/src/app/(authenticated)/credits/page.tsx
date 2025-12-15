@@ -1,4 +1,4 @@
-import { CreditPackagesList } from "@/components/credit-packages/list";
+import { CreditPackagesList } from "@/app/(authenticated)/credits/components/credit-packages-list";
 import { Coins } from "lucide-react";
 
 export default function CreditsPage() {
