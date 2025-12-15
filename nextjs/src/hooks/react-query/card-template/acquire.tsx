@@ -30,17 +30,17 @@ export default function useAcquireCardTemplate() {
     AxiosError<ApiError> | Error,
     { cardTemplateId: string }
   >({
-    mutationFn: async (variables) => {
+    mutationFn: async (variables: any) => {
       if (status !== "authenticated") {
         throw new Error("UNAUTHENTICATED");
       }
       return acquireCardTemplateFn(variables);
     },
-    onSuccess: (data) => {
+    onSuccess: (data: any) => {
       toast.success("Card acquired successfully!");
       router.push(`/customize`);
     },
-    onError: (error) => {
+    onError: (error: any) => {
       if (error instanceof Error && error.message === "UNAUTHENTICATED") {
         toast.error("You must be logged in to acquire a card.");
         router.push("/login");

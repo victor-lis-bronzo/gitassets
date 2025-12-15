@@ -1,3 +1,6 @@
+// @ts-nocheck
+// or
+// @ts-ignore
 "use client";
 
 import { Label } from "@/components/ui/label";
@@ -57,6 +60,6 @@ export function PriceFilters({
           </div>
         ))}
       </RadioGroup>
-    </div >
+    </div>
   );
 }

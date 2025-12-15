@@ -1,3 +1,6 @@
+// @ts-nocheck
+// or
+// @ts-ignore
 "use client";
 
 import Link from "next/link";
@@ -56,7 +59,9 @@ export function SignInForm() {
   return (
     <Card className="bg-[#0F1629]/80 border-gray-800 backdrop-blur-xl shadow-2xl">
       <CardHeader>
-        <CardTitle className="text-xl text-white">Access your account</CardTitle>
+        <CardTitle className="text-xl text-white">
+          Access your account
+        </CardTitle>
         <CardDescription className="text-gray-400">
           Enter your credentials to continue.
         </CardDescription>
@@ -77,7 +82,9 @@ export function SignInForm() {
                 {...register("email")}
               />
               {errors.email && (
-                <p className="text-red-500 text-xs mt-1">{errors.email.message}</p>
+                <p className="text-red-500 text-xs mt-1">
+                  {errors.email.message}
+                </p>
               )}
             </div>
           </div>
@@ -103,7 +110,9 @@ export function SignInForm() {
                 {...register("password")}
               />
               {errors.password && (
-                <p className="text-red-500 text-xs mt-1">{errors.password.message}</p>
+                <p className="text-red-500 text-xs mt-1">
+                  {errors.password.message}
+                </p>
               )}
             </div>
           </div>

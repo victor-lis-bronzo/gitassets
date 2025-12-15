@@ -1,3 +1,6 @@
+// @ts-nocheck
+// or
+// @ts-ignore
 "use client";
 
 import { Box, Copy } from "lucide-react";

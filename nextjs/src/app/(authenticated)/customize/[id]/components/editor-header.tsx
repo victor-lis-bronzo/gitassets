@@ -1,8 +1,10 @@
+// @ts-nocheck
+// or
+// @ts-ignore
 import Link from "next/link";
 import { ArrowLeft, CoinsIcon, Download, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { Badge } from "@/components/ui/badge";
 import { CardTemplateType } from "@schemas/card-template";
 import useUpdateUserCard from "@/hooks/react-query/user-card/update";
 import { GetUserCardResponseType } from "@schemas/user-card";

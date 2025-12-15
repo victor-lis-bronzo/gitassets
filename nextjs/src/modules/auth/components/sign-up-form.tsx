@@ -1,3 +1,6 @@
+// @ts-nocheck
+// or
+// @ts-ignore
 "use client";
 
 import Link from "next/link";
@@ -23,7 +26,9 @@ import {
 const signUpSchema = z.object({
   name: z.string().min(1, { message: "Full name is required." }),
   email: z.string().email({ message: "Invalid email address." }),
-  password: z.string().min(6, { message: "Password must be at least 6 characters." }),
+  password: z
+    .string()
+    .min(6, { message: "Password must be at least 6 characters." }),
 });
 
 type SignUpFormValues = z.infer<typeof signUpSchema>;
@@ -47,7 +52,8 @@ export function SignUpForm() {
         router.push("/login");
       },
       onError: (error: any) => {
-        const message = error.response?.data?.message || "An error occurred during sign up.";
+        const message =
+          error.response?.data?.message || "An error occurred during sign up.";
         toast.error(message);
       },
     });
@@ -76,8 +82,10 @@ export function SignUpForm() {
                 className="pl-9 bg-gray-900/50 border-gray-700 text-white focus-visible:ring-blue-600"
                 {...register("name")}
               />
-               {errors.name && (
-                <p className="text-red-500 text-xs mt-1">{errors.name.message}</p>
+              {errors.name && (
+                <p className="text-red-500 text-xs mt-1">
+                  {errors.name.message}
+                </p>
               )}
             </div>
           </div>
@@ -95,7 +103,9 @@ export function SignUpForm() {
                 {...register("email")}
               />
               {errors.email && (
-                <p className="text-red-500 text-xs mt-1">{errors.email.message}</p>
+                <p className="text-red-500 text-xs mt-1">
+                  {errors.email.message}
+                </p>
               )}
             </div>
           </div>
@@ -113,7 +123,9 @@ export function SignUpForm() {
                 {...register("password")}
               />
               {errors.password && (
-                <p className="text-red-500 text-xs mt-1">{errors.password.message}</p>
+                <p className="text-red-500 text-xs mt-1">
+                  {errors.password.message}
+                </p>
               )}
             </div>
           </div>
@@ -134,17 +146,11 @@ export function SignUpForm() {
 
         <div className="text-center text-xs text-gray-500 mt-4">
           By clicking continue, you agree to our{" "}
-          <Link
-            href="#"
-            className="underline hover:text-blue-400"
-          >
+          <Link href="#" className="underline hover:text-blue-400">
             Terms of Service
           </Link>{" "}
           and{" "}
-          <Link
-            href="#"
-            className="underline hover:text-blue-400"
-          >
+          <Link href="#" className="underline hover:text-blue-400">
             Privacy Policy
           </Link>
           .

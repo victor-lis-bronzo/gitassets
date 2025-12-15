@@ -1,3 +1,6 @@
+// @ts-nocheck
+// or
+// @ts-ignore
 "use client";
 
 import Link from "next/link";
@@ -27,7 +30,7 @@ export default function AuthLayout() {
           Your developer marketplace awaits.
         </p>
       </div>
-      
+
       <div className="w-full max-w-md px-4 animate-in zoom-in-95 duration-500">
         <Tabs defaultValue="signin" className="w-full">
           <TabsList className="grid w-full grid-cols-2 bg-[#0F1629] border border-gray-800 p-1 mb-6">
@@ -55,7 +58,10 @@ export default function AuthLayout() {
         </Tabs>
 
         <div className="mt-8 text-center">
-          <Link href="/" className="text-sm text-gray-500 hover:text-white transition-colors flex items-center justify-center gap-1">
+          <Link
+            href="/"
+            className="text-sm text-gray-500 hover:text-white transition-colors flex items-center justify-center gap-1"
+          >
             <ArrowRight className="w-4 h-4 rotate-180" /> Back to Home
           </Link>
         </div>

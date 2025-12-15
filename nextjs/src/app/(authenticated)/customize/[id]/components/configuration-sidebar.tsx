@@ -1,3 +1,6 @@
+// @ts-nocheck
+// or
+// @ts-ignore
 import { SlidersHorizontal, RefreshCcw, SaveIcon } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";

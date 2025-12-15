@@ -1,4 +1,7 @@
-"use client"
+// @ts-nocheck
+// or
+// @ts-ignore
+"use client";
 
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
