@@ -11,13 +11,19 @@ export default async function Home() {
       <main className="flex-1 pt-16">
         <Hero />
         <Marketplace />
-        <section className="container mx-auto px-6 py-20 border-t border-gray-800">
-          <div className="mb-12 text-center">
-             <h2 className="text-3xl font-bold text-white mb-4">Get More Credits</h2>
-             <p className="text-gray-400">Top up your account to access exclusive templates.</p>
-          </div>
-          {!!session?.user.email && <CreditPackagesList />}
-        </section>
+        {session && (
+          <section className="container mx-auto px-6 py-20 border-t border-gray-800">
+            <div className="mb-12 text-center">
+              <h2 className="text-3xl font-bold text-white mb-4">
+                Get More Credits
+              </h2>
+              <p className="text-gray-400">
+                Top up your account to access exclusive templates.
+              </p>
+            </div>
+            <CreditPackagesList />
+          </section>
+        )}
       </main>
     </div>
   );
