@@ -29,8 +29,8 @@ export default async function middleware(req: NextRequest) {
   const pathname = req.nextUrl.pathname;
   const searchParams = req.nextUrl.searchParams;
 
-  console.log("Middleware pathname:", pathname);
-  console.log("Middleware searchParams:", searchParams.toString());
+  // console.log("Middleware pathname:", pathname);
+  // console.log("Middleware searchParams:", searchParams.toString());
 
   if (publicRoutes.includes(pathname)) {
     return NextResponse.next();

@@ -1,6 +1,3 @@
-// @ts-nocheck
-// or
-// @ts-ignore
 "use client";
 
 import { Box, Copy } from "lucide-react";
@@ -31,10 +28,9 @@ export function PreviewArea({ card }: PreviewAreaProps) {
   }, [card]);
 
   const handleCopyCode = () => {
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+    const apiUrl = `https://${window.location.hostname}`;
     if (apiUrl) {
-      const url = `${apiUrl}card/${card.id}`;
-      navigator.clipboard.writeText(url);
+      navigator?.clipboard?.writeText(apiUrl + `/api/card/${card.id}`);
       toast.success("Card URL copied to clipboard!");
     } else {
       toast.error("Ops, an Error... Please try again later.");
