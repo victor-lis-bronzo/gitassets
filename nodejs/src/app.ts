@@ -28,12 +28,8 @@ import { CreditPackagesRoutes } from "./routes/credit-packages";
 
 export const app = fastify();
 
-const theme = new SwaggerTheme();
-
-const content = theme.getBuffer(SwaggerThemeNameEnum.DARK);
-
 app.register(cors, {
-  origin: "*",
+  origin: env.CORS_ORIGIN,
   methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
 });
 
@@ -41,38 +37,42 @@ app.register(fastifyWebsocket, {
   options: { maxPayload: 1048576 },
 });
 
-app.register(fastifySwagger, {
-  openapi: {
-    info: {
-      title: "Git Cards",
-      description: "API para gerenciamento do Git Cards",
-      version: "1.0.0",
-    },
-    components: {
-      securitySchemes: {
-        bearerAuth: {
-          type: "http",
-          scheme: "bearer",
-          bearerFormat: "JWT",
+if (env.NODE_ENV !== "production") {
+  const theme = new SwaggerTheme();
+  const content = theme.getBuffer(SwaggerThemeNameEnum.DARK);
+  app.register(fastifySwagger, {
+    openapi: {
+      info: {
+        title: "Git Cards",
+        description: "API para gerenciamento do Git Cards",
+        version: "1.0.0",
+      },
+      components: {
+        securitySchemes: {
+          bearerAuth: {
+            type: "http",
+            scheme: "bearer",
+            bearerFormat: "JWT",
+          },
         },
       },
+      security: [{ bearerAuth: [] }],
     },
-    security: [{ bearerAuth: [] }],
-  },
-  transform: jsonSchemaTransform,
-});
+    transform: jsonSchemaTransform,
+  });
+
+  app.register(fastifySwaggerUI, {
+    routePrefix: "/",
+    theme: {
+      css: [{ filename: "theme.css", content: content }],
+    },
+    uiConfig: {
+      persistAuthorization: true,
+    },
+  });
+}
 
 app.setErrorHandler(errorHandler);
-
-app.register(fastifySwaggerUI, {
-  routePrefix: "/",
-  theme: {
-    css: [{ filename: "theme.css", content: content }],
-  },
-  uiConfig: {
-    persistAuthorization: true,
-  },
-});
 
 app.setValidatorCompiler(validatorCompiler);
 app.setSerializerCompiler(serializerCompiler);
