@@ -4,12 +4,6 @@ import { CreditPackagesList } from "@/app/(authenticated)/credits/components/cre
 import { Coins } from "lucide-react";
 
 export default async function CreditsPage() {
-  const session = await getServerSession();
-
-  if (!session) {
-    redirect("/login");
-  }
-
   return (
     <div className="min-h-screen bg-[#0B1121] text-gray-100 font-sans selection:bg-blue-500/30 flex flex-col pt-20">
       <main className="container mx-auto px-6 py-8">
@@ -22,7 +16,6 @@ export default async function CreditsPage() {
             Purchase credits to acquire premium card templates.
           </p>
         </div>
-        
         <CreditPackagesList />
       </main>
     </div>
