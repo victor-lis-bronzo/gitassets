@@ -1,7 +1,15 @@
+import { getServerSession } from "next-auth";
+import { redirect } from "next/navigation";
 import { CreditPackagesList } from "@/app/(authenticated)/credits/components/credit-packages-list";
 import { Coins } from "lucide-react";
 
-export default function CreditsPage() {
+export default async function CreditsPage() {
+  const session = await getServerSession();
+
+  if (!session) {
+    redirect("/login");
+  }
+
   return (
     <div className="min-h-screen bg-[#0B1121] text-gray-100 font-sans selection:bg-blue-500/30 flex flex-col pt-20">
       <main className="container mx-auto px-6 py-8">

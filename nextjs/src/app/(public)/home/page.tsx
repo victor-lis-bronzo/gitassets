@@ -13,10 +13,14 @@ export default async function Home() {
         <Marketplace />
         <section className="container mx-auto px-6 py-20 border-t border-gray-800">
           <div className="mb-12 text-center">
-             <h2 className="text-3xl font-bold text-white mb-4">Get More Credits</h2>
-             <p className="text-gray-400">Top up your account to access exclusive templates.</p>
+            <h2 className="text-3xl font-bold text-white mb-4">
+              Get More Credits
+            </h2>
+            <p className="text-gray-400">
+              Top up your account to access exclusive templates.
+            </p>
           </div>
-          {!!session?.user.email && <CreditPackagesList />}
+          {session && <CreditPackagesList />}
         </section>
       </main>
     </div>
