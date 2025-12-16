@@ -17,7 +17,7 @@ COPY packages ./packages
 COPY nodejs ./nodejs
 
 # Instale as dependências no nível do workspace
-RUN pnpm install --frozen-lockfile
+RUN pnpm install
 
 # Mude para o diretório da aplicação para buildar
 WORKDIR /app/nodejs
