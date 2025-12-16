@@ -32,4 +32,4 @@ RUN pnpm run build
 EXPOSE 3435
 
 # Comando para iniciar a aplicação
-CMD ["pnpm", "start"]
+CMD ["/bin/sh", "-c", "npx prisma migrate deploy && pnpm start"]
