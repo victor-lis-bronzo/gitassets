@@ -4,9 +4,10 @@ import Link from "next/link";
 import { Box, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSession } from "next-auth/react";
-import { UserMenu } from "../../app/(public)/home/components/user-menu";
+import { UserMenu } from "./components/user-menu";
 import { useRouter } from "next/navigation";
 import { CoinsIcon } from "lucide-react";
+import { NavbarMenu } from "./components/navbar-menu";
 
 export function Header() {
   const { data: session } = useSession();
@@ -49,24 +50,6 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          {/* <div className="relative hidden lg:block w-64">
-            <Input
-              type="text"
-              placeholder="Search assets..."
-              className="bg-gray-900/50 border-gray-700 text-gray-200 pl-10 rounded-full focus-visible:ring-blue-500"
-            />
-            <Search className="w-4 h-4 text-gray-500 absolute top-1/2 -translate-y-1/2 left-3.5" />
-          </div> */}
-
-          {/* <Button
-            variant="ghost"
-            size="icon"
-            className="relative hover:bg-gray-800 text-gray-400 hover:text-white rounded-full"
-          >
-            <ShoppingCart className="w-5 h-5" />
-            <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-blue-500 rounded-full ring-2 ring-[#0B1121]"></span>
-          </Button> */}
-
           {session?.user ? (
             <>
               <UserMenu user={session.user} />
@@ -86,13 +69,7 @@ export function Header() {
             </Button>
           )}
 
-          <Button
-            variant="ghost"
-            size="icon"
-            className="md:hidden text-gray-400"
-          >
-            <Menu className="w-6 h-6" />
-          </Button>
+          <NavbarMenu/>
         </div>
       </div>
     </header>
