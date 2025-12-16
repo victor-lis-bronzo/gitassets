@@ -1,12 +1,10 @@
-import { Footer } from "@/modules/layout/footer";
-import { Header } from "@/modules/layout/header";
+import { getServerSession } from "next-auth";
 import { Hero } from "./components/hero";
 import { Marketplace } from "./components/marketplace";
-import { getAllCardTemplatesFn } from "@/hooks/react-query/card-template/get-all";
 import { CreditPackagesList } from "@/app/(authenticated)/credits/components/credit-packages-list";
 
 export default async function Home() {
-  const cardTemplates = await getAllCardTemplatesFn({});
+  const session = await getServerSession();
 
   return (
     <div className="min-h-screen bg-[#0B1121] text-gray-100 font-sans selection:bg-blue-500/30 flex flex-col">
@@ -18,7 +16,7 @@ export default async function Home() {
              <h2 className="text-3xl font-bold text-white mb-4">Get More Credits</h2>
              <p className="text-gray-400">Top up your account to access exclusive templates.</p>
           </div>
-          <CreditPackagesList />
+          {!!session?.user.email && <CreditPackagesList />}
         </section>
       </main>
     </div>
