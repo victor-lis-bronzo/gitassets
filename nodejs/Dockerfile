@@ -25,6 +25,12 @@ WORKDIR /app/nodejs
 # Gere o Prisma Client
 RUN pnpm run generate
 
+# Gere o migrate
+RUN pnpm run migrate deploy
+
+# Rodar um seed
+RUN pnpm run seed
+
 # Build da aplicação
 RUN pnpm run build
 
