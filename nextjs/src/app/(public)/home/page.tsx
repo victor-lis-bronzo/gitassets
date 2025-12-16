@@ -11,7 +11,7 @@ export default async function Home() {
       <main className="flex-1 pt-16">
         <Hero />
         <Marketplace />
-        {session && (
+        {session?.user.id && (
           <section className="container mx-auto px-6 py-20 border-t border-gray-800">
             <div className="mb-12 text-center">
               <h2 className="text-3xl font-bold text-white mb-4">
