@@ -41,9 +41,9 @@ services:
       dockerfile: ./nextjs/Dockerfile
     restart: unless-stopped
     environment:
-      - NEXT_PUBLIC_API_URL=http://api.localhost
+      - NEXT_PUBLIC_API_URL=http://gitcards.api.localhost
       - API_URL=http://api:3435 # Internal network URL
-      - NEXTAUTH_URL=http://localhost
+      - NEXTAUTH_URL=http://githubcards.web.localhost
       - NEXTAUTH_SECRET=${JWT_SECRET} # Using same secret for simplicity or add specific env
     depends_on:
       - api
