@@ -19,6 +19,7 @@ export const envSchema = z.object({
   MERCADO_PAGO_WEBHOOK_SECRET: z
     .string()
     .min(1, "Mercado Pago webhook secret is required"),
+  CORS_ORIGIN: z.string().min(1, { message: "CORS_ORIGIN is required" }),
 });
 
 export const env = envSchema.parse(process.env);

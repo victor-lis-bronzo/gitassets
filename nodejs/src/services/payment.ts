@@ -14,6 +14,22 @@ import { UserService } from "./user";
 import { CreditPackageService } from "./credit-package";
 import { PaymentStatus } from "@prisma/generated/prisma/client";
 
+function mapMercadoPagoStatus(status: string): PaymentStatus {
+  switch (status) {
+    case "approved":
+      return PaymentStatus.APPROVED;
+    case "pending":
+    case "in_process":
+      return PaymentStatus.PENDING;
+    case "rejected":
+      return PaymentStatus.REJECTED;
+    case "cancelled":
+      return PaymentStatus.CANCELLED;
+    default:
+      return PaymentStatus.PENDING;
+  }
+}
+
 export class PaymentService {
   static async create(
     userId: UserIdType,
@@ -35,6 +51,20 @@ export class PaymentService {
   ): Promise<PaymentType> {
     const payment = await prisma.payment.findUnique({
       where: { id, userId },
+    });
+
+    if (!payment) {
+      throw new NotFoundError("Payment not found");
+    }
+
+    return PaymentSchema.parse(payment);
+  }
+
+  static async findById_INTERNAL_USE_ONLY(
+    id: PaymentIdType
+  ): Promise<PaymentType> {
+    const payment = await prisma.payment.findUnique({
+      where: { id },
     });
 
     if (!payment) {
@@ -87,6 +117,44 @@ export class PaymentService {
     }
 
     return PaymentSchema.parse(payment);
+  }
+
+  static async processWebhookUpdate({
+    externalReference,
+    status,
+    paymentGatewayId,
+  }: {
+    externalReference: string;
+    status: string;
+    paymentGatewayId: string;
+  }): Promise<PaymentType> {
+    const payment = await this.findById_INTERNAL_USE_ONLY(externalReference);
+
+    if (payment.status === PaymentStatus.APPROVED) {
+      return payment;
+    }
+
+    const newStatus = mapMercadoPagoStatus(status);
+
+    const updatedPayment = await prisma.payment.update({
+      where: { id: payment.id },
+      data: {
+        status: newStatus,
+        paymentGatewayId,
+      },
+    });
+
+    if (newStatus === PaymentStatus.APPROVED) {
+      const creditPackage = await CreditPackageService.findById(
+        updatedPayment.creditPackageId
+      );
+      await UserService.addCredits(
+        updatedPayment.userId,
+        creditPackage.credits
+      );
+    }
+
+    return PaymentSchema.parse(updatedPayment);
   }
 
   static async findByPaymentGatewayId(

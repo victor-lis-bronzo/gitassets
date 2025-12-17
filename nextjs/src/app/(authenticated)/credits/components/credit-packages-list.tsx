@@ -22,14 +22,7 @@ export function CreditPackagesList() {
       return;
     }
 
-    buyPackage(id, {
-      onSuccess: (data: any) => {
-        window.location.href = data.payment_url;
-      },
-      onError: () => {
-        toast.error("Failed to initiate purchase.");
-      }
-    });
+    buyPackage(id);
   };
 
   if (isLoading) {

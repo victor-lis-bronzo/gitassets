@@ -1,5 +1,5 @@
 import api from "@/config/api/client";
-import { useMutation } from "@tanstack/react-query";
+import { QueryClient, useMutation } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { useSession } from "next-auth/react";
 import { toast } from "sonner";
@@ -22,8 +22,9 @@ type ApiError = {
 };
 
 export default function useAcquireCardTemplate() {
-  const { status } = useSession();
+  const { status, update } = useSession();
   const router = useRouter();
+  const queryClient = new QueryClient();
 
   return useMutation<
     GetUserCardResponseType,
@@ -36,9 +37,11 @@ export default function useAcquireCardTemplate() {
       }
       return acquireCardTemplateFn(variables);
     },
-    onSuccess: (data: any) => {
+    onSuccess: async (data: any) => {
       toast.success("Card acquired successfully!");
+      await update();
       router.push(`/customize`);
+      queryClient.invalidateQueries({ queryKey: ["user-cards"] });
     },
     onError: (error: any) => {
       if (error instanceof Error && error.message === "UNAUTHENTICATED") {
