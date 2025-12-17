@@ -1,21 +1,21 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { getToken } from "next-auth/jwt";
-// import { jwtDecode } from "jwt-decode";
-
-// interface Payload {
-//   user: {
-//     id: number;
-//     name: string;
-//     username: string;
-//     type: string;
-//     lobbyId: number | null;
-//   };
-// }
 
 interface Token {
+  name: string;
+  email: string;
+  sub: string;
+  accessToken: string;
   user: {
-    token: string;
+    id: string;
+    name: string;
+    email: string;
+    credits: number;
+    role: "USER" | "ADMIN";
   };
+  iat: number;
+  exp: number;
+  jti: string;
 }
 
 export const config = {
@@ -24,23 +24,15 @@ export const config = {
 };
 
 export const publicRoutes = ["/", "/login", "/home"];
+export const adminRoutes = ["/admin", "/admin/:path*"];
 
 export default async function middleware(req: NextRequest) {
   const pathname = req.nextUrl.pathname;
-  const searchParams = req.nextUrl.searchParams;
-
-  // console.log("Middleware pathname:", pathname);
-  // console.log("Middleware searchParams:", searchParams.toString());
 
   if (publicRoutes.includes(pathname)) {
     return NextResponse.next();
   }
 
-  console.log(`Checking authentication for protected route: ${pathname}\n`);
-  console.log(`Request URL: ${req.url}\n`);
-  // console.log("Request Headers:", req.headers);
-  console.log(`Request Cookies: ${req.cookies}\n`);
-  console.log(`Request Method: ${req.method}\n`);
   const token = (await getToken({
     req,
     secret: process.env.NEXTAUTH_SECRET,
@@ -48,7 +40,15 @@ export default async function middleware(req: NextRequest) {
   console.log("Middleware token:", token);
 
   if (!token) {
-    return NextResponse.redirect(new URL("/login", req.nextUrl.origin));
+    const url = new URL("/login", req.nextUrl.origin);
+    url.searchParams.set("callbackUrl", req.nextUrl.pathname);
+    return NextResponse.redirect(url);
+  }
+
+  const isAdminRoute = pathname.startsWith("/admin");
+
+  if (isAdminRoute && token.user?.role !== "ADMIN") {
+    return NextResponse.redirect(new URL("/", req.nextUrl.origin));
   }
 
   return NextResponse.next();

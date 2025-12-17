@@ -23,7 +23,6 @@ import { authenticate } from "./middlewares/authenticate";
 import { GuestRoutes } from "./routes/_guest";
 import { CardTemplatesRoutes } from "./routes/card-templates";
 import { UserCardRoutes } from "./routes/user-cards";
-import { MercadoPagoRoutes } from "./routes/mercado-pago";
 import { CreditPackagesRoutes } from "./routes/credit-packages";
 
 export const app = fastify();
@@ -77,7 +76,6 @@ app.addHook("preHandler", printRequestData);
 
 app.register(GuestRoutes);
 app.register(AuthRoutes, { prefix: "/auth" });
-app.register(MercadoPagoRoutes, { prefix: "/payment" });
 
 app.register((app) => {
   app.addHook("onRequest", authenticate);
