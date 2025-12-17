@@ -1,5 +1,6 @@
 import { getServerSession } from "next-auth";
 import { nextAuthOptions } from "@/app/api/auth/[...nextauth]/auth";
+import { redirect } from "next/navigation";
 
 type Method = "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
 
@@ -13,6 +14,22 @@ type ServerAPIOptions = {
 
 const mutationsArray = ["POST", "PUT", "DELETE", "PATCH"];
 
+async function handleResponse(response: Response) {
+    if (response.status === 401) {
+        let errorData;
+        try {
+            errorData = await response.clone().json();
+        } catch (e) {
+            return response;
+        }
+
+        if (errorData.code === "SESSION_INVALIDATED") {
+            redirect("/login");
+        }
+    }
+    return response;
+}
+
 export async function useServerAPI({
   method = "GET",
   url,
@@ -24,15 +41,16 @@ export async function useServerAPI({
   const apiUrl = `${process.env.API_URL}`;
 
   if (method === "GET") {
-    return await fetch(`${apiUrl}/${url}?${new URLSearchParams(params)}`, {
+    const response = await fetch(`${apiUrl}/${url}?${new URLSearchParams(params || {})}`, {
       headers: {
         Authorization: `Bearer ${session?.accessToken}`,
       },
       cache: "default",
       next: { tags: [url], revalidate },
     });
+    return handleResponse(response);
   } else if (mutationsArray.includes(method)) {
-    return await fetch(`${apiUrl}/${url}`, {
+    const response = await fetch(`${apiUrl}/${url}`, {
       method,
       headers: {
         "Content-Type": "application/json",
@@ -40,5 +58,6 @@ export async function useServerAPI({
       },
       body: JSON.stringify(data),
     });
+    return handleResponse(response)
   }
 }

@@ -37,7 +37,6 @@ export default async function middleware(req: NextRequest) {
   }
 
   const token = (await getToken({ req })) as Token | null;
-  console.log("Middleware token:", token);
 
   if (!token) {
     return NextResponse.redirect(new URL("/login", req.nextUrl.origin));
