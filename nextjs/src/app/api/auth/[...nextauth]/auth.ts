@@ -60,7 +60,7 @@ export const nextAuthOptions: NextAuthOptions = {
     maxAge: 24 * 60 * 60 * 7, // 7 days
   },
   callbacks: {
-    async jwt({ token, user }: any) {
+    async jwt({ token, user, trigger, session }: any) {
       if (user) {
         token.accessToken = user.token;
         token.user = {
@@ -71,6 +71,32 @@ export const nextAuthOptions: NextAuthOptions = {
           role: user.role,
         };
       }
+
+      if (trigger === "update") {
+        try {
+          const response = await fetch(`${process.env.API_URL}/users/profile`, {
+            headers: {
+              Authorization: `Bearer ${token.accessToken}`,
+            },
+          });
+
+          if (response.ok) {
+            const data = await response.json();
+            if (data?.user) {
+              token.user = {
+                ...token.user,
+                credits: data.user.credits,
+                role: data.user.role,
+                name: data.user.name,
+                email: data.user.email,
+              };
+            }
+          }
+        } catch (error) {
+          console.error("[NextAuth] Error refreshing user data:", error);
+        }
+      }
+
       return token;
     },
     async session({ session, token }: any) {
