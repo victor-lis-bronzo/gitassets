@@ -36,7 +36,16 @@ export default async function middleware(req: NextRequest) {
     return NextResponse.next();
   }
 
-  const token = (await getToken({ req })) as Token | null;
+  console.log(`Checking authentication for protected route: ${pathname}\n`);
+  console.log(`Request URL: ${req.url}\n`);
+  // console.log("Request Headers:", req.headers);
+  console.log(`Request Cookies: ${req.cookies}\n`);
+  console.log(`Request Method: ${req.method}\n`);
+  const token = (await getToken({
+    req,
+    secret: process.env.NEXTAUTH_SECRET,
+  })) as Token | null;
+  console.log("Middleware token:", token);
 
   if (!token) {
     return NextResponse.redirect(new URL("/login", req.nextUrl.origin));

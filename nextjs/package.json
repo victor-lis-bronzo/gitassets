@@ -4,8 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
+    "!dev": "next dev",
     "build": "next build --turbopack",
-    "start": "next start"
+    "!build": "next build",
+    "start": "next start",
+    "start:standalone": "node .next/standalone/server.js"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

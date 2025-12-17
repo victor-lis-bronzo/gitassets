@@ -16,14 +16,14 @@ export function FeaturedAssetsHeader({
         </p>
       </div>
 
-      <div className="flex items-center gap-4">
+      {/* <div className="flex items-center gap-4">
         <Input
           type="search"
           placeholder="Search assets..."
           className="bg-gray-900 border-gray-700 text-gray-300 focus:ring-blue-500 w-[200px]"
           onChange={(e) => onSearchChange(e.target.value)}
         />
-      </div>
+      </div> */}
     </div>
   );
 }

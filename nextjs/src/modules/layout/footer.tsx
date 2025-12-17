@@ -5,7 +5,7 @@ export function Footer() {
   return (
     <footer className="bg-[#0B1121]/80 backdrop-blur-md border-t border-gray-800">
       <div className="container mx-auto px-6 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
           <div className="col-span-1 md:col-span-1">
             <div className="flex items-center gap-2 mb-4">
               <Box className="w-6 h-6 text-blue-500" />
@@ -16,7 +16,7 @@ export function Footer() {
               stand out with professional, reusable components.
             </p>
           </div>
-          <div>
+          {/* <div>
             <h5 className="text-white font-semibold mb-4">Product</h5>
             <ul className="space-y-2 text-sm text-gray-500">
               <li>
@@ -94,7 +94,7 @@ export function Footer() {
                 </Link>
               </li>
             </ul>
-          </div>
+          </div> */}
         </div>
         <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-gray-600 text-sm">
