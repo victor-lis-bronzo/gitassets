@@ -6,6 +6,7 @@ import {
   PaymentWebhookSchema,
 } from "@schemas/mercado-pago/payment";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
+import { z } from "zod";
 
 export async function creditPackageWebhook(app: FastifyTypedInstance) {
   app.withTypeProvider<ZodTypeProvider>().post(
@@ -17,7 +18,7 @@ export async function creditPackageWebhook(app: FastifyTypedInstance) {
         headers: PaymentSignatureSchema,
         body: PaymentWebhookSchema,
         response: {
-          204: {},
+          204: z.null(),
         },
       },
     },

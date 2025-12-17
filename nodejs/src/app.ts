@@ -33,10 +33,6 @@ app.register(cors, {
   methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
 });
 
-app.register(fastifyWebsocket, {
-  options: { maxPayload: 1048576 },
-});
-
 if (env.NODE_ENV !== "production") {
   const theme = new SwaggerTheme();
   const content = theme.getBuffer(SwaggerThemeNameEnum.DARK);

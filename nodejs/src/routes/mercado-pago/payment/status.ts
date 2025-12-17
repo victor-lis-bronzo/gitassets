@@ -13,6 +13,9 @@ export function paymentStatus(app: FastifyTypedInstance) {
         description:
           "Este endpoint é chamado pelo Mercado Pago sempre que o status de um pagamento é alterado.",
         tags: ["Payment"],
+        params: z.object({
+          status: z.string(),
+        }),
         response: {
           200: z.object({
             message: z.string(),
