@@ -1,9 +1,9 @@
-import { OperatorRoleType } from "@packages/schemas/_global/operator_types";
+import { UserRoleType } from "@schemas/user/user-role";
 import { FastifyReply, FastifyRequest } from "fastify";
 
-export function verifyUserType(allowedTypes: OperatorRoleType[]) {
+export function verifyUserType(allowedTypes: UserRoleType[]) {
   return async (request: FastifyRequest, reply: FastifyReply) => {
-    const userType = request.user?.type;
+    const userType = request.user?.role;
     // console.log(`Verifying user type: ${userType}`);
 
     if (!userType || !allowedTypes.includes(userType)) {

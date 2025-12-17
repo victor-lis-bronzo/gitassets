@@ -5,12 +5,16 @@ import { getCardTemplate } from "./get-one";
 import { updateCardTemplate } from "./update";
 import { deleteCardTemplate } from "./delete";
 import { acquireCardTemplate } from "./acquire";
+import { verifyUserType } from "@/middlewares/verify-user-type";
 
 export async function CardTemplatesRoutes(app: FastifyTypedInstance) {
-  // app.register(createCardTemplate);
   app.register(getCardTemplates, { prefix: "many" });
   app.register(getCardTemplate, { prefix: "id" });
-  app.register(updateCardTemplate);
-  app.register(deleteCardTemplate);
   app.register(acquireCardTemplate);
+  app.register((app) => {
+    app.addHook("preHandler", verifyUserType(["ADMIN"]));
+    app.register(createCardTemplate);
+    app.register(updateCardTemplate);
+    app.register(deleteCardTemplate);
+  });
 }

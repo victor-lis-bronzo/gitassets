@@ -4,11 +4,15 @@ import { getUserCards } from "./get-many";
 import { getUserCard } from "./get-one";
 import { updateUserCard } from "./update";
 import { deleteUserCard } from "./delete";
+import { verifyUserType } from "@/middlewares/verify-user-type";
 
 export async function UserCardRoutes(app: FastifyTypedInstance) {
-  app.register(createUserCard);
   app.register(getUserCards);
   app.register(getUserCard);
+  app.register(createUserCard);
   app.register(updateUserCard);
-  app.register(deleteUserCard);
+  app.register((app) => {
+    app.addHook("preHandler", verifyUserType(["ADMIN"]));
+    app.register(deleteUserCard);
+  });
 }
