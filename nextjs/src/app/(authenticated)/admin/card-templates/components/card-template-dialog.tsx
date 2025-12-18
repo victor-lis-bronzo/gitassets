@@ -28,24 +28,20 @@ export function CardTemplateDialog({ cardTemplate }: CardTemplateDialogProps) {
   const isLoading = isCreating || isUpdating;
 
   const handleSubmit = (data: CreateCardTemplateType) => {
-    let parsedData = { ...data };
-    console.log("Submitted data:", parsedData);
-    try {
-      if (typeof parsedData.fields === 'string') {
-        parsedData.fields = JSON.parse(parsedData.fields);
-      }
-    } catch (error) {
-      console.error("Invalid JSON for fields:", parsedData.fields);
-      return;
-    }
+    const payload = {
+      ...data,
+      fields: typeof data.fields === 'object' && data.fields !== null
+        ? JSON.stringify(data.fields)
+        : data.fields,
+    };
 
     if (isEditMode) {
       updateTemplate(
-        { id: cardTemplate.id, data: parsedData },
+        { id: cardTemplate.id, data: payload },
         { onSuccess: () => setIsOpen(false) }
       );
     } else {
-      createTemplate(parsedData, {
+      createTemplate(payload, {
         onSuccess: () => setIsOpen(false),
       });
     }

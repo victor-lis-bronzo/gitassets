@@ -64,6 +64,14 @@ export class UserCardService {
     });
     return GetUserCardsResponseSchema.parse({ userCards }).userCards;
   }
+
+  static async findManyByTemplateId(templateId: string): Promise<UserCardType[]> {
+    const userCards = await prisma.userCard.findMany({
+      where: { templateId },
+    });
+
+    return z.array(UserCardSchema).parse(userCards);
+  }
   
   static async update(
     id: string,

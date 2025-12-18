@@ -21,6 +21,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { use, useEffect, useRef } from "react";
 
 interface CardTemplateFormProps {
   onSubmit: (data: CreateCardTemplateType) => void;
@@ -39,6 +40,16 @@ export function CardTemplateForm({ onSubmit, defaultValues, isLoading }: CardTem
       fields: "",
     },
   });
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const subscription = form.watch((value, { name, type }) => {
+      if (name === "svgContent" && ref.current) {
+        ref.current.innerHTML = value.svgContent || "";
+      }
+    });
+    return () => subscription.unsubscribe();
+  }, [form]);
 
   return (
     <Form {...form}>
@@ -103,7 +114,7 @@ export function CardTemplateForm({ onSubmit, defaultValues, isLoading }: CardTem
             </FormItem>
           )}
         />
-        <div dangerouslySetInnerHTML={{ __html: form.getValues("svgContent") }} className="border p-4 w-full rounded-md flex items-center justify-center overflow-auto"></div>
+        <div ref={ref} dangerouslySetInnerHTML={{ __html: form.getValues("svgContent") }} className="border p-4 w-full rounded-md flex items-center justify-center overflow-auto"></div>
         <FormField
           control={form.control}
           name="fields"
