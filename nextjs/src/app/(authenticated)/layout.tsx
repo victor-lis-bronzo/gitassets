@@ -18,10 +18,12 @@ export default function AuthLayout({
   }
 
   return (
-    <>
+    <main className="bg-[#0B1121] text-gray-100 min-h-screen">
       <Header />
-      {children}
+      <div className="pt-20">
+        {children}
+      </div>
       <Footer />
-    </>
+    </main>
   );
 }

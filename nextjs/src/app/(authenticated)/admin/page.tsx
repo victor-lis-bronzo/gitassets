@@ -24,7 +24,7 @@ const adminRoutes = [
 
 export default function AdminPage() {
     return (
-        <div className="min-h-screen bg-[#0B1121] text-gray-100 font-sans selection:bg-blue-500/30 flex flex-col items-center justify-center p-8">
+        <div className="min-h-screen bg-[#0B1121] text-gray-100 font-sans selection:bg-blue-500/30 flex flex-col items-center justify-center pb-32">
             <div className="text-center mb-12">
                 <h1 className="text-4xl font-bold text-white">Welcome Admin!</h1>
                 <p className="text-gray-400 mt-2">Select a module to manage</p>
