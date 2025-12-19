@@ -7,7 +7,7 @@ export const UserCardSchema = z.object({
   id: userCardId,
   userId: userId,
   templateId: cardTemplateId, // New field, replaces cardId
-  data: z.record(z.string(), z.any()), // New field for JSONB
+  data: z.record(z.string(), z.any()).or(z.string()), // New field for JSONB
   createdAt: z.date(),
   updatedAt: z.date(),
 });

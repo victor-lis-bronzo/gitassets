@@ -13,6 +13,8 @@ import {
 } from "@schemas/user-card";
 
 import { UserIdType } from "@schemas/user";
+import z from "zod";
+import { CardTemplate } from "@prisma/client";
 
 export class UserCardService {
   static async create(
@@ -65,14 +67,70 @@ export class UserCardService {
     return GetUserCardsResponseSchema.parse({ userCards }).userCards;
   }
 
-  static async findManyByTemplateId(templateId: string): Promise<UserCardType[]> {
+  static async updateUserCardsDataByTemplateFields({
+    templateId,
+  }: {
+    templateId: Pick<CardTemplate, "id">;
+  }): Promise<void> {
+    const template = await prisma.cardTemplate.findUnique({
+      where: { id: templateId.id },
+    });
+
+    if (!template) {
+      throw new NotFoundError("Card template not found");
+    }
+
+    const templateFields: Object =
+      typeof template.fields === "string"
+        ? JSON.parse(template.fields)
+        : template.fields;
+
+    const templateFieldKeys = Object.keys(templateFields);
+
+    const userCards = await prisma.userCard.findMany({
+      where: { templateId: templateId.id },
+    });
+
+    userCards.forEach((userCard) => {
+      const userCardData = userCard.data as Record<string, any>;
+      let updated = false;
+      for (const key of templateFieldKeys) {
+        if (!(key in userCardData)) {
+          userCardData[key] = "";
+          updated = true;
+        }
+      }
+
+      for (const key in userCardData) {
+        if (!templateFieldKeys.includes(key)) {
+          delete userCardData[key];
+          updated = true;
+        }
+      }
+
+      if (updated) {
+        prisma.userCard.update({
+          where: { id: userCard.id },
+          data: { data: userCardData },
+        }).then((data) => {
+          console.log(`User card data updated`, data);
+        }).catch((error) => {
+          console.error(`Error updating user card data`, error);
+        });
+      }
+    });
+  }
+
+  static async findManyByTemplateId(
+    templateId: string
+  ): Promise<UserCardType[]> {
     const userCards = await prisma.userCard.findMany({
       where: { templateId },
     });
 
     return z.array(UserCardSchema).parse(userCards);
   }
-  
+
   static async update(
     id: string,
     userId: UserIdType,

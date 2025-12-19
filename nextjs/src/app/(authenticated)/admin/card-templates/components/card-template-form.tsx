@@ -32,7 +32,10 @@ interface CardTemplateFormProps {
 export function CardTemplateForm({ onSubmit, defaultValues, isLoading }: CardTemplateFormProps) {
   const form = useForm<CreateCardTemplateType>({
     resolver: zodResolver(CreateCardTemplateSchema as any),
-    defaultValues: defaultValues || {
+    defaultValues: defaultValues ? {
+      ...defaultValues,
+      fields: typeof defaultValues.fields === "string" ? defaultValues.fields : JSON.stringify(defaultValues.fields)
+    } : {
       name: "",
       visibility: "PRIVATE",
       svgContent: "",
@@ -40,6 +43,7 @@ export function CardTemplateForm({ onSubmit, defaultValues, isLoading }: CardTem
       fields: "",
     },
   });
+
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -122,7 +126,7 @@ export function CardTemplateForm({ onSubmit, defaultValues, isLoading }: CardTem
             <FormItem>
               <FormLabel>Fields (JSON)</FormLabel>
               <FormControl>
-                <Textarea placeholder='[{"key": "name", "label": "Name", "type": "text"}]' {...field} value={typeof field.value === 'object' ? JSON.stringify(field.value, null, 2) : field.value} className="min-h-[150px]" />
+                <Textarea placeholder='[{"key": "name", "label": "Name", "type": "text"}]' {...field} value={typeof field.value === 'object' ? JSON.stringify(field.value) : field.value} className="min-h-[150px]" />
               </FormControl>
               <FormMessage />
             </FormItem>

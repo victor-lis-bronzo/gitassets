@@ -26,11 +26,11 @@ export async function updateCardTemplate(app: FastifyTypedInstance) {
     },
     async (request, reply) => {
       const { id } = request.params;
-      const { id: userId, role } = request.user!; // Destructure role
+      const { id: userId, role } = request.user!;
 
       const cardTemplateFound = await CardTemplateService.findById(id);
 
-      if (cardTemplateFound.userId !== userId && role !== "ADMIN") { // Check role
+      if (cardTemplateFound.userId !== userId && role !== "ADMIN") {
         throw new NotAuthorizedError(
           "You are not allowed to update this card template"
         );
@@ -38,30 +38,9 @@ export async function updateCardTemplate(app: FastifyTypedInstance) {
 
       const cardTemplate = await CardTemplateService.update(id, request.body);
 
-      // Sync updated template fields with existing user cards
-      const templateFields = cardTemplate.fields as FieldDefinitionType[] | null;
-      if (templateFields && Array.isArray(templateFields)) {
-        const userCards = await UserCardService.findManyByTemplateId(id);
-
-        const updatePromises = userCards.map(async (userCard) => {
-          let needsUpdate = false;
-          const newData = { ...(userCard.data as Record<string, any>) };
-
-          for (const fieldDef of templateFields) {
-            if (!(fieldDef.key in newData)) {
-              newData[fieldDef.key] = fieldDef.defaultValue !== undefined ? fieldDef.defaultValue : null;
-              needsUpdate = true;
-            }
-          }
-
-          if (needsUpdate) {
-            return UserCardService.update(userCard.id, userCard.userId, { data: newData });
-          }
-          return Promise.resolve(); // Resolve immediately if no update needed
-        });
-
-        await Promise.all(updatePromises);
-      }
+      UserCardService.updateUserCardsDataByTemplateFields({
+        templateId: { id: cardTemplate.id },
+      });
 
       return reply.status(200).send({
         cardTemplate,
