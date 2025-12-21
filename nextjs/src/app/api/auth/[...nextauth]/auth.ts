@@ -100,6 +100,7 @@ export const nextAuthOptions: NextAuthOptions = {
             headers: {
               Authorization: `Bearer ${token.accessToken}`,
             },
+            cache: "no-store",
           });
 
           if (response.ok) {

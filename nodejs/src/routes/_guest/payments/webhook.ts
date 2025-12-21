@@ -49,6 +49,8 @@ export async function creditPackageWebhook(app: FastifyTypedInstance) {
           status: mpPayment.status,
           paymentGatewayId: mpPayment.id.toString(),
         });
+
+        console.log(`Payment ${mpPayment.id} approved. The client session should be reloaded.`);
       }
 
       return reply.status(204).send();
