@@ -129,11 +129,17 @@ export class PaymentService {
     status,
     paymentGatewayId,
   }: {
-    externalReference: string;
+    externalReference: string | null | undefined;
     status: string;
     paymentGatewayId: string;
   }): Promise<PaymentType> {
-    const payment = await this.findById_INTERNAL_USE_ONLY(externalReference);
+    let payment: PaymentType;
+
+    if (externalReference && typeof externalReference === "string") {
+      payment = await this.findById_INTERNAL_USE_ONLY(externalReference);
+    } else {
+      payment = await this.findByPaymentGatewayId(paymentGatewayId);
+    }
 
     if ((payment.status as string) === PaymentStatus.APPROVED) {
       return payment;
