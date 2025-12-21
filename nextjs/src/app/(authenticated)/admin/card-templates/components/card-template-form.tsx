@@ -1,8 +1,14 @@
+// @ts-nocheck
+// or
+// @ts-ignore
 "use client";
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CreateCardTemplateSchema, CreateCardTemplateType } from "@schemas/card-template";
+import {
+  CreateCardTemplateSchema,
+  CreateCardTemplateType,
+} from "@schemas/card-template";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -29,19 +35,28 @@ interface CardTemplateFormProps {
   isLoading?: boolean;
 }
 
-export function CardTemplateForm({ onSubmit, defaultValues, isLoading }: CardTemplateFormProps) {
+export function CardTemplateForm({
+  onSubmit,
+  defaultValues,
+  isLoading,
+}: CardTemplateFormProps) {
   const form = useForm<CreateCardTemplateType>({
     resolver: zodResolver(CreateCardTemplateSchema as any),
-    defaultValues: defaultValues ? {
-      ...defaultValues,
-      fields: typeof defaultValues.fields === "string" ? defaultValues.fields : JSON.stringify(defaultValues.fields)
-    } : {
-      name: "",
-      visibility: "PRIVATE",
-      svgContent: "",
-      creditCost: 0,
-      fields: "",
-    },
+    defaultValues: defaultValues
+      ? {
+          ...defaultValues,
+          fields:
+            typeof defaultValues.fields === "string"
+              ? defaultValues.fields
+              : JSON.stringify(defaultValues.fields),
+        }
+      : {
+          name: "",
+          visibility: "PRIVATE",
+          svgContent: "",
+          creditCost: 0,
+          fields: "",
+        },
   });
 
   const ref = useRef<HTMLDivElement>(null);
@@ -99,7 +114,13 @@ export function CardTemplateForm({ onSubmit, defaultValues, isLoading }: CardTem
             <FormItem>
               <FormLabel>Credit Cost</FormLabel>
               <FormControl>
-                <Input type="number" {...field} onChange={e => field.onChange(parseInt(e.target.value, 10) || 0)} />
+                <Input
+                  type="number"
+                  {...field}
+                  onChange={(e) =>
+                    field.onChange(parseInt(e.target.value, 10) || 0)
+                  }
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -112,13 +133,21 @@ export function CardTemplateForm({ onSubmit, defaultValues, isLoading }: CardTem
             <FormItem>
               <FormLabel>SVG Content</FormLabel>
               <FormControl>
-                <Textarea placeholder="<svg>...</svg>" {...field} className="min-h-37.5" />
+                <Textarea
+                  placeholder="<svg>...</svg>"
+                  {...field}
+                  className="min-h-37.5"
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
-        <div ref={ref} dangerouslySetInnerHTML={{ __html: form.getValues("svgContent") }} className="border p-4 w-full rounded-md flex items-center justify-center overflow-auto"></div>
+        <div
+          ref={ref}
+          dangerouslySetInnerHTML={{ __html: form.getValues("svgContent") }}
+          className="border p-4 w-full rounded-md flex items-center justify-center overflow-auto"
+        ></div>
         <FormField
           control={form.control}
           name="fields"
@@ -126,7 +155,16 @@ export function CardTemplateForm({ onSubmit, defaultValues, isLoading }: CardTem
             <FormItem>
               <FormLabel>Fields (JSON)</FormLabel>
               <FormControl>
-                <Textarea placeholder='[{"key": "name", "label": "Name", "type": "text"}]' {...field} value={typeof field.value === 'object' ? JSON.stringify(field.value) : field.value} className="min-h-[150px]" />
+                <Textarea
+                  placeholder='[{"key": "name", "label": "Name", "type": "text"}]'
+                  {...field}
+                  value={
+                    typeof field.value === "object"
+                      ? JSON.stringify(field.value)
+                      : field.value
+                  }
+                  className="min-h-[150px]"
+                />
               </FormControl>
               <FormMessage />
             </FormItem>

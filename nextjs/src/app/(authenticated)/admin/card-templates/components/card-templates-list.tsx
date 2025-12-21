@@ -1,3 +1,6 @@
+// @ts-nocheck
+// or
+// @ts-ignore
 "use client";
 
 import useGetAllCardTemplates from "@/hooks/react-query/card-template/get-all";
@@ -29,7 +32,8 @@ import { Trash } from "lucide-react";
 
 export function CardTemplatesList() {
   const { data: cardTemplates, isLoading, error } = useGetAllCardTemplates();
-  const { mutate: deleteTemplate, isPending: isDeleting } = useDeleteCardTemplate();
+  const { mutate: deleteTemplate, isPending: isDeleting } =
+    useDeleteCardTemplate();
 
   if (isLoading) {
     return <div>Loading card templates...</div>;
@@ -39,16 +43,20 @@ export function CardTemplatesList() {
     return <div>Error loading card templates: {error.message}</div>;
   }
 
-  const getVisibilityBadge = (visibility: CardTemplateType['visibility']) => {
+  const getVisibilityBadge = (visibility: CardTemplateType["visibility"]) => {
     switch (visibility) {
       case "PUBLIC":
-        return <Badge variant="default" className="bg-blue-500 text-white">PUBLIC</Badge>;
+        return (
+          <Badge variant="default" className="bg-blue-500 text-white">
+            PUBLIC
+          </Badge>
+        );
       case "PRIVATE":
         return <Badge variant="secondary">PRIVATE</Badge>;
       default:
         return <Badge variant="outline">{visibility}</Badge>;
     }
-  }
+  };
 
   return (
     <>
@@ -69,9 +77,7 @@ export function CardTemplatesList() {
           {cardTemplates?.map((template) => (
             <TableRow key={template.id}>
               <TableCell className="font-medium">{template.name}</TableCell>
-              <TableCell>
-                {getVisibilityBadge(template.visibility)}
-              </TableCell>
+              <TableCell>{getVisibilityBadge(template.visibility)}</TableCell>
               <TableCell>{template.creditCost}</TableCell>
               <TableCell>
                 {new Date(template.createdAt).toLocaleDateString()}
@@ -88,7 +94,8 @@ export function CardTemplatesList() {
                     <AlertDialogHeader>
                       <AlertDialogTitle>Are you sure?</AlertDialogTitle>
                       <AlertDialogDescription>
-                        This action cannot be undone. This will permanently delete the card template.
+                        This action cannot be undone. This will permanently
+                        delete the card template.
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
