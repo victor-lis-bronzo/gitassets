@@ -14,7 +14,7 @@ export async function creditPackageWebhook(app: FastifyTypedInstance) {
     {
       schema: {
         summary: "Webhook for Mercado Pago to notify payment status",
-        tags: ["Credit Packages"],
+        tags: ["Payments"],
         headers: PaymentSignatureSchema,
         body: PaymentWebhookSchema,
         response: {
@@ -25,6 +25,9 @@ export async function creditPackageWebhook(app: FastifyTypedInstance) {
     async (request, reply) => {
       const signature = request.headers["x-signature"];
       const manifest = JSON.stringify(request.body);
+
+      console.log("Received signature:", signature);
+      console.log("Received webhook:", manifest);
 
       if (!signature) {
         throw new InvalidSignature();

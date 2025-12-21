@@ -22,7 +22,7 @@ export async function buyCreditPackage(app: FastifyTypedInstance) {
           }),
         },
         security: [{ bearerAuth: [] }],
-      }
+      },
     },
     async (request, reply) => {
       const { id } = request.params;
@@ -39,24 +39,22 @@ export async function buyCreditPackage(app: FastifyTypedInstance) {
         amount: creditPackage.price,
       });
 
-      const { preference_id, payment_url } =
-        await MercadoPagoService.createPayment({
-          paymentData: {
-            id: creditPackage.id,
-            description: creditPackage.name,
-            quantity: 1,
-            unit_price: creditPackage.price,
-          },
-          external_reference: payment.id,
-        });
+      const order = await MercadoPagoService.createOrder({
+        creditPackage,
+        user: request.user!,
+      });
+
+      if (!order?.payment_id || !order?.payment_url) {
+        throw new NotFoundError("Could not create order");
+      }
 
       await PaymentService.update(payment.id, userId, {
-        paymentGatewayId: preference_id,
+        paymentGatewayId: order.payment_id,
       });
 
       return reply.status(201).send({
-        message: "Preference created successfully",
-        payment_url,
+        message: "Order created successfully",
+        payment_url: order.payment_url,
       });
     }
   );
