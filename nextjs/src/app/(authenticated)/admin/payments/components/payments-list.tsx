@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { useGetPayments } from "@/hooks/react-query/payment/use-get-all";
 import {
   Table,
