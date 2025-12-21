@@ -1,8 +1,30 @@
 import type { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 
+const useSecureCookies = process.env.NEXTAUTH_URL?.startsWith("https://");
+const cookiePrefix = useSecureCookies ? "__Secure-" : "";
+const hostName = new URL(process.env.NEXTAUTH_URL || "http://localhost:3000")
+  .hostname;
+
 export const nextAuthOptions: NextAuthOptions = {
   secret: process.env.NEXTAUTH_SECRET,
+  // theme: {
+  //   colorScheme: "auto",
+  //   brandColor: "#000000",
+  //   logo: "/logo.png",
+  // },
+  cookies: {
+    sessionToken: {
+      name: `${cookiePrefix}next-auth.session-token`,
+      options: {
+        httpOnly: true,
+        sameSite: "lax",
+        path: "/",
+        secure: useSecureCookies,
+        domain: hostName == "localhost" ? "localhost" : "." + hostName,
+      },
+    },
+  },
   providers: [
     CredentialsProvider({
       name: "credentials",
@@ -12,7 +34,7 @@ export const nextAuthOptions: NextAuthOptions = {
       },
       async authorize(credentials, req) {
         try {
-          console.log("--------------- Authorize called ---------------");
+          // console.log("--------------- Authorize called ---------------");
 
           const signInUrl = `${process.env.API_URL}/auth/sign-in`;
 
@@ -25,14 +47,14 @@ export const nextAuthOptions: NextAuthOptions = {
           });
 
           const backendResponse = await response.json();
-          console.log("Sign-in response:", backendResponse);
+          // console.log("Sign-in response:", backendResponse);
 
           if (!response.ok) {
             console.error("[NextAuth] authorize error", response.statusText);
             return null;
           }
 
-          console.log("Backend response:", backendResponse);
+          // console.log("Backend response:", backendResponse);
 
           if (
             backendResponse &&
@@ -47,12 +69,12 @@ export const nextAuthOptions: NextAuthOptions = {
               role: backendResponse.user.role,
               token: backendResponse.token,
             };
-            console.log("Authorized user:", responsePayload);
-            console.log("--------------- Authorize called ---------------");
+            // console.log("Authorized user:", responsePayload);
+            // console.log("--------------- Authorize called ---------------");
             return responsePayload;
           }
 
-          console.log("--------------- Authorize called ---------------");
+          // console.log("--------------- Authorize called ---------------");
           return null;
         } catch (error) {
           console.error("[NextAuth] authorize error", error);
@@ -71,7 +93,7 @@ export const nextAuthOptions: NextAuthOptions = {
   },
   callbacks: {
     async jwt({ token, user, trigger, session }: any) {
-      console.log("--------------- JWT callback called ---------------");
+      // console.log("--------------- JWT callback called ---------------");
       if (user) {
         token.accessToken = user.token;
         token.user = {
@@ -82,8 +104,8 @@ export const nextAuthOptions: NextAuthOptions = {
           role: user.role,
         };
       }
-      console.log("Current token:", token);
-      console.log("JWT callback trigger:", trigger);
+      // console.log("Current token:", token);
+      // console.log("JWT callback trigger:", trigger);
 
       if (trigger === "update") {
         try {
@@ -105,19 +127,19 @@ export const nextAuthOptions: NextAuthOptions = {
               };
             }
           }
-          console.log("Token after refresh:", token);
+          // console.log("Token after refresh:", token);
         } catch (error) {
           console.error("[NextAuth] Error refreshing user data:", error);
         }
       }
 
-      console.log("Final token returned:", token);
+      // console.log("Final token returned:", token);
 
-      console.log("--------------- JWT callback called ---------------");
+      // console.log("--------------- JWT callback called ---------------");
       return token;
     },
     async session({ session, token }: any) {
-      console.log("--------------- Session callback called ---------------");
+      // console.log("--------------- Session callback called ---------------");
       if (token.user) {
         session.user.id = token.user.id;
         session.user.name = token.user.name;
@@ -129,8 +151,8 @@ export const nextAuthOptions: NextAuthOptions = {
         session.accessToken = token.accessToken;
       }
       session.exp = token.exp;
-      console.log("Session callback result:", session);
-      console.log("--------------- Session callback called ---------------");
+      // console.log("Session callback result:", session);
+      // console.log("--------------- Session callback called ---------------");
       return session;
     },
   },
