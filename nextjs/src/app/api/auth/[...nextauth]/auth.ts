@@ -12,6 +12,8 @@ export const nextAuthOptions: NextAuthOptions = {
       },
       async authorize(credentials, req) {
         try {
+          console.log("--------------- Authorize called ---------------");
+
           const signInUrl = `${process.env.API_URL}/auth/sign-in`;
 
           const response = await fetch(signInUrl, {
@@ -45,9 +47,12 @@ export const nextAuthOptions: NextAuthOptions = {
               role: backendResponse.user.role,
               token: backendResponse.token,
             };
+            console.log("Authorized user:", responsePayload);
+            console.log("--------------- Authorize called ---------------");
             return responsePayload;
           }
 
+          console.log("--------------- Authorize called ---------------");
           return null;
         } catch (error) {
           console.error("[NextAuth] authorize error", error);
@@ -66,6 +71,7 @@ export const nextAuthOptions: NextAuthOptions = {
   },
   callbacks: {
     async jwt({ token, user, trigger, session }: any) {
+      console.log("--------------- JWT callback called ---------------");
       if (user) {
         token.accessToken = user.token;
         token.user = {
@@ -106,9 +112,12 @@ export const nextAuthOptions: NextAuthOptions = {
       }
 
       console.log("Final token returned:", token);
+
+      console.log("--------------- JWT callback called ---------------");
       return token;
     },
     async session({ session, token }: any) {
+      console.log("--------------- Session callback called ---------------");
       if (token.user) {
         session.user.id = token.user.id;
         session.user.name = token.user.name;
@@ -121,6 +130,7 @@ export const nextAuthOptions: NextAuthOptions = {
       }
       session.exp = token.exp;
       console.log("Session callback result:", session);
+      console.log("--------------- Session callback called ---------------");
       return session;
     },
   },
