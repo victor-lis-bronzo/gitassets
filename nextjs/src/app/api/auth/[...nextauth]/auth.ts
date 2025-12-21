@@ -1,6 +1,5 @@
 import type { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
-import { cookies } from "next/headers";
 
 const useSecureCookies =
   process.env.NEXTAUTH_URL?.startsWith("https://") ?? false;
@@ -139,8 +138,10 @@ export const nextAuthOptions: NextAuthOptions = {
     },
   },
   events: {
-    async signOut({ token }) {
+    async signOut() {
+      const { cookies } = await import("next/headers");
       const authCookies = await cookies();
+
       authCookies.delete(sessionCookieName);
 
       const csrfCookieName = `${
@@ -148,17 +149,7 @@ export const nextAuthOptions: NextAuthOptions = {
       }next-auth.csrf-token`;
       authCookies.delete(csrfCookieName);
 
-      if (token?.accessToken) {
-        try {
-          console.log("Token backend invalidado (Simulação)");
-        } catch (e) {
-          console.error("Erro ao invalidar token no backend", e);
-        }
-      }
-
-      console.log(
-        "Logout processado no servidor. Cookies marcados para deleção."
-      );
+      console.log("Cookies de sessão removidos forçadamente no servidor.");
     },
   },
 };
