@@ -1,18 +1,26 @@
 import type { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
+import { cookies } from "next/headers";
 
-const useSecureCookies = process.env.NEXTAUTH_URL?.startsWith("https://");
-const cookiePrefix = useSecureCookies ? "__Secure-" : "";
+const useSecureCookies =
+  process.env.NEXTAUTH_URL?.startsWith("https://") ?? false;
 const hostName = new URL(process.env.NEXTAUTH_URL || "http://localhost:3000")
   .hostname;
+const cookiePrefix = useSecureCookies ? "__Secure-" : "";
+const sessionCookieName = `${cookiePrefix}next-auth.session-token`;
 
 export const nextAuthOptions: NextAuthOptions = {
   secret: process.env.NEXTAUTH_SECRET,
-  // theme: {
-  //   colorScheme: "auto",
-  //   brandColor: "#000000",
-  //   logo: "/logo.png",
-  // },
+  debug: true,
+  pages: {
+    signIn: "/login",
+    signOut: "/login",
+    error: "/login",
+  },
+  session: {
+    strategy: "jwt",
+    maxAge: 24 * 60 * 60 * 7, // 7 days
+  },
   cookies: {
     sessionToken: {
       name: `${cookiePrefix}next-auth.session-token`,
@@ -34,8 +42,6 @@ export const nextAuthOptions: NextAuthOptions = {
       },
       async authorize(credentials, req) {
         try {
-          // console.log("--------------- Authorize called ---------------");
-
           const signInUrl = `${process.env.API_URL}/auth/sign-in`;
 
           const response = await fetch(signInUrl, {
@@ -46,16 +52,12 @@ export const nextAuthOptions: NextAuthOptions = {
             body: JSON.stringify(credentials),
           });
 
-          const backendResponse = await response.json();
-          // console.log("Sign-in response:", backendResponse);
-
           if (!response.ok) {
             console.error("[NextAuth] authorize error", response.statusText);
             return null;
           }
 
-          // console.log("Backend response:", backendResponse);
-
+          const backendResponse = await response.json();
           if (
             backendResponse &&
             backendResponse.token &&
@@ -69,12 +71,9 @@ export const nextAuthOptions: NextAuthOptions = {
               role: backendResponse.user.role,
               token: backendResponse.token,
             };
-            // console.log("Authorized user:", responsePayload);
-            // console.log("--------------- Authorize called ---------------");
             return responsePayload;
           }
 
-          // console.log("--------------- Authorize called ---------------");
           return null;
         } catch (error) {
           console.error("[NextAuth] authorize error", error);
@@ -83,17 +82,8 @@ export const nextAuthOptions: NextAuthOptions = {
       },
     }),
   ],
-  pages: {
-    signIn: "/login",
-    error: "/login",
-  },
-  session: {
-    strategy: "jwt",
-    maxAge: 24 * 60 * 60 * 7, // 7 days
-  },
   callbacks: {
     async jwt({ token, user, trigger, session }: any) {
-      // console.log("--------------- JWT callback called ---------------");
       if (user) {
         token.accessToken = user.token;
         token.user = {
@@ -104,8 +94,6 @@ export const nextAuthOptions: NextAuthOptions = {
           role: user.role,
         };
       }
-      // console.log("Current token:", token);
-      // console.log("JWT callback trigger:", trigger);
 
       if (trigger === "update") {
         try {
@@ -127,19 +115,14 @@ export const nextAuthOptions: NextAuthOptions = {
               };
             }
           }
-          // console.log("Token after refresh:", token);
         } catch (error) {
           console.error("[NextAuth] Error refreshing user data:", error);
         }
       }
 
-      // console.log("Final token returned:", token);
-
-      // console.log("--------------- JWT callback called ---------------");
       return token;
     },
     async session({ session, token }: any) {
-      // console.log("--------------- Session callback called ---------------");
       if (token.user) {
         session.user.id = token.user.id;
         session.user.name = token.user.name;
@@ -151,11 +134,31 @@ export const nextAuthOptions: NextAuthOptions = {
         session.accessToken = token.accessToken;
       }
       session.exp = token.exp;
-      // console.log("Session callback result:", session);
-      // console.log("--------------- Session callback called ---------------");
+
       return session;
     },
   },
-};
+  events: {
+    async signOut({ token }) {
+      const authCookies = await cookies();
+      authCookies.delete(sessionCookieName);
 
-// console.log("NEXTAUTH_SECRET:", process.env.NEXTAUTH_SECRET);
+      const csrfCookieName = `${
+        useSecureCookies ? "__Host-" : ""
+      }next-auth.csrf-token`;
+      authCookies.delete(csrfCookieName);
+
+      if (token?.accessToken) {
+        try {
+          console.log("Token backend invalidado (Simulação)");
+        } catch (e) {
+          console.error("Erro ao invalidar token no backend", e);
+        }
+      }
+
+      console.log(
+        "Logout processado no servidor. Cookies marcados para deleção."
+      );
+    },
+  },
+};
