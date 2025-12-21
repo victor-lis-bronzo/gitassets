@@ -15,11 +15,11 @@ const adminRoutes = [
         title: "Card Templates Management",
         icon: <Library className="w-8 h-8 text-purple-400" />,
     },
-    {
-        path: "/admin/credit-packages",
-        title: "Credit Packages Management",
-        icon: <Package className="w-8 h-8 text-green-400" />,
-    }
+    // {
+    //     path: "/admin/credit-packages",
+    //     title: "Credit Packages Management",
+    //     icon: <Package className="w-8 h-8 text-green-400" />,
+    // }
 ]
 
 export default function AdminPage() {
