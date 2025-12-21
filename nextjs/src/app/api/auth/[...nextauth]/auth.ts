@@ -22,12 +22,14 @@ export const nextAuthOptions: NextAuthOptions = {
             body: JSON.stringify(credentials),
           });
 
+          const backendResponse = await response.json();
+          console.log("Sign-in response:", backendResponse);
+
           if (!response.ok) {
             console.error("[NextAuth] authorize error", response.statusText);
             return null;
           }
 
-          const backendResponse = await response.json();
           console.log("Backend response:", backendResponse);
 
           if (
@@ -35,7 +37,7 @@ export const nextAuthOptions: NextAuthOptions = {
             backendResponse.token &&
             backendResponse.user
           ) {
-            return {
+            const responsePayload = {
               id: backendResponse.user.id,
               name: backendResponse.user.name,
               email: backendResponse.user.email,
@@ -43,6 +45,7 @@ export const nextAuthOptions: NextAuthOptions = {
               role: backendResponse.user.role,
               token: backendResponse.token,
             };
+            return responsePayload;
           }
 
           return null;
@@ -72,6 +75,8 @@ export const nextAuthOptions: NextAuthOptions = {
           role: user.role,
         };
       }
+      console.log("Current token:", token);
+      console.log("JWT callback trigger:", trigger);
 
       if (trigger === "update") {
         try {
@@ -93,11 +98,13 @@ export const nextAuthOptions: NextAuthOptions = {
               };
             }
           }
+          console.log("Token after refresh:", token);
         } catch (error) {
           console.error("[NextAuth] Error refreshing user data:", error);
         }
       }
 
+      console.log("Final token returned:", token);
       return token;
     },
     async session({ session, token }: any) {
@@ -112,6 +119,7 @@ export const nextAuthOptions: NextAuthOptions = {
         session.accessToken = token.accessToken;
       }
       session.exp = token.exp;
+      console.log("Session callback result:", session);
       return session;
     },
   },
