@@ -43,14 +43,12 @@ export async function creditPackageWebhook(app: FastifyTypedInstance) {
         const mpPayment = await MercadoPagoService.getPayment({
           payment_id: data.id,
         });
-
-        if (mpPayment.external_reference) {
-          await PaymentService.processWebhookUpdate({
-            externalReference: mpPayment.external_reference,
-            status: mpPayment.status,
-            paymentGatewayId: mpPayment.id.toString(),
-          });
-        }
+        
+        await PaymentService.processWebhookUpdate({
+          externalReference: mpPayment.external_reference,
+          status: mpPayment.status,
+          paymentGatewayId: mpPayment.id.toString(),
+        });
       }
 
       return reply.status(204).send();

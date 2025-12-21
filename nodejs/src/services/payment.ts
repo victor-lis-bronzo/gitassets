@@ -12,7 +12,7 @@ import {
 import { UserIdType } from "@schemas/user";
 import { UserService } from "./user";
 import { CreditPackageService } from "./credit-package";
-import { PaymentStatus } from "@prisma/generated/prisma/client";
+import { PaymentStatus, Prisma } from "@prisma/generated/prisma/client";
 
 function mapMercadoPagoStatus(status: string): PaymentStatus {
   switch (status) {
@@ -95,7 +95,7 @@ export class PaymentService {
 
     const payment = await prisma.payment.update({
       where: { id, userId },
-      data,
+      data: { ...data } as Prisma.PaymentUncheckedUpdateInput,
     });
 
     return PaymentSchema.parse(payment);
@@ -111,7 +111,7 @@ export class PaymentService {
 
     const payment = await prisma.payment.update({
       where: { id: existingPayment.id },
-      data,
+      data: { ...data } as Prisma.PaymentUncheckedUpdateInput,
     });
 
     if (payment.status === PaymentStatus.APPROVED) {
@@ -135,7 +135,7 @@ export class PaymentService {
   }): Promise<PaymentType> {
     const payment = await this.findById_INTERNAL_USE_ONLY(externalReference);
 
-    if (payment.status === PaymentStatus.APPROVED) {
+    if ((payment.status as string) === PaymentStatus.APPROVED) {
       return payment;
     }
 
