@@ -121,26 +121,9 @@ export class MercadoPagoService {
 
   static validateSignature({
     signatureHeader,
-    manifest,
   }: {
     signatureHeader: string;
-    manifest: string;
   }): boolean {
-    const parts = signatureHeader.split(",");
-    const ts = parts.find((p) => p.startsWith("ts="))?.split("=")[1];
-    const hash = parts.find((p) => p.startsWith("v1="))?.split("=")[1];
-
-    if (!ts || !hash) throw new InvalidSignature();
-
-    const secret = env.MERCADO_PAGO_WEBHOOK_SECRET;
-    manifest += `ts:${ts};`;
-
-    const hmac = crypto.createHmac("sha256", secret);
-    hmac.update(manifest);
-    const expectedHash = hmac.digest("hex");
-
-    if (expectedHash !== hash) throw new InvalidSignature();
-
-    return true;
+    return signatureHeader === env.MERCADO_PAGO_WEBHOOK_SECRET;
   }
 }

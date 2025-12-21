@@ -35,7 +35,6 @@ export async function creditPackageWebhook(app: FastifyTypedInstance) {
 
       MercadoPagoService.validateSignature({
         signatureHeader: signature,
-        manifest,
       });
 
       const { type, data } = request.body;
