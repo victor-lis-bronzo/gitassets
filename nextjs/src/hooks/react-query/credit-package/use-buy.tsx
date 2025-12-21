@@ -1,6 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import api from "@/config/api/client";
 import { toast } from "sonner";
+import { signOut } from "next-auth/react";
 
 type BuyCreditPackageResponse = {
   message: string;
@@ -8,9 +9,11 @@ type BuyCreditPackageResponse = {
 };
 
 async function buyCreditPackage(id: string) {
+  toast.info("Faça o login novamente para recarregar seus créditos.");
   const { data } = await api.post<BuyCreditPackageResponse>(
     `/credit-packages/${id}/buy`
   );
+  signOut({ callbackUrl: "/login" });
   return data;
 }
 
