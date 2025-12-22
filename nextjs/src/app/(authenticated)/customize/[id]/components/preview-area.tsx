@@ -31,13 +31,9 @@ export function PreviewArea({ card }: PreviewAreaProps) {
   }, [card]);
 
   const handleCopyCode = () => {
-    const apiUrl = `https://${window.location.hostname}`;
-    if (apiUrl) {
-      navigator?.clipboard?.writeText(apiUrl + `/api/card/${card.id}`);
-      toast.success("Card URL copied to clipboard!");
-    } else {
-      toast.error("Ops, an Error... Please try again later.");
-    }
+    const apiUrl = `https://gitcards.api.victorlisbronzo.me/card/`;
+    navigator?.clipboard?.writeText(apiUrl + `${card.id}`);
+    toast.success("Card URL copied to clipboard!");
   };
 
   return (
