@@ -21,26 +21,35 @@ export async function getCardSvgGuest(app: FastifyTypedInstance) {
         params: GetCardSvgParamsSchema,
       },
     },
-    async (request: FastifyRequest<{ Params: GetCardSvgParamsType }>, reply) => {
+    async (
+      request: FastifyRequest<{ Params: GetCardSvgParamsType }>,
+      reply
+    ) => {
       const { id } = request.params; // id is userCardId
 
       console.log("Generating SVG for guest with userCardId:", id);
-      const { svgContent, data } = await UserCardService.getGuestCardSvgData(id);
+      const { svgContent, data } = await UserCardService.getGuestCardSvgData(
+        id
+      );
       console.log("SVG content and data retrieved for guest.");
 
       let finalSvg = svgContent;
-      const cardData = data; 
+      const cardData = data;
 
-      if (typeof cardData === 'object' && cardData !== null) {
+      if (typeof cardData === "object" && cardData !== null) {
         for (const key in cardData) {
           if (Object.prototype.hasOwnProperty.call(cardData, key)) {
             const value = cardData[key];
-            finalSvg = finalSvg.replace(new RegExp(`{{\s*${key}\s*}}`, 'g'), String(value));
+            finalSvg = finalSvg.replace(
+              new RegExp(`{{\s*${key}\s*}}`, "g"),
+              String(value)
+            );
           }
         }
       }
+      console.log("Final SVG Content:");
+      console.log(finalSvg);
 
-      // Set content type and send the modified SVG
       reply.type("image/svg+xml").send(finalSvg);
     }
   );
