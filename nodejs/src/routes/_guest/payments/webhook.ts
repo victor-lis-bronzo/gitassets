@@ -14,7 +14,7 @@ export async function creditPackageWebhook(app: FastifyTypedInstance) {
     {
       schema: {
         summary: "Webhook for Mercado Pago to notify payment status",
-        tags: ["Credit Packages"],
+        tags: ["Payments"],
         headers: PaymentSignatureSchema,
         body: PaymentWebhookSchema,
         response: {
@@ -26,13 +26,15 @@ export async function creditPackageWebhook(app: FastifyTypedInstance) {
       const signature = request.headers["x-signature"];
       const manifest = JSON.stringify(request.body);
 
+      console.log("Received signature:", signature);
+      console.log("Received webhook:", manifest);
+
       if (!signature) {
         throw new InvalidSignature();
       }
 
       MercadoPagoService.validateSignature({
         signatureHeader: signature,
-        manifest,
       });
 
       const { type, data } = request.body;
@@ -41,14 +43,14 @@ export async function creditPackageWebhook(app: FastifyTypedInstance) {
         const mpPayment = await MercadoPagoService.getPayment({
           payment_id: data.id,
         });
+        
+        await PaymentService.processWebhookUpdate({
+          externalReference: mpPayment.external_reference,
+          status: mpPayment.status,
+          paymentGatewayId: mpPayment.id.toString(),
+        });
 
-        if (mpPayment.external_reference) {
-          await PaymentService.processWebhookUpdate({
-            externalReference: mpPayment.external_reference,
-            status: mpPayment.status,
-            paymentGatewayId: mpPayment.id.toString(),
-          });
-        }
+        console.log(`Payment ${mpPayment.id} approved. The client session should be reloaded.`);
       }
 
       return reply.status(204).send();

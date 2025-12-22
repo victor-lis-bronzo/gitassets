@@ -21,7 +21,7 @@ export function Marketplace() {
   });
 
   return (
-    <section className="container mx-auto px-6 py-12 flex flex-col lg:flex-row gap-10">
+    <section className="container mx-auto px-6 py-2 flex flex-col lg:flex-row gap-10">
       <aside className="w-full lg:w-64 flex-shrink-0 space-y-8">
         <Separator className="bg-gray-800" />
         <PriceFilters

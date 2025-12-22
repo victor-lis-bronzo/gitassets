@@ -2,13 +2,12 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { NotFoundError } from "@/errors/not-found";
 import {
-  CreditPackageIdType,
   CreditPackageSchema,
   CreditPackageType,
 } from "@schemas/credit-package/base";
 
 export class CreditPackageService {
-  static async findById(id: CreditPackageIdType): Promise<CreditPackageType> {
+  static async findById(id: CreditPackageType["id"]): Promise<CreditPackageType> {
     const creditPackage = await prisma.creditPackage.findUnique({
       where: { id },
     });

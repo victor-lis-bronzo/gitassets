@@ -12,7 +12,7 @@ import {
 import { UserIdType } from "@schemas/user";
 import { UserService } from "./user";
 import { CreditPackageService } from "./credit-package";
-import { PaymentStatus } from "@prisma/generated/prisma/client";
+import { PaymentStatus, Prisma } from "@prisma/generated/prisma/client";
 
 function mapMercadoPagoStatus(status: string): PaymentStatus {
   switch (status) {
@@ -74,6 +74,11 @@ export class PaymentService {
     return PaymentSchema.parse(payment);
   }
 
+  static async findMany(): Promise<PaymentType[]> {
+    const payments = await prisma.payment.findMany();
+    return z.array(PaymentSchema).parse(payments);
+  }
+
   static async findManyByUserId(userId: UserIdType): Promise<PaymentType[]> {
     const payments = await prisma.payment.findMany({
       where: { userId },
@@ -90,7 +95,7 @@ export class PaymentService {
 
     const payment = await prisma.payment.update({
       where: { id, userId },
-      data,
+      data: { ...data } as Prisma.PaymentUncheckedUpdateInput,
     });
 
     return PaymentSchema.parse(payment);
@@ -106,7 +111,7 @@ export class PaymentService {
 
     const payment = await prisma.payment.update({
       where: { id: existingPayment.id },
-      data,
+      data: { ...data } as Prisma.PaymentUncheckedUpdateInput,
     });
 
     if (payment.status === PaymentStatus.APPROVED) {
@@ -124,13 +129,19 @@ export class PaymentService {
     status,
     paymentGatewayId,
   }: {
-    externalReference: string;
+    externalReference: string | null | undefined;
     status: string;
     paymentGatewayId: string;
   }): Promise<PaymentType> {
-    const payment = await this.findById_INTERNAL_USE_ONLY(externalReference);
+    let payment: PaymentType;
 
-    if (payment.status === PaymentStatus.APPROVED) {
+    if (externalReference && typeof externalReference === "string") {
+      payment = await this.findById_INTERNAL_USE_ONLY(externalReference);
+    } else {
+      payment = await this.findByPaymentGatewayId(paymentGatewayId);
+    }
+
+    if ((payment.status as string) === PaymentStatus.APPROVED) {
       return payment;
     }
 

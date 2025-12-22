@@ -12,7 +12,7 @@ export default function ExampleCardImage({ asset }: ExampleCardImageProps) {
 
   if ("template" in asset) {
     svgContent = asset.template.svgContent;
-    fieldsToPopulate = asset.data || {};
+    fieldsToPopulate = asset.data as unknown as Record<string, any> || {};
     cardName = asset.template.name;
   } else {
     svgContent = asset.svgContent;

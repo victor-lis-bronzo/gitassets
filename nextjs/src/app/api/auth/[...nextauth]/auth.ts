@@ -1,8 +1,37 @@
 import type { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 
+const useSecureCookies =
+  process.env.NEXTAUTH_URL?.startsWith("https://") ?? false;
+const hostName = new URL(process.env.NEXTAUTH_URL || "http://localhost:3000")
+  .hostname;
+const cookiePrefix = useSecureCookies ? "__Secure-" : "";
+const sessionCookieName = `${cookiePrefix}next-auth.session-token`;
+
 export const nextAuthOptions: NextAuthOptions = {
   secret: process.env.NEXTAUTH_SECRET,
+  debug: true,
+  pages: {
+    signIn: "/login",
+    signOut: "/login",
+    error: "/login",
+  },
+  session: {
+    strategy: "jwt",
+    maxAge: 24 * 60 * 60 * 7, // 7 days
+  },
+  cookies: {
+    sessionToken: {
+      name: `${cookiePrefix}next-auth.session-token`,
+      options: {
+        httpOnly: true,
+        sameSite: "lax",
+        path: "/",
+        secure: useSecureCookies,
+        domain: hostName == "localhost" ? "localhost" : "." + hostName,
+      },
+    },
+  },
   providers: [
     CredentialsProvider({
       name: "credentials",
@@ -28,14 +57,12 @@ export const nextAuthOptions: NextAuthOptions = {
           }
 
           const backendResponse = await response.json();
-          console.log("Backend response:", backendResponse);
-
           if (
             backendResponse &&
             backendResponse.token &&
             backendResponse.user
           ) {
-            return {
+            const responsePayload = {
               id: backendResponse.user.id,
               name: backendResponse.user.name,
               email: backendResponse.user.email,
@@ -43,6 +70,7 @@ export const nextAuthOptions: NextAuthOptions = {
               role: backendResponse.user.role,
               token: backendResponse.token,
             };
+            return responsePayload;
           }
 
           return null;
@@ -53,14 +81,6 @@ export const nextAuthOptions: NextAuthOptions = {
       },
     }),
   ],
-  pages: {
-    signIn: "/login",
-    error: "/login",
-  },
-  session: {
-    strategy: "jwt",
-    maxAge: 24 * 60 * 60 * 7, // 7 days
-  },
   callbacks: {
     async jwt({ token, user, trigger, session }: any) {
       if (user) {
@@ -80,6 +100,7 @@ export const nextAuthOptions: NextAuthOptions = {
             headers: {
               Authorization: `Bearer ${token.accessToken}`,
             },
+            cache: "no-store",
           });
 
           if (response.ok) {
@@ -113,9 +134,23 @@ export const nextAuthOptions: NextAuthOptions = {
         session.accessToken = token.accessToken;
       }
       session.exp = token.exp;
+
       return session;
     },
   },
-};
+  events: {
+    async signOut() {
+      const { cookies } = await import("next/headers");
+      const authCookies = await cookies();
 
-// console.log("NEXTAUTH_SECRET:", process.env.NEXTAUTH_SECRET);
+      authCookies.delete(sessionCookieName);
+
+      const csrfCookieName = `${
+        useSecureCookies ? "__Host-" : ""
+      }next-auth.csrf-token`;
+      authCookies.delete(csrfCookieName);
+
+      console.log("Cookies de sessão removidos forçadamente no servidor.");
+    },
+  },
+};

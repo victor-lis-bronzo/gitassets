@@ -43,9 +43,9 @@ services:
       dockerfile: ./nextjs/Dockerfile
     restart: unless-stopped
     environment:
-      - NEXT_PUBLIC_API_URL={NEXT_PUBLIC_API_URL}
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
       - API_URL=http://api:3435 # Internal network URL
-      - NEXTAUTH_URL={NEXTAUTH_URL}
+      - NEXTAUTH_URL=${NEXTAUTH_URL}
       - NEXTAUTH_SECRET=${JWT_SECRET} # Using same secret for simplicity or add specific env
     depends_on:
       - api

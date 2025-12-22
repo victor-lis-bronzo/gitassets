@@ -15,16 +15,16 @@ const adminRoutes = [
         title: "Card Templates Management",
         icon: <Library className="w-8 h-8 text-purple-400" />,
     },
-    {
-        path: "/admin/credit-packages",
-        title: "Credit Packages Management",
-        icon: <Package className="w-8 h-8 text-green-400" />,
-    }
+    // {
+    //     path: "/admin/credit-packages",
+    //     title: "Credit Packages Management",
+    //     icon: <Package className="w-8 h-8 text-green-400" />,
+    // }
 ]
 
 export default function AdminPage() {
     return (
-        <div className="min-h-screen bg-[#0B1121] text-gray-100 font-sans selection:bg-blue-500/30 flex flex-col items-center justify-center p-8">
+        <div className="min-h-screen bg-[#0B1121] text-gray-100 font-sans selection:bg-blue-500/30 flex flex-col items-center justify-center pb-32">
             <div className="text-center mb-12">
                 <h1 className="text-4xl font-bold text-white">Welcome Admin!</h1>
                 <p className="text-gray-400 mt-2">Select a module to manage</p>

@@ -86,7 +86,9 @@ export class CardTemplateService {
 
     const updateData: any = { ...data };
     if (Object.prototype.hasOwnProperty.call(data, "fields")) {
-      updateData.fields = JSON.stringify((data as any).fields);
+      if (typeof data.fields === "string") {
+        updateData.fields = JSON.parse((data as any).fields);
+      }
     } else {
       delete updateData.fields;
     }
