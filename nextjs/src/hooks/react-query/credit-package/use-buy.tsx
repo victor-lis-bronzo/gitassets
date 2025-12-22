@@ -13,7 +13,6 @@ async function buyCreditPackage(id: string) {
   const { data } = await api.post<BuyCreditPackageResponse>(
     `/credit-packages/${id}/buy`
   );
-  signOut({ callbackUrl: "/login" });
   return data;
 }
 
