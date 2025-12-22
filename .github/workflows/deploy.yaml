@@ -7,7 +7,29 @@ on:
       - master
 
 jobs:
+  build-nodejs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Node.js Container
+        run: docker build -f nodejs/Dockerfile .
+
+      - name: Ensure Database migrations are sync
+        run: cd nodejs && pnpm migrate deploy
+
+  build-nextjs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Next.js Container
+        run: docker build -f nextjs/Dockerfile .
+
   deploy:
+    needs: [build-nodejs, build-nextjs]
     runs-on: ubuntu-latest
     environment: "Production"
 
