@@ -21,7 +21,9 @@ export function useBuyCreditPackage() {
     mutationFn: buyCreditPackage,
     onSuccess: async (data: BuyCreditPackageResponse) => {
       window.location.href = data.payment_url;
-      await signOut({ callbackUrl: "/login" });
+      setTimeout(() => {
+        signOut({ callbackUrl: "/login" });
+      }, 2000);
     },
     onError: () => {
       toast.error("Failed to initiate purchase.");
