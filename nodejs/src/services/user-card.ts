@@ -14,7 +14,7 @@ import {
 
 import { UserIdType } from "@schemas/user";
 import z from "zod";
-import { CardTemplate } from "@prisma/client";
+import { CardTemplateType } from "@schemas/card-template";
 
 export class UserCardService {
   static async create(
@@ -70,7 +70,7 @@ export class UserCardService {
   static async updateUserCardsDataByTemplateFields({
     templateId,
   }: {
-    templateId: Pick<CardTemplate, "id">;
+    templateId: Pick<CardTemplateType, "id">;
   }): Promise<void> {
     const template = await prisma.cardTemplate.findUnique({
       where: { id: templateId.id },
@@ -109,14 +109,17 @@ export class UserCardService {
       }
 
       if (updated) {
-        prisma.userCard.update({
-          where: { id: userCard.id },
-          data: { data: userCardData },
-        }).then((data) => {
-          console.log(`User card data updated`, data);
-        }).catch((error) => {
-          console.error(`Error updating user card data`, error);
-        });
+        prisma.userCard
+          .update({
+            where: { id: userCard.id },
+            data: { data: userCardData },
+          })
+          .then((data) => {
+            console.log(`User card data updated`, data);
+          })
+          .catch((error) => {
+            console.error(`Error updating user card data`, error);
+          });
       }
     });
   }
@@ -163,7 +166,7 @@ export class UserCardService {
     const userCard = await prisma.userCard.findUnique({
       where: { id: userCardId },
       include: {
-        template: true, // Eager load the CardTemplate
+        template: true,
       },
     });
 
@@ -171,7 +174,10 @@ export class UserCardService {
       throw new NotFoundError("User card not found");
     }
 
-    const cardData = userCard.data as Record<string, any>;
+    const cardData =
+      typeof userCard.data === "string"
+        ? JSON.parse(userCard.data)
+        : userCard.data;
 
     return {
       svgContent: userCard.template.svgContent,
