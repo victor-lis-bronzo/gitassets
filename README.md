@@ -1,4 +1,4 @@
-![](https://gitcards.api.victorlisbronzo.me/card/cmjhew7bb00032ajvo8q4vzpw)
+![](https://gitcards.api.victorlisbronzo.me/card/cmjhew7bb00032ajvo8q4vzpw?v=1)
 
 # GitCards 🚀
 
