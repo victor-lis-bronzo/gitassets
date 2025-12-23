@@ -27,18 +27,24 @@ export async function getCardSvgGuest(app: FastifyTypedInstance) {
     ) => {
       const { id } = request.params;
 
-      let { svgContent, data } = await UserCardService.getGuestCardSvgData(
-        id
-      );
+      let { svgContent, data } = await UserCardService.getGuestCardSvgData(id);
 
       const keys = Object.keys(data);
       keys.forEach((key) => {
         const value = data[key] as string;
         const placeholder = `{{${key}}}`;
         svgContent = svgContent.replaceAll(placeholder, value);
-      });      
+      });
 
-      reply.type("image/svg+xml").send(svgContent);
+      reply
+        .header(
+          "Cache-Control",
+          "max-age=0, no-cache, no-store, must-revalidate"
+        )
+        .header("Pragma", "no-cache")
+        .header("Expires", "0")
+        .type("image/svg+xml")
+        .send(svgContent);
     }
   );
 }
