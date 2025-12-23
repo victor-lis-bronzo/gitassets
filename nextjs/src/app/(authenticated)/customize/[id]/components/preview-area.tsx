@@ -32,7 +32,8 @@ export function PreviewArea({ card }: PreviewAreaProps) {
 
   const handleCopyCode = () => {
     const apiUrl = `https://gitcards.api.victorlisbronzo.me/card/`;
-    navigator?.clipboard?.writeText(apiUrl + `${card.id}`);
+    const randomRefresh = `?v=${Math.random().toString(36).substring(2, 8)}`;
+    navigator?.clipboard?.writeText(apiUrl + `${card.id}` + randomRefresh);
     toast.success("Card URL copied to clipboard!");
   };
 
