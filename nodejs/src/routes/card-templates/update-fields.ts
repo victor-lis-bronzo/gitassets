@@ -1,8 +1,8 @@
 import { FastifyTypedInstance } from "@/@types/fastify";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
 import {
-  CardTemplateParamsSchema,
-  UpdateCardTemplateFieldsSchema,
+  updateCardTemplateFieldsParamsSchema,
+  updateCardTemplateFieldsBodySchema,
   GetCardTemplateResponseSchema,
   UpdateCardTemplateType,
 } from "@schemas/card-template";
@@ -11,14 +11,22 @@ import { UserCardService } from "@/services/user-card";
 import { NotAuthorizedError } from "@/errors/not-authorized";
 
 export async function updateCardTemplateFields(app: FastifyTypedInstance) {
+  app.addContentTypeParser(
+    "application/json",
+    { parseAs: "string" },
+    (req, body, done) => {
+      done(null, body);
+    }
+  );
+
   app.withTypeProvider<ZodTypeProvider>().patch(
     "/:id/fields",
     {
       schema: {
         summary: "Update card template fields",
         tags: ["Card Templates"],
-        params: CardTemplateParamsSchema,
-        body: UpdateCardTemplateFieldsSchema,
+        params: updateCardTemplateFieldsParamsSchema,
+        body: updateCardTemplateFieldsBodySchema,
         response: {
           200: GetCardTemplateResponseSchema,
         },
@@ -36,10 +44,9 @@ export async function updateCardTemplateFields(app: FastifyTypedInstance) {
         );
       }
 
-      const cardTemplate = await CardTemplateService.update(
-        id,
-        request.body as unknown as UpdateCardTemplateType
-      );
+      const rawFields = request.body as unknown as string;
+
+      const cardTemplate = await CardTemplateService.updateFields(id, rawFields);
 
       UserCardService.updateUserCardsDataByTemplateFields({
         templateId: { id: cardTemplate.id },

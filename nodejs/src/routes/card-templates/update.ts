@@ -4,10 +4,9 @@ import {
   CardTemplateParamsSchema,
   UpdateCardTemplateSchema,
   GetCardTemplateResponseSchema,
-  FieldDefinitionType, // Added import
 } from "@schemas/card-template";
 import { CardTemplateService } from "@/services/card-template";
-import { UserCardService } from "@/services/user-card"; // Added import
+import { UserCardService } from "@/services/user-card";
 import { NotAuthorizedError } from "@/errors/not-authorized";
 
 export async function updateCardTemplate(app: FastifyTypedInstance) {

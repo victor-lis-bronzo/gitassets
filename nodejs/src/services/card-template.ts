@@ -115,6 +115,23 @@ export class CardTemplateService {
     return CardTemplateSchema.parse(cardTemplate);
   }
 
+  static async updateFields(id: string, fields: any) {
+    const template = await prisma.cardTemplate.findUnique({
+      where: { id },
+    });
+
+    if (!template) {
+      throw new NotFoundError("Card Template not found");
+    }
+
+    return prisma.cardTemplate.update({
+      where: { id },
+      data: {
+        fields: fields,
+      },
+    });
+  }
+
   static async delete(id: string): Promise<void> {
     await CardTemplateService.findById(id);
 

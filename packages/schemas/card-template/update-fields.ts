@@ -1,9 +1,9 @@
 import { z } from "zod";
 
-export const UpdateCardTemplateFieldsSchema = z.object({
-  fields: z.union([z.string(), z.record(z.any()), z.array(z.any())]),
-});
+// Aceita qualquer estrutura JSON válida que o frontend enviar (Array de objetos, Objeto, etc.)
+// Isso garante que o "JSON cru" passe direto sem transformação.
+export const updateCardTemplateFieldsBodySchema = z.any();
 
-export type UpdateCardTemplateFieldsType = z.infer<
-  typeof UpdateCardTemplateFieldsSchema
->;
+export const updateCardTemplateFieldsParamsSchema = z.object({
+  id: z.string().cuid(),
+});
