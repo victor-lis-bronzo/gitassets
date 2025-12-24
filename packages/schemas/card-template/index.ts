@@ -8,3 +8,4 @@ export * from "./get-one";
 export * from "./get-many";
 export * from "./delete";
 export * from "./with-user";
+export * from "./update-fields";
