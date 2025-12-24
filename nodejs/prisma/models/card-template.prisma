@@ -6,18 +6,7 @@ model CardTemplate {
 
   svgContent String @db.Text
 
-  // Define QUAIS campos esse template aceita e os tipos deles
-  // {
-  //   "key": "github",
-  //   "label": "Usuário do GitHub",
-  //   "type": "text",
-  //   "validation": {
-  //     "required": true,
-  //     "minLength": 3,
-  //     "maxLength": 30,
-  //     "pattern": "^[a-z0-9-]+$" // Regex para validar caracteres
-  //   }
-  fields Json?
+  fields String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

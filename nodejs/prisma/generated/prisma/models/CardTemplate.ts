@@ -39,6 +39,7 @@ export type CardTemplateMinAggregateOutputType = {
   name: string | null
   visibility: $Enums.CardVisibility | null
   svgContent: string | null
+  fields: string | null
   createdAt: Date | null
   updatedAt: Date | null
   userId: string | null
@@ -50,6 +51,7 @@ export type CardTemplateMaxAggregateOutputType = {
   name: string | null
   visibility: $Enums.CardVisibility | null
   svgContent: string | null
+  fields: string | null
   createdAt: Date | null
   updatedAt: Date | null
   userId: string | null
@@ -83,6 +85,7 @@ export type CardTemplateMinAggregateInputType = {
   name?: true
   visibility?: true
   svgContent?: true
+  fields?: true
   createdAt?: true
   updatedAt?: true
   userId?: true
@@ -94,6 +97,7 @@ export type CardTemplateMaxAggregateInputType = {
   name?: true
   visibility?: true
   svgContent?: true
+  fields?: true
   createdAt?: true
   updatedAt?: true
   userId?: true
@@ -204,7 +208,7 @@ export type CardTemplateGroupByOutputType = {
   name: string
   visibility: $Enums.CardVisibility
   svgContent: string
-  fields: runtime.JsonValue | null
+  fields: string | null
   createdAt: Date
   updatedAt: Date
   userId: string
@@ -239,7 +243,7 @@ export type CardTemplateWhereInput = {
   name?: Prisma.StringFilter<"CardTemplate"> | string
   visibility?: Prisma.EnumCardVisibilityFilter<"CardTemplate"> | $Enums.CardVisibility
   svgContent?: Prisma.StringFilter<"CardTemplate"> | string
-  fields?: Prisma.JsonNullableFilter<"CardTemplate">
+  fields?: Prisma.StringNullableFilter<"CardTemplate"> | string | null
   createdAt?: Prisma.DateTimeFilter<"CardTemplate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CardTemplate"> | Date | string
   userId?: Prisma.StringFilter<"CardTemplate"> | string
@@ -270,7 +274,7 @@ export type CardTemplateWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"CardTemplate"> | string
   visibility?: Prisma.EnumCardVisibilityFilter<"CardTemplate"> | $Enums.CardVisibility
   svgContent?: Prisma.StringFilter<"CardTemplate"> | string
-  fields?: Prisma.JsonNullableFilter<"CardTemplate">
+  fields?: Prisma.StringNullableFilter<"CardTemplate"> | string | null
   createdAt?: Prisma.DateTimeFilter<"CardTemplate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CardTemplate"> | Date | string
   userId?: Prisma.StringFilter<"CardTemplate"> | string
@@ -304,7 +308,7 @@ export type CardTemplateScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"CardTemplate"> | string
   visibility?: Prisma.EnumCardVisibilityWithAggregatesFilter<"CardTemplate"> | $Enums.CardVisibility
   svgContent?: Prisma.StringWithAggregatesFilter<"CardTemplate"> | string
-  fields?: Prisma.JsonNullableWithAggregatesFilter<"CardTemplate">
+  fields?: Prisma.StringNullableWithAggregatesFilter<"CardTemplate"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"CardTemplate"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"CardTemplate"> | Date | string
   userId?: Prisma.StringWithAggregatesFilter<"CardTemplate"> | string
@@ -316,7 +320,7 @@ export type CardTemplateCreateInput = {
   name: string
   visibility?: $Enums.CardVisibility
   svgContent: string
-  fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  fields?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   creditCost?: number
@@ -329,7 +333,7 @@ export type CardTemplateUncheckedCreateInput = {
   name: string
   visibility?: $Enums.CardVisibility
   svgContent: string
-  fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  fields?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   userId: string
@@ -342,7 +346,7 @@ export type CardTemplateUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   visibility?: Prisma.EnumCardVisibilityFieldUpdateOperationsInput | $Enums.CardVisibility
   svgContent?: Prisma.StringFieldUpdateOperationsInput | string
-  fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  fields?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   creditCost?: Prisma.IntFieldUpdateOperationsInput | number
@@ -355,7 +359,7 @@ export type CardTemplateUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   visibility?: Prisma.EnumCardVisibilityFieldUpdateOperationsInput | $Enums.CardVisibility
   svgContent?: Prisma.StringFieldUpdateOperationsInput | string
-  fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  fields?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -368,7 +372,7 @@ export type CardTemplateCreateManyInput = {
   name: string
   visibility?: $Enums.CardVisibility
   svgContent: string
-  fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  fields?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   userId: string
@@ -380,7 +384,7 @@ export type CardTemplateUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   visibility?: Prisma.EnumCardVisibilityFieldUpdateOperationsInput | $Enums.CardVisibility
   svgContent?: Prisma.StringFieldUpdateOperationsInput | string
-  fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  fields?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   creditCost?: Prisma.IntFieldUpdateOperationsInput | number
@@ -391,7 +395,7 @@ export type CardTemplateUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   visibility?: Prisma.EnumCardVisibilityFieldUpdateOperationsInput | $Enums.CardVisibility
   svgContent?: Prisma.StringFieldUpdateOperationsInput | string
-  fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  fields?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -419,6 +423,7 @@ export type CardTemplateMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   visibility?: Prisma.SortOrder
   svgContent?: Prisma.SortOrder
+  fields?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -430,6 +435,7 @@ export type CardTemplateMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   visibility?: Prisma.SortOrder
   svgContent?: Prisma.SortOrder
+  fields?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -461,6 +467,10 @@ export type StringFieldUpdateOperationsInput = {
 
 export type EnumCardVisibilityFieldUpdateOperationsInput = {
   set?: $Enums.CardVisibility
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -536,7 +546,7 @@ export type CardTemplateCreateWithoutInstancesInput = {
   name: string
   visibility?: $Enums.CardVisibility
   svgContent: string
-  fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  fields?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   creditCost?: number
@@ -548,7 +558,7 @@ export type CardTemplateUncheckedCreateWithoutInstancesInput = {
   name: string
   visibility?: $Enums.CardVisibility
   svgContent: string
-  fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  fields?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   userId: string
@@ -576,7 +586,7 @@ export type CardTemplateUpdateWithoutInstancesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   visibility?: Prisma.EnumCardVisibilityFieldUpdateOperationsInput | $Enums.CardVisibility
   svgContent?: Prisma.StringFieldUpdateOperationsInput | string
-  fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  fields?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   creditCost?: Prisma.IntFieldUpdateOperationsInput | number
@@ -588,7 +598,7 @@ export type CardTemplateUncheckedUpdateWithoutInstancesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   visibility?: Prisma.EnumCardVisibilityFieldUpdateOperationsInput | $Enums.CardVisibility
   svgContent?: Prisma.StringFieldUpdateOperationsInput | string
-  fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  fields?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -600,7 +610,7 @@ export type CardTemplateCreateWithoutUserInput = {
   name: string
   visibility?: $Enums.CardVisibility
   svgContent: string
-  fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  fields?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   creditCost?: number
@@ -612,7 +622,7 @@ export type CardTemplateUncheckedCreateWithoutUserInput = {
   name: string
   visibility?: $Enums.CardVisibility
   svgContent: string
-  fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  fields?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   creditCost?: number
@@ -653,7 +663,7 @@ export type CardTemplateScalarWhereInput = {
   name?: Prisma.StringFilter<"CardTemplate"> | string
   visibility?: Prisma.EnumCardVisibilityFilter<"CardTemplate"> | $Enums.CardVisibility
   svgContent?: Prisma.StringFilter<"CardTemplate"> | string
-  fields?: Prisma.JsonNullableFilter<"CardTemplate">
+  fields?: Prisma.StringNullableFilter<"CardTemplate"> | string | null
   createdAt?: Prisma.DateTimeFilter<"CardTemplate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CardTemplate"> | Date | string
   userId?: Prisma.StringFilter<"CardTemplate"> | string
@@ -665,7 +675,7 @@ export type CardTemplateCreateManyUserInput = {
   name: string
   visibility?: $Enums.CardVisibility
   svgContent: string
-  fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  fields?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   creditCost?: number
@@ -676,7 +686,7 @@ export type CardTemplateUpdateWithoutUserInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   visibility?: Prisma.EnumCardVisibilityFieldUpdateOperationsInput | $Enums.CardVisibility
   svgContent?: Prisma.StringFieldUpdateOperationsInput | string
-  fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  fields?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   creditCost?: Prisma.IntFieldUpdateOperationsInput | number
@@ -688,7 +698,7 @@ export type CardTemplateUncheckedUpdateWithoutUserInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   visibility?: Prisma.EnumCardVisibilityFieldUpdateOperationsInput | $Enums.CardVisibility
   svgContent?: Prisma.StringFieldUpdateOperationsInput | string
-  fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  fields?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   creditCost?: Prisma.IntFieldUpdateOperationsInput | number
@@ -700,7 +710,7 @@ export type CardTemplateUncheckedUpdateManyWithoutUserInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   visibility?: Prisma.EnumCardVisibilityFieldUpdateOperationsInput | $Enums.CardVisibility
   svgContent?: Prisma.StringFieldUpdateOperationsInput | string
-  fields?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  fields?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   creditCost?: Prisma.IntFieldUpdateOperationsInput | number
@@ -814,7 +824,7 @@ export type $CardTemplatePayload<ExtArgs extends runtime.Types.Extensions.Intern
     name: string
     visibility: $Enums.CardVisibility
     svgContent: string
-    fields: runtime.JsonValue | null
+    fields: string | null
     createdAt: Date
     updatedAt: Date
     userId: string
@@ -1248,7 +1258,7 @@ export interface CardTemplateFieldRefs {
   readonly name: Prisma.FieldRef<"CardTemplate", 'String'>
   readonly visibility: Prisma.FieldRef<"CardTemplate", 'CardVisibility'>
   readonly svgContent: Prisma.FieldRef<"CardTemplate", 'String'>
-  readonly fields: Prisma.FieldRef<"CardTemplate", 'Json'>
+  readonly fields: Prisma.FieldRef<"CardTemplate", 'String'>
   readonly createdAt: Prisma.FieldRef<"CardTemplate", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"CardTemplate", 'DateTime'>
   readonly userId: Prisma.FieldRef<"CardTemplate", 'String'>

@@ -61,7 +61,7 @@ export function ConfigurationSidebar({ card }: ConfigurationSidebarProps) {
   }
 
   return (
-    <aside className="w-full lg:w-[400px] border-r border-gray-800 bg-[#0F1629] flex flex-col shrink-0 z-10 shadow-xl">
+    <aside className="w-full lg:w-[400px] border-r border-gray-800 bg-[#0F1629] flex flex-col shrink-0 z-10 shadow-xl overflow-y-auto">
       <div className="p-4 border-b border-gray-800 bg-[#0F1629]">
         <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider flex items-center gap-2">
           <SlidersHorizontal className="w-4 h-4" /> Configuration

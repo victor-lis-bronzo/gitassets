@@ -122,7 +122,7 @@ export class CardTemplateService {
 
     const userCard = await UserCardService.create(userId, {
       templateId: cardTemplate.id,
-      data: cardTemplate.fields,
+      data: cardTemplate.fields || "{}",
     });
 
     return userCard;

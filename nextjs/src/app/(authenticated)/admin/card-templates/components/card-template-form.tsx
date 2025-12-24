@@ -45,10 +45,6 @@ export function CardTemplateForm({
     defaultValues: defaultValues
       ? {
           ...defaultValues,
-          fields:
-            typeof defaultValues.fields === "string"
-              ? defaultValues.fields
-              : JSON.stringify(defaultValues.fields),
         }
       : {
           name: "",

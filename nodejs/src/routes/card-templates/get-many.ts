@@ -21,12 +21,22 @@ export async function getCardTemplates(app: FastifyTypedInstance) {
       },
     },
     async (request, reply) => {
+      const { role } = request.user || { role: "USER" };
       const { query, creditCost } = request.query;
 
       const cardTemplates = await CardTemplateService.findMany({
         query,
         creditCost,
       });
+
+      if (role !== "ADMIN") {
+        const visibleTemplates = cardTemplates.filter(
+          (tpl) => tpl.visibility === "PUBLIC"
+        );
+        return reply.status(200).send({
+          cardTemplates: visibleTemplates,
+        });
+      }
 
       return reply.status(200).send({
         cardTemplates,
