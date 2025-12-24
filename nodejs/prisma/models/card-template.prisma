@@ -6,7 +6,7 @@ model CardTemplate {
 
   svgContent String @db.Text
 
-  fields String?
+  fields Json?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
