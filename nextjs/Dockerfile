@@ -38,7 +38,7 @@ COPY nextjs ./nextjs
 
 # C. Builda o projeto
 ENV NEXT_TELEMETRY_DISABLED 1
-RUN pnpm --filter nextjs run build
+RUN STANDALONE_BUILD=true pnpm --filter nextjs run build
 
 # --- 3. Etapa de Produção ---
 FROM base AS runner
