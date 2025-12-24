@@ -15,15 +15,24 @@ import { UserIdType } from "@schemas/user";
 import { UserService } from "./user";
 import { UserCardService } from "./user-card";
 import { UserCardType } from "@schemas/user-card";
+import { isJson } from "@/utils";
 
 export class CardTemplateService {
   static async create(
     data: CreateCardTemplateType & { userId: UserIdType }
   ): Promise<CardTemplateType> {
+    let fields = data.fields;
+
+    if (typeof fields === "object") {
+      fields = JSON.stringify(fields);
+    } else if (!isJson(fields || "")) {
+      fields = JSON.stringify(fields);
+    }
+
     const cardTemplate = await prisma.cardTemplate.create({
       data: {
         ...data,
-        fields: JSON.stringify(data.fields),
+        fields,
       },
     });
 
@@ -86,8 +95,13 @@ export class CardTemplateService {
 
     const updateData: any = { ...data };
     if (Object.prototype.hasOwnProperty.call(data, "fields")) {
-      if (typeof data.fields === "string") {
-        updateData.fields = JSON.parse((data as any).fields);
+      const fields = (data as any).fields;
+      if (typeof fields === "object") {
+        updateData.fields = JSON.stringify(fields);
+      } else if (isJson(fields)) {
+        updateData.fields = fields;
+      } else {
+        updateData.fields = JSON.stringify(fields);
       }
     } else {
       delete updateData.fields;

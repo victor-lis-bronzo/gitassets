@@ -92,7 +92,22 @@ export class UserCardService {
     });
 
     userCards.forEach((userCard) => {
-      const userCardData = userCard.data as Record<string, any>;
+      let userCardData: Record<string, any> = {};
+
+      try {
+        if (typeof userCard.data === "string") {
+          const parsed = JSON.parse(userCard.data);
+          if (parsed && typeof parsed === "object") {
+            userCardData = parsed;
+          }
+        } else if (userCard.data && typeof userCard.data === "object") {
+          userCardData = userCard.data as Record<string, any>;
+        }
+      } catch (error) {
+        console.error("Error parsing userCard.data:", error);
+        userCardData = {};
+      }
+
       let updated = false;
       for (const key of templateFieldKeys) {
         if (!(key in userCardData)) {
