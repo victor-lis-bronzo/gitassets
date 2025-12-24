@@ -1,6 +1,6 @@
 import { FastifyTypedInstance } from "@/@types/fastify";
 import { createCardTemplate } from "./create";
-import { getCardTemplates } from "./get-many";
+import { getCardTemplates } from "../_guest/card-templates/get-many";
 import { getCardTemplate } from "./get-one";
 import { updateCardTemplate } from "./update";
 import { deleteCardTemplate } from "./delete";

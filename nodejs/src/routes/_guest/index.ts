@@ -1,12 +1,14 @@
 import { FastifyTypedInstance } from "@/@types/fastify";
 import { getCardSvgGuest } from "./user-cards/get-card-svg";
-import { getCardTemplates } from "../card-templates/get-many";
+import { getCardTemplates } from "./card-templates/get-many";
 import { getCreditPackages } from "./credit-packages/get-many";
 import { creditPackageWebhook } from "./payments/webhook";
+import { optionalAuthenticate } from "@/middlewares/optional-authenticate";
 
 export async function GuestRoutes(app: FastifyTypedInstance) {
+  app.addHook("onRequest", optionalAuthenticate);
   app.register(getCardSvgGuest);
-  app.register(getCardTemplates, { prefix: "/card-templates" });
   app.register(getCreditPackages, { prefix: "/credit-packages" });
+  app.register(getCardTemplates, { prefix: "/card-templates" });
   app.register(creditPackageWebhook, { prefix: "/payments" });
 }
