@@ -4,6 +4,9 @@ FROM node:20-slim
 # Enable corepack for pnpm support
 RUN corepack enable && corepack prepare pnpm@latest --activate
 
+# Install OpenSSL (required for Prisma)
+RUN apt-get update -y && apt-get install -y openssl ca-certificates && rm -rf /var/lib/apt/lists/*
+
 # Defina o diretório de trabalho raiz
 WORKDIR /app
 
