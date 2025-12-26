@@ -1,7 +1,7 @@
 services:
   db:
     container_name: gitcards_postgres_db
-    image: postgres:15-alpine
+    image: bitnami/postgresql:latest
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
