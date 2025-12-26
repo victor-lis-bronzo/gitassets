@@ -1,7 +1,8 @@
 # Bloco HTTP - Redireciona tudo para HTTPS (exceto validação do Certbot)
 server {
     listen 80;
-    server_name ${GITCARDS_WEB_DOMAIN} ${GITCARDS_API_DOMAIN} ${GITCARDS_PGADMIN_DOMAIN};
+    # server_name ${GITCARDS_WEB_DOMAIN} ${GITCARDS_API_DOMAIN} ${GITCARDS_PGADMIN_DOMAIN};
+    server_name _;
 
     # Necessário para renovação automática do certificado no futuro
     location /.well-known/acme-challenge/ {
