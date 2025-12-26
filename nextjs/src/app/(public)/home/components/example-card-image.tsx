@@ -7,12 +7,12 @@ type ExampleCardImageProps = {
 
 export default function ExampleCardImage({ asset }: ExampleCardImageProps) {
   let svgContent: string;
-  let fieldsToPopulate: Record<string, any>;
+  let fieldsToPopulate: string | Record<string, any>;
   let cardName: string;
 
   if ("template" in asset) {
     svgContent = asset.template.svgContent;
-    fieldsToPopulate = asset.data as unknown as Record<string, any> || {};
+    fieldsToPopulate = (asset.data as unknown as Record<string, any>) || {};
     cardName = asset.template.name;
   } else {
     svgContent = asset.svgContent;
@@ -20,8 +20,20 @@ export default function ExampleCardImage({ asset }: ExampleCardImageProps) {
     cardName = asset.name;
   }
 
-  const processedSvg = Object.keys(fieldsToPopulate).reduce((accSvg, key) => {
-    return accSvg.replaceAll(`{{${key}}}`, fieldsToPopulate[key]);
+  let parsedFields: Record<string, any> = {};
+
+  if (typeof fieldsToPopulate === "string") {
+    try {
+      parsedFields = JSON.parse(fieldsToPopulate);
+    } catch {
+      parsedFields = {};
+    }
+  } else {
+    parsedFields = fieldsToPopulate;
+  }
+
+  const processedSvg = Object.keys(parsedFields).reduce((accSvg, key) => {
+    return accSvg.replaceAll(`{{${key}}}`, parsedFields[key]);
   }, svgContent);
 
   return (
