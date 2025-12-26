@@ -14,22 +14,6 @@ services:
     networks:
       - gitcards-network
     
-  pgadmin:
-    container_name: gitcards_pgadmin
-    image: dpage/pgadmin4
-    restart: always
-    environment:
-      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-admin@admin.com}
-      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:-root}
-    ports:
-      - "5050:80"
-    volumes:
-      - pgadmin-data:/var/lib/pgadmin
-    networks:
-      - gitcards-network
-    depends_on:
-      - db
-
   api:
     container_name: gitcards_api
     build:
@@ -78,8 +62,8 @@ services:
       - "80:80"
       - "443:443"
     volumes:
-      - ./nginx/nginx.conf.template:/etc/nginx/templates/nginx.conf.template
       # - ./nginx/nginx.conf.template.local:/etc/nginx/templates/nginx.conf.template
+      - ./nginx/nginx.conf.template:/etc/nginx/templates/nginx.conf.template
       - ./certbot/conf:/etc/letsencrypt
       - ./certbot/www:/var/www/certbot
     env_file:
@@ -90,7 +74,7 @@ services:
       - api
       - web
     command: >
-      /bin/sh -c "envsubst '$$GITCARDS_API_DOMAIN $$GITCARDS_WEB_DOMAIN $$GITCARDS_PGADMIN_DOMAIN' < /etc/nginx/templates/nginx.conf.template > /etc/nginx/conf.d/default.conf
+      /bin/sh -c "envsubst '$$GITCARDS_API_DOMAIN $$GITCARDS_WEB_DOMAIN' < /etc/nginx/templates/nginx.conf.template > /etc/nginx/conf.d/default.conf
       && nginx -g 'daemon off;'"
 
   certbot:
@@ -102,8 +86,6 @@ services:
 
 volumes:
   db-data:
-    driver: local
-  pgadmin-data:
     driver: local
 
 networks:
