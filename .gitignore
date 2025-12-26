@@ -57,3 +57,9 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
 # Specific project files to ignore
 nginx/domains.env
+
+# Backup files
+*~
+*.swp
+*.swo
+*.dump
