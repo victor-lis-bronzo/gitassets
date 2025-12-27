@@ -2,7 +2,6 @@ import prisma from "../src/config/prisma";
 import bcrypt from "bcrypt";
 
 async function main() {
-  // Create Users
   const adminUser = await prisma.user.create({
     data: {
       name: "Admin",
@@ -74,10 +73,10 @@ async function main() {
                           <text x="50%" y="40%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="20" fill="#333">{{card_title}}</text>
                           <text x="50%" y="60%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="16" fill="#666">Github: {{github}}</text>
                        </svg>`,
-      fields: {
+      fields: JSON.stringify({
         card_title: "string",
         github: "string",
-      },
+      }),
       creditCost: 0,
       visibility: "PUBLIC",
       userId: adminUser.id,
@@ -91,7 +90,7 @@ async function main() {
                       <rect width="100%" height="100%" fill="#333" />
                       <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="20" fill="#fff">{{github_username}}</text>
                    </svg>`,
-      fields: { github_username: "string" },
+      fields: JSON.stringify({ github_username: "string" }),
       creditCost: 75,
       visibility: "PRIVATE",
       userId: userWithCredits.id,
