@@ -12,9 +12,10 @@ import { toast } from "sonner";
 
 interface PreviewAreaProps {
   card: GetUserCardResponseType["userCard"];
+  handleCopyCode: () => void;
 }
 
-export function PreviewArea({ card }: PreviewAreaProps) {
+export function PreviewArea({ card, handleCopyCode }: PreviewAreaProps) {
   const generatedSvg = useMemo(() => {
     if (!card?.template.svgContent) return "";
 
@@ -29,13 +30,6 @@ export function PreviewArea({ card }: PreviewAreaProps) {
 
     return svg;
   }, [card]);
-
-  const handleCopyCode = () => {
-    const apiUrl = `https://gitcards.api.victorlisbronzo.me/card/`;
-    const randomRefresh = `?v=${Math.random().toString(36).substring(2, 8)}`;
-    navigator?.clipboard?.writeText(apiUrl + `${card.id}` + randomRefresh);
-    toast.success("Card URL copied to clipboard!");
-  };
 
   return (
     <main className="flex-1 bg-[#050914] relative flex flex-col">

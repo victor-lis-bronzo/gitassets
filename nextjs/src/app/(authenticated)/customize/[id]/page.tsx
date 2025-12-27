@@ -30,15 +30,20 @@ export default function CustomizePage() {
     redirect("/customize");
   }
 
+  const handleCopyCode = () => {
+    const apiUrl = `https://gitcards.api.victorlisbronzo.me/card/`;
+    const randomRefresh = `?v=${Math.random().toString(36).substring(2, 8)}`;
+    navigator?.clipboard?.writeText(apiUrl + `${userCard!.id}` + randomRefresh);
+    toast.success("Card URL copied to clipboard!");
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-[#0B1121] text-gray-100 overflow-x-hidden font-sans">
       <EditorHeader card={userCard!} />
 
-      <div className="flex-1 flex overflow-hidden">
-        <ConfigurationSidebar 
-          card={userCard!} 
-        />
-        <PreviewArea card={userCard!} />
+      <div className="flex-1 flex overflow-hidden max-h-[calc(100vh-60px)]">
+        <ConfigurationSidebar card={userCard!} handleCopyCode={handleCopyCode} />
+        <PreviewArea card={userCard!} handleCopyCode={handleCopyCode} />
       </div>
     </div>
   );

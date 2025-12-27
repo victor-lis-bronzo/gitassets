@@ -21,18 +21,21 @@ export class CardTemplateService {
   static async create(
     data: CreateCardTemplateType & { userId: UserIdType }
   ): Promise<CardTemplateType> {
-    let fields = data.fields;
-
-    if (typeof fields === "object") {
-      fields = JSON.stringify(fields);
-    } else if (!isJson(fields || "")) {
-      fields = JSON.stringify(fields);
+    let fields: any = {};
+    if (typeof data.fields === "object") {
+      fields = data.fields;
+    } else {
+      try {
+        fields = JSON.parse(data.fields || "{}");
+      } catch {
+        fields = {};
+      }
     }
 
     const cardTemplate = await prisma.cardTemplate.create({
       data: {
         ...data,
-        fields,
+        fields: JSON.stringify(fields),
       },
     });
 
@@ -97,11 +100,13 @@ export class CardTemplateService {
     if (Object.prototype.hasOwnProperty.call(data, "fields")) {
       const fields = (data as any).fields;
       if (typeof fields === "object") {
-        updateData.fields = JSON.stringify(fields);
-      } else if (isJson(fields)) {
         updateData.fields = fields;
       } else {
-        updateData.fields = JSON.stringify(fields);
+        try {
+          updateData.fields = JSON.parse(fields || "{}");
+        } catch {
+          updateData.fields = {};
+        }
       }
     } else {
       delete updateData.fields;
@@ -109,7 +114,10 @@ export class CardTemplateService {
 
     const cardTemplate = await prisma.cardTemplate.update({
       where: { id },
-      data: updateData,
+      data: {
+        ...updateData,
+        fields: JSON.stringify(updateData.fields),
+      },
     });
 
     return CardTemplateSchema.parse(cardTemplate);
@@ -124,10 +132,21 @@ export class CardTemplateService {
       throw new NotFoundError("Card Template not found");
     }
 
+    let formattedFields: any = {};
+    if (typeof fields === "object") {
+      formattedFields = fields;
+    } else {
+      try {
+        formattedFields = JSON.parse(fields || "{}");
+      } catch {
+        formattedFields = {};
+      }
+    }
+
     return prisma.cardTemplate.update({
       where: { id },
       data: {
-        fields: fields,
+        fields: JSON.stringify(formattedFields),
       },
     });
   }

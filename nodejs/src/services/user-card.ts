@@ -79,19 +79,8 @@ export class UserCardService {
     if (!template) {
       throw new NotFoundError("Card template not found");
     }
-
-    let templateFields: Object = {}
-    try { {
-      templateFields =
-        typeof template.fields === "string"
-          ? JSON.parse(template.fields)
-          : template.fields;
-    } } catch (error) {
-      console.error("Error parsing template.fields:", error);
-      templateFields = {};
-    }
      
-    const templateFieldKeys = Object.keys(templateFields);
+    const templateFieldKeys = Object.keys(template?.fields || {});
 
     const userCards = await prisma.userCard.findMany({
       where: { templateId: templateId.id },
