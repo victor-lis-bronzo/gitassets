@@ -8,7 +8,7 @@ export const CardTemplateSchema = z.object({
   name: z.string(),
   visibility: CardVisibilitySchema,
   svgContent: z.string(),
-  fields: z.string().nullable().optional(),
+  fields: z.any().optional(),
   createdAt: z.date(),
   updatedAt: z.date(),
   userId: userId,
