@@ -7,7 +7,7 @@ export const CreateCardTemplateSchema = CardTemplateSchema.omit({
   updatedAt: true,
   userId: true, // Omit userId from creation schema
 }).extend({
-  fields: z.string().nullable().optional(),
+  fields: z.string().nullable().optional().or(z.object({})).or(z.any()),
 });
 
 export type CreateCardTemplateType = z.infer<typeof CreateCardTemplateSchema>;
