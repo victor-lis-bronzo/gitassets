@@ -8,8 +8,8 @@
     "clean": "turbo clean",
     "docker:up": "docker compose -f docker-compose.yaml up -d --build --force-recreate",
     "docker:cp": "docker cp backup_gitcards.dump gitcards_postgres_db:/tmp/backup.dump",
-    "db:restore:win": ".postgresql/restore_db.bat",
-    "db:restore:sh": "sh .postgresql/restore_db.sh"
+    "db:restore:win": ".postgresql\\restore_db.bat",
+    "db:restore:sh": "sh .postgresql\\restore_db.sh"
   },
   "devDependencies": {
     "turbo": "^2.3.3"
