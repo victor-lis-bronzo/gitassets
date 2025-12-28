@@ -97,59 +97,47 @@ export class CardTemplateService {
     await CardTemplateService.findById(id);
 
     const updateData: any = { ...data };
-    if (Object.prototype.hasOwnProperty.call(data, "fields")) {
-      const fields = (data as any).fields;
-      if (typeof fields === "object") {
-        updateData.fields = fields;
-      } else {
-        try {
-          updateData.fields = JSON.parse(fields || "{}");
-        } catch {
-          updateData.fields = {};
-        }
-      }
-    } else {
-      delete updateData.fields;
-    }
+    updateData.fields = isJson(data?.fields || "")
+      ? data.fields
+      : JSON.stringify(data.fields || {});
 
     const cardTemplate = await prisma.cardTemplate.update({
       where: { id },
       data: {
         ...updateData,
-        fields: JSON.stringify(updateData.fields),
       },
     });
 
     return CardTemplateSchema.parse(cardTemplate);
   }
 
-  static async updateFields(id: string, fields: any) {
-    const template = await prisma.cardTemplate.findUnique({
-      where: { id },
-    });
+  // static async updateFields(id: string, fields: any) {
+  //   const template = await prisma.cardTemplate.findUnique({
+  //     where: { id },
+  //   });
 
-    if (!template) {
-      throw new NotFoundError("Card Template not found");
-    }
+  //   if (!template) {
+  //     throw new NotFoundError("Card Template not found");
+  //   }
 
-    let formattedFields: any = {};
-    if (typeof fields === "object") {
-      formattedFields = fields;
-    } else {
-      try {
-        formattedFields = JSON.parse(fields || "{}");
-      } catch {
-        formattedFields = {};
-      }
-    }
+  //   let formattedFields: any = {};
+  //   if (typeof fields === "object") {
+  //     formattedFields = fields;
+  //   } else {
+  //     try {
+  //       formattedFields = JSON.parse(fields || "{}");
+  //     } catch {
+  //       formattedFields = {};
+  //     }
+  //   }
 
-    return prisma.cardTemplate.update({
-      where: { id },
-      data: {
-        fields: JSON.stringify(formattedFields),
-      },
-    });
-  }
+  //   return prisma.cardTemplate.update({
+  //     where: { id },
+  //     data: {
+  //       fields: JSON.stringify(formattedFields),
+  //     },
+  //   });
+  // }
 
   static async delete(id: string): Promise<void> {
     await CardTemplateService.findById(id);

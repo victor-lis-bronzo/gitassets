@@ -15,6 +15,7 @@ import {
 import { UserIdType } from "@schemas/user";
 import z from "zod";
 import { CardTemplateType } from "@schemas/card-template";
+import { isJson } from "@/utils";
 
 export class UserCardService {
   static async create(
@@ -79,8 +80,10 @@ export class UserCardService {
     if (!template) {
       throw new NotFoundError("Card template not found");
     }
-     
-    const templateFieldKeys = Object.keys(template?.fields || {});
+
+    const templateFieldKeys = isJson(template.fields || "{}")
+      ? Object.keys(JSON.parse(template.fields || "{}"))
+      : [];
 
     const userCards = await prisma.userCard.findMany({
       where: { templateId: templateId.id },
