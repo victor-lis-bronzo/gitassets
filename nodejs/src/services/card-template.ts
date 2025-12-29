@@ -32,11 +32,13 @@ export class CardTemplateService {
       }
     }
 
+    const createData: any = { ...data };
+    if (data.fields) {
+      createData.fields = JSON.stringify(fields);
+    }
+
     const cardTemplate = await prisma.cardTemplate.create({
-      data: {
-        ...data,
-        fields: JSON.stringify(fields),
-      },
+      data: createData,
     });
 
     return CardTemplateSchema.parse(cardTemplate);
@@ -97,9 +99,11 @@ export class CardTemplateService {
     await CardTemplateService.findById(id);
 
     const updateData: any = { ...data };
-    updateData.fields = isJson(data?.fields || "")
+    if (data.fields !== null && data.fields !== undefined) {
+      updateData.fields = isJson(data.fields)
       ? data.fields
-      : JSON.stringify(data.fields || {});
+      : JSON.stringify(data.fields);
+    }
 
     const cardTemplate = await prisma.cardTemplate.update({
       where: { id },
