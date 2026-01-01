@@ -14,7 +14,7 @@
       </noscript>
     <![endif]-->
     <style>
-      /* Reset e Estilos Base */
+      /* Mantemos apenas resets básicos aqui, o resto vai inline */
       body,
       table,
       td,
@@ -38,75 +38,27 @@
       table {
         border-collapse: collapse !important;
       }
-      body {
-        height: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        width: 100% !important;
-        background-color: #0b1121;
-        font-family: "Segoe UI", Helvetica, Arial, sans-serif;
-      }
-
-      /* Cores do Projeto (Baseadas no globals.css e componentes) */
-      .bg-dark {
-        background-color: #0b1121;
-      }
-      .bg-card {
-        background-color: #111827;
-      } /* Um tom ligeiramente mais claro que o fundo */
-      .text-white {
-        color: #ffffff;
-      }
-      .text-gray {
-        color: #9ca3af;
-      } /* Gray-400 */
-      .text-blue {
-        color: #3b82f6;
-      } /* Blue-500 */
-      .bg-blue {
-        background-color: #2563eb;
-      } /* Blue-600 */
-      .bg-blue-hover {
-        background-color: #1d4ed8;
-      }
-      .border-gray {
-        border: 1px solid #1f2937;
-      } /* Gray-800 */
-
-      /* Utilitários */
-      .shadow-glow {
-        box-shadow: 0 0 20px rgba(59, 130, 246, 0.15);
-      }
-      .rounded {
-        border-radius: 12px;
-      }
-      .btn {
-        display: inline-block;
-        padding: 14px 32px;
-        font-weight: 600;
-        text-decoration: none;
-        border-radius: 8px;
-        transition: all 0.3s ease;
-      }
-
-      /* Responsividade */
-      @media screen and (max-width: 600px) {
-        .mobile-padding {
-          padding-left: 20px !important;
-          padding-right: 20px !important;
-        }
-        .mobile-title {
-          font-size: 24px !important;
-        }
-      }
     </style>
   </head>
-  <body style="margin: 0; padding: 0; background-color: #0b1121">
-    <!-- Container Principal -->
-    <table border="0" cellpadding="0" cellspacing="0" width="100%">
+  <body
+    style="
+      margin: 0;
+      padding: 0;
+      background-color: #0b1121;
+      font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+    "
+  >
+    <!-- Wrapper Principal -->
+    <table
+      border="0"
+      cellpadding="0"
+      cellspacing="0"
+      width="100%"
+      style="background-color: #0b1121"
+    >
       <tr>
-        <td align="center" style="padding: 40px 0">
-          <!-- Logo e Header -->
+        <td align="center" style="padding: 40px 10px">
+          <!-- Logo Header -->
           <table
             border="0"
             cellpadding="0"
@@ -116,95 +68,108 @@
           >
             <tr>
               <td align="center" style="padding-bottom: 30px">
-                <!-- Placeholder Logo (Texto Estilizado) -->
                 <a
                   href="{{actionUrl}}"
-                  style="
-                    text-decoration: none;
-                    display: inline-flex;
-                    align-items: center;
-                    gap: 10px;
-                  "
+                  style="text-decoration: none; display: inline-block"
                 >
-                  <!-- Ícone Simulado (Box) -->
-                  <img
-                    src="../../../../nextjs/src/app/favicon.ico"
-                    style="
-                      background-color: #2563eb;
-                      width: 32px;
-                      height: 32px;
-                      border-radius: 8px;
-                      display: inline-block;
-                      vertical-align: middle;
-                    "
-                  ></div>
-                  <span
-                    style="
-                      font-size: 24px;
-                      font-weight: 700;
-                      color: #ffffff;
-                      vertical-align: middle;
-                      letter-spacing: -0.5px;
-                      margin-bottom: 2px;
-                    "
-                    >GitCards</span
-                  >
+                  <!-- Usando tabela aninhada para alinhar icone e texto perfeitamente no Outlook -->
+                  <table border="0" cellpadding="0" cellspacing="0">
+                    <tr>
+                      <td style="vertical-align: middle; padding-right: 10px">
+                        <!-- Fallback seguro para imagem: mostramos um quadrado azul se a imagem quebrar -->
+                        <img
+                          src="{{actionUrl}}/favicon.ico"
+                          width="32"
+                          height="32"
+                          alt="G"
+                          style="
+                            display: block;
+                            width: 32px;
+                            height: 32px;
+                            border-radius: 8px;
+                            background-color: #2563eb;
+                          "
+                        />
+                      </td>
+                      <td style="vertical-align: middle">
+                        <span
+                          style="
+                            font-size: 24px;
+                            font-weight: 700;
+                            color: #ffffff;
+                            letter-spacing: -0.5px;
+                            font-family: sans-serif;
+                          "
+                          >GitCards</span
+                        >
+                      </td>
+                    </tr>
+                  </table>
                 </a>
               </td>
             </tr>
           </table>
 
-          <!-- Card de Conteúdo -->
+          <!-- Card Principal -->
+          <!-- Importante: Background, Borda e Radius aplicados inline aqui -->
           <table
             border="0"
             cellpadding="0"
             cellspacing="0"
             width="100%"
-            style="max-width: 600px"
-            class="bg-card rounded shadow-glow border-gray"
+            style="
+              max-width: 600px;
+              background-color: #111827;
+              border: 1px solid #1f2937;
+              border-radius: 12px;
+              overflow: hidden;
+              box-shadow: 0 0 20px rgba(59, 130, 246, 0.15);
+            "
           >
-            <!-- Imagem Hero / Banner Abstrato -->
+            <!-- Banner / Hero Section (CSS Puro - Imita a imagem) -->
             <tr>
               <td
                 align="center"
+                valign="middle"
                 style="
-                  padding: 0;
-                  overflow: hidden;
-                  border-radius: 12px 12px 0 0;
-                  background: linear-gradient(
-                    135deg,
-                    rgba(37, 99, 235, 0.1) 0%,
-                    rgba(11, 17, 33, 0) 100%
-                  );
-                  height: 160px;
-                  vertical-align: middle;
+                  background-color: #1e293b; /* Cor de fundo original da imagem */
+                  height: 200px;
+                  padding: 20px;
                 "
               >
-                <!-- SVG Decorativo Embutido (Simplificado) -->
-                <img
-                  src="https://placehold.co/600x200/1e293b/3b82f6?text={{name}},+é+um+prazer!&font=roboto"
-                  alt="GitCards Hero"
+                <p
                   style="
-                    display: block;
-                    width: 100%;
-                    height: auto;
-                    border-radius: 12px 12px 0 0;
-                    opacity: 0.8;
+                    margin: 0;
+                    font-family: 'Roboto', 'Segoe UI', Helvetica, Arial, sans-serif;
+                    font-size: 42px; /* Tamanho grande para destaque */
+                    font-weight: 700;
+                    color: #3b82f6; /* Cor azul do texto original */
+                    line-height: 1.2;
+                    letter-spacing: -0.5px;
                   "
-                />
+                >
+                  Olá, {{name}}!
+                </p>
               </td>
             </tr>
 
+            <!-- Conteúdo do Card -->
             <tr>
-              <td class="mobile-padding" style="padding: 40px">
-                <!-- Título -->
+              <td
+                style="
+                  padding: 40px 40px 30px 40px;
+                  color: #9ca3af;
+                  font-size: 16px;
+                  line-height: 1.6;
+                "
+              >
                 <h1
-                  class="mobile-title text-white"
                   style="
                     margin: 0 0 16px 0;
                     font-size: 32px;
                     font-weight: 700;
                     line-height: 1.2;
+                    color: #ffffff;
                     letter-spacing: -0.02em;
                   "
                 >
@@ -212,24 +177,13 @@
                   <span style="color: #3b82f6">GitHub</span>.
                 </h1>
 
-                <!-- Texto de Boas Vindas -->
-                <p
-                  class="text-gray"
-                  style="margin: 0 0 24px 0; font-size: 16px; line-height: 1.6"
-                >
-                  Olá, <strong class="text-white">{{name}}</strong>! 👋
-                </p>
-                <p
-                  class="text-gray"
-                  style="margin: 0 0 32px 0; font-size: 16px; line-height: 1.6"
-                >
+                <p style="margin: 0 0 24px 0">
                   Estamos entusiasmados por tê-lo na comunidade
                   <strong>GitCards</strong>. Você acaba de dar o primeiro passo
-                  para transformar repositórios comuns em vitrines
-                  profissionais.
+                  para transformar seus repositórios em vitrines profissionais.
                 </p>
 
-                <!-- Features / Benefícios (Grid Simples) -->
+                <!-- Grid de Features (Tabela de 2 colunas) -->
                 <table
                   border="0"
                   cellpadding="0"
@@ -239,26 +193,50 @@
                 >
                   <tr>
                     <td valign="top" width="50%" style="padding-right: 10px">
-                      <p
-                        class="text-white"
-                        style="margin: 0 0 4px 0; font-weight: 600"
+                      <div
+                        style="
+                          background-color: #1f2937;
+                          padding: 15px;
+                          border-radius: 8px;
+                        "
                       >
-                        🚀 Assets Premium
-                      </p>
-                      <p class="text-gray" style="margin: 0; font-size: 14px">
-                        Cards exclusivos prontos para uso.
-                      </p>
+                        <p
+                          style="
+                            margin: 0 0 4px 0;
+                            font-weight: 600;
+                            color: #ffffff;
+                            font-size: 14px;
+                          "
+                        >
+                          🚀 Assets Premium
+                        </p>
+                        <p style="margin: 0; font-size: 13px; color: #9ca3af">
+                          Templates exclusivos prontos.
+                        </p>
+                      </div>
                     </td>
                     <td valign="top" width="50%" style="padding-left: 10px">
-                      <p
-                        class="text-white"
-                        style="margin: 0 0 4px 0; font-weight: 600"
+                      <div
+                        style="
+                          background-color: #1f2937;
+                          padding: 15px;
+                          border-radius: 8px;
+                        "
                       >
-                        🎨 Customização Total
-                      </p>
-                      <p class="text-gray" style="margin: 0; font-size: 14px">
-                        Edite cores e dados em tempo real.
-                      </p>
+                        <p
+                          style="
+                            margin: 0 0 4px 0;
+                            font-weight: 600;
+                            color: #ffffff;
+                            font-size: 14px;
+                          "
+                        >
+                          🎨 Customização
+                        </p>
+                        <p style="margin: 0; font-size: 13px; color: #9ca3af">
+                          Edite cores em tempo real.
+                        </p>
+                      </div>
                     </td>
                   </tr>
                 </table>
@@ -269,8 +247,17 @@
                     <td align="center">
                       <a
                         href="{{actionUrl}}/marketplace"
-                        class="bg-blue btn text-white"
-                        style="box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.39)"
+                        style="
+                          background-color: #2563eb;
+                          color: #ffffff;
+                          display: inline-block;
+                          padding: 14px 32px;
+                          font-weight: 600;
+                          text-decoration: none;
+                          border-radius: 8px;
+                          font-size: 16px;
+                          box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+                        "
                       >
                         Explorar Marketplace
                       </a>
@@ -278,16 +265,15 @@
                   </tr>
                 </table>
 
-                <!-- Link Alternativo -->
                 <p
-                  class="text-gray"
                   style="
                     margin: 32px 0 0 0;
                     font-size: 13px;
                     text-align: center;
+                    color: #6b7280;
                   "
                 >
-                  Ou comece customizando seu perfil aqui:<br />
+                  Ou acesse seu painel diretamente: <br />
                   <a
                     href="{{actionUrl}}/dashboard"
                     style="color: #3b82f6; text-decoration: none"
@@ -307,59 +293,37 @@
             style="max-width: 600px; margin-top: 30px"
           >
             <tr>
-              <td align="center">
-                <!-- Social Icons (Texto Simulado para compatibilidade) -->
+              <td align="center" style="color: #6b7280; font-size: 12px">
                 <p style="margin: 0 0 20px 0">
                   <a
-                    href="#"
+                    href="{{actionUrl}}"
                     style="
                       text-decoration: none;
                       margin: 0 10px;
                       color: #6b7280;
-                      font-size: 12px;
-                      font-weight: 600;
-                      text-transform: uppercase;
-                    "
-                    >GitHub</a
-                  >
-                  <a
-                    href="#"
-                    style="
-                      text-decoration: none;
-                      margin: 0 10px;
-                      color: #6b7280;
-                      font-size: 12px;
                       font-weight: 600;
                       text-transform: uppercase;
                     "
                     >Website</a
                   >
+                  •
                   <a
-                    href="#"
+                    href="mailto:victorlisbronzo1@gmail.com"
                     style="
                       text-decoration: none;
                       margin: 0 10px;
                       color: #6b7280;
-                      font-size: 12px;
                       font-weight: 600;
                       text-transform: uppercase;
                     "
-                    >Twitter</a
+                    >Suporte</a
                   >
                 </p>
-
-                <p
-                  class="text-gray"
-                  style="margin: 0; font-size: 12px; opacity: 0.6"
-                >
+                <p style="margin: 0; opacity: 0.6">
                   © {{year}} GitCards. Todos os direitos reservados.
                 </p>
-                <p
-                  class="text-gray"
-                  style="margin: 5px 0 0 0; font-size: 12px; opacity: 0.4"
-                >
-                  Você recebeu este email porque se cadastrou na nossa
-                  plataforma.
+                <p style="margin: 5px 0 0 0; opacity: 0.4">
+                  Enviado com ❤️ para {{name}}
                 </p>
               </td>
             </tr>
