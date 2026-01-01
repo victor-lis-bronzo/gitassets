@@ -8,6 +8,7 @@
  *
  * 🟢 You can import this file directly.
  */
+export type * from './models/AuthCode.js'
 export type * from './models/CardTemplate.js'
 export type * from './models/CreditPackage.js'
 export type * from './models/Payment.js'

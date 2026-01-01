@@ -243,6 +243,7 @@ export type UserWhereInput = {
   cardTemplates?: Prisma.CardTemplateListRelationFilter
   cards?: Prisma.UserCardListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
+  authCodes?: Prisma.AuthCodeListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -257,6 +258,7 @@ export type UserOrderByWithRelationInput = {
   cardTemplates?: Prisma.CardTemplateOrderByRelationAggregateInput
   cards?: Prisma.UserCardOrderByRelationAggregateInput
   payments?: Prisma.PaymentOrderByRelationAggregateInput
+  authCodes?: Prisma.AuthCodeOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -274,6 +276,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   cardTemplates?: Prisma.CardTemplateListRelationFilter
   cards?: Prisma.UserCardListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
+  authCodes?: Prisma.AuthCodeListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -318,6 +321,7 @@ export type UserCreateInput = {
   cardTemplates?: Prisma.CardTemplateCreateNestedManyWithoutUserInput
   cards?: Prisma.UserCardCreateNestedManyWithoutUserInput
   payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
+  authCodes?: Prisma.AuthCodeCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -332,6 +336,7 @@ export type UserUncheckedCreateInput = {
   cardTemplates?: Prisma.CardTemplateUncheckedCreateNestedManyWithoutUserInput
   cards?: Prisma.UserCardUncheckedCreateNestedManyWithoutUserInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
+  authCodes?: Prisma.AuthCodeUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -346,6 +351,7 @@ export type UserUpdateInput = {
   cardTemplates?: Prisma.CardTemplateUpdateManyWithoutUserNestedInput
   cards?: Prisma.UserCardUpdateManyWithoutUserNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
+  authCodes?: Prisma.AuthCodeUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -360,6 +366,7 @@ export type UserUncheckedUpdateInput = {
   cardTemplates?: Prisma.CardTemplateUncheckedUpdateManyWithoutUserNestedInput
   cards?: Prisma.UserCardUncheckedUpdateManyWithoutUserNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
+  authCodes?: Prisma.AuthCodeUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -441,6 +448,20 @@ export type UserSumOrderByAggregateInput = {
   credits?: Prisma.SortOrder
 }
 
+export type UserCreateNestedOneWithoutAuthCodesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuthCodesInput, Prisma.UserUncheckedCreateWithoutAuthCodesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuthCodesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAuthCodesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuthCodesInput, Prisma.UserUncheckedCreateWithoutAuthCodesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuthCodesInput
+  upsert?: Prisma.UserUpsertWithoutAuthCodesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuthCodesInput, Prisma.UserUpdateWithoutAuthCodesInput>, Prisma.UserUncheckedUpdateWithoutAuthCodesInput>
+}
+
 export type UserCreateNestedOneWithoutCardTemplatesInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutCardTemplatesInput, Prisma.UserUncheckedCreateWithoutCardTemplatesInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutCardTemplatesInput
@@ -487,6 +508,78 @@ export type EnumUserRoleFieldUpdateOperationsInput = {
   set?: $Enums.UserRole
 }
 
+export type UserCreateWithoutAuthCodesInput = {
+  id?: string
+  email: string
+  name?: string | null
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  credits?: number
+  role?: $Enums.UserRole
+  cardTemplates?: Prisma.CardTemplateCreateNestedManyWithoutUserInput
+  cards?: Prisma.UserCardCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutAuthCodesInput = {
+  id?: string
+  email: string
+  name?: string | null
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  credits?: number
+  role?: $Enums.UserRole
+  cardTemplates?: Prisma.CardTemplateUncheckedCreateNestedManyWithoutUserInput
+  cards?: Prisma.UserCardUncheckedCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutAuthCodesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuthCodesInput, Prisma.UserUncheckedCreateWithoutAuthCodesInput>
+}
+
+export type UserUpsertWithoutAuthCodesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAuthCodesInput, Prisma.UserUncheckedUpdateWithoutAuthCodesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuthCodesInput, Prisma.UserUncheckedCreateWithoutAuthCodesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAuthCodesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAuthCodesInput, Prisma.UserUncheckedUpdateWithoutAuthCodesInput>
+}
+
+export type UserUpdateWithoutAuthCodesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  credits?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  cardTemplates?: Prisma.CardTemplateUpdateManyWithoutUserNestedInput
+  cards?: Prisma.UserCardUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAuthCodesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  credits?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  cardTemplates?: Prisma.CardTemplateUncheckedUpdateManyWithoutUserNestedInput
+  cards?: Prisma.UserCardUncheckedUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
+}
+
 export type UserCreateWithoutCardTemplatesInput = {
   id?: string
   email: string
@@ -498,6 +591,7 @@ export type UserCreateWithoutCardTemplatesInput = {
   role?: $Enums.UserRole
   cards?: Prisma.UserCardCreateNestedManyWithoutUserInput
   payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
+  authCodes?: Prisma.AuthCodeCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCardTemplatesInput = {
@@ -511,6 +605,7 @@ export type UserUncheckedCreateWithoutCardTemplatesInput = {
   role?: $Enums.UserRole
   cards?: Prisma.UserCardUncheckedCreateNestedManyWithoutUserInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
+  authCodes?: Prisma.AuthCodeUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCardTemplatesInput = {
@@ -540,6 +635,7 @@ export type UserUpdateWithoutCardTemplatesInput = {
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   cards?: Prisma.UserCardUpdateManyWithoutUserNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
+  authCodes?: Prisma.AuthCodeUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCardTemplatesInput = {
@@ -553,6 +649,7 @@ export type UserUncheckedUpdateWithoutCardTemplatesInput = {
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   cards?: Prisma.UserCardUncheckedUpdateManyWithoutUserNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
+  authCodes?: Prisma.AuthCodeUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPaymentsInput = {
@@ -566,6 +663,7 @@ export type UserCreateWithoutPaymentsInput = {
   role?: $Enums.UserRole
   cardTemplates?: Prisma.CardTemplateCreateNestedManyWithoutUserInput
   cards?: Prisma.UserCardCreateNestedManyWithoutUserInput
+  authCodes?: Prisma.AuthCodeCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPaymentsInput = {
@@ -579,6 +677,7 @@ export type UserUncheckedCreateWithoutPaymentsInput = {
   role?: $Enums.UserRole
   cardTemplates?: Prisma.CardTemplateUncheckedCreateNestedManyWithoutUserInput
   cards?: Prisma.UserCardUncheckedCreateNestedManyWithoutUserInput
+  authCodes?: Prisma.AuthCodeUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPaymentsInput = {
@@ -608,6 +707,7 @@ export type UserUpdateWithoutPaymentsInput = {
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   cardTemplates?: Prisma.CardTemplateUpdateManyWithoutUserNestedInput
   cards?: Prisma.UserCardUpdateManyWithoutUserNestedInput
+  authCodes?: Prisma.AuthCodeUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPaymentsInput = {
@@ -621,6 +721,7 @@ export type UserUncheckedUpdateWithoutPaymentsInput = {
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   cardTemplates?: Prisma.CardTemplateUncheckedUpdateManyWithoutUserNestedInput
   cards?: Prisma.UserCardUncheckedUpdateManyWithoutUserNestedInput
+  authCodes?: Prisma.AuthCodeUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCardsInput = {
@@ -634,6 +735,7 @@ export type UserCreateWithoutCardsInput = {
   role?: $Enums.UserRole
   cardTemplates?: Prisma.CardTemplateCreateNestedManyWithoutUserInput
   payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
+  authCodes?: Prisma.AuthCodeCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCardsInput = {
@@ -647,6 +749,7 @@ export type UserUncheckedCreateWithoutCardsInput = {
   role?: $Enums.UserRole
   cardTemplates?: Prisma.CardTemplateUncheckedCreateNestedManyWithoutUserInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
+  authCodes?: Prisma.AuthCodeUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCardsInput = {
@@ -676,6 +779,7 @@ export type UserUpdateWithoutCardsInput = {
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   cardTemplates?: Prisma.CardTemplateUpdateManyWithoutUserNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
+  authCodes?: Prisma.AuthCodeUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCardsInput = {
@@ -689,6 +793,7 @@ export type UserUncheckedUpdateWithoutCardsInput = {
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   cardTemplates?: Prisma.CardTemplateUncheckedUpdateManyWithoutUserNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
+  authCodes?: Prisma.AuthCodeUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -700,12 +805,14 @@ export type UserCountOutputType = {
   cardTemplates: number
   cards: number
   payments: number
+  authCodes: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   cardTemplates?: boolean | UserCountOutputTypeCountCardTemplatesArgs
   cards?: boolean | UserCountOutputTypeCountCardsArgs
   payments?: boolean | UserCountOutputTypeCountPaymentsArgs
+  authCodes?: boolean | UserCountOutputTypeCountAuthCodesArgs
 }
 
 /**
@@ -739,6 +846,13 @@ export type UserCountOutputTypeCountPaymentsArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.PaymentWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAuthCodesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AuthCodeWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -752,6 +866,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   cardTemplates?: boolean | Prisma.User$cardTemplatesArgs<ExtArgs>
   cards?: boolean | Prisma.User$cardsArgs<ExtArgs>
   payments?: boolean | Prisma.User$paymentsArgs<ExtArgs>
+  authCodes?: boolean | Prisma.User$authCodesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -793,6 +908,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   cardTemplates?: boolean | Prisma.User$cardTemplatesArgs<ExtArgs>
   cards?: boolean | Prisma.User$cardsArgs<ExtArgs>
   payments?: boolean | Prisma.User$paymentsArgs<ExtArgs>
+  authCodes?: boolean | Prisma.User$authCodesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -804,6 +920,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     cardTemplates: Prisma.$CardTemplatePayload<ExtArgs>[]
     cards: Prisma.$UserCardPayload<ExtArgs>[]
     payments: Prisma.$PaymentPayload<ExtArgs>[]
+    authCodes: Prisma.$AuthCodePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1211,6 +1328,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   cardTemplates<T extends Prisma.User$cardTemplatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$cardTemplatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CardTemplatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   cards<T extends Prisma.User$cardsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$cardsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserCardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payments<T extends Prisma.User$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  authCodes<T extends Prisma.User$authCodesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$authCodesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuthCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1705,6 +1823,30 @@ export type User$paymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.PaymentScalarFieldEnum | Prisma.PaymentScalarFieldEnum[]
+}
+
+/**
+ * User.authCodes
+ */
+export type User$authCodesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AuthCode
+   */
+  select?: Prisma.AuthCodeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AuthCode
+   */
+  omit?: Prisma.AuthCodeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AuthCodeInclude<ExtArgs> | null
+  where?: Prisma.AuthCodeWhereInput
+  orderBy?: Prisma.AuthCodeOrderByWithRelationInput | Prisma.AuthCodeOrderByWithRelationInput[]
+  cursor?: Prisma.AuthCodeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AuthCodeScalarFieldEnum | Prisma.AuthCodeScalarFieldEnum[]
 }
 
 /**
