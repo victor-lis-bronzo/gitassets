@@ -73,4 +73,34 @@ export class ResendService {
 
     console.log("Email de boas-vindas enviado com sucesso! ID:", data.data?.id);
   }
+
+  static async sendVerificationEmail({
+    to,
+    name,
+    code,
+  }: Pick<ResendEmailParams, "to"> & {
+    name: string;
+    code: string;
+  }): Promise<void> {
+    let html = await getHtmlFile({
+      filePath: "src/templates/emails/verification-code.html",
+    });
+    html = html.replaceAll("{{name}}", name);
+    html = html.replaceAll("{{code}}", code);
+    html = html.replaceAll("{{year}}", new Date().getFullYear().toString());
+
+    const data = await resend.emails.send({
+      from: env.RESEND_EMAIL_FROM,
+      to: [to],
+      subject: "Verify your GitCards account",
+      html,
+    });
+
+    if (data.error) {
+      console.error("Erro ao enviar email de verificação pelo Resend:", data.error);
+      throw new Error("Falha no envio de email de verificação");
+    }
+
+    console.log("Email de verificação enviado com sucesso! ID:", data.data?.id);
+  }
 }

@@ -32,7 +32,7 @@ export class AuthCodeService {
     return AuthCodeSchema.parse(authCode);
   }
 
-  static async validate({
+  static async compareCodes({
     code,
     email,
     type,
@@ -62,5 +62,20 @@ export class AuthCodeService {
     return {
       isValid: authCode.code === code,
     };
+  }
+
+  static async validateExistingCode(code: AuthCodeType["code"]) {
+    const authCode = await prisma.authCode.findFirst({ 
+      where: { 
+        code,
+        expiresAt: { gt: new Date() }
+      }
+    });
+
+    if (!authCode) {
+      throw new NotAuthorizedError("Invalid or expired code");
+    }
+
+    return AuthCodeSchema.parse(authCode);
   }
 }

@@ -87,4 +87,16 @@ export class UserService {
     const { password, ...userWithoutPassword } = updatedUser;
     return userWithoutPassword;
   }
+
+  static async verifyUser(id: UserIdType): Promise<UserWithoutPasswordType> {
+    const user = await prisma.user.update({
+      where: { id },
+      data: {
+        isVerified: true,
+      },
+    });
+
+    const { password, ...userWithoutPassword } = user;
+    return userWithoutPassword;
+  }
 }

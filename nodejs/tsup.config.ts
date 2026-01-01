@@ -14,12 +14,16 @@ export default defineConfig({
   onSuccess: async () => {
     console.log("Copying templates...");
     try {
-      fs.cpSync(
-        path.resolve(__dirname, "src/templates"),
-        path.resolve(__dirname, "dist/templates"),
-        { recursive: true }
-      );
-      console.log("Templates copied.");
+      const srcDir = path.resolve(__dirname, "src/templates");
+      const destDir = path.resolve(__dirname, "dist/templates");
+
+      if (fs.existsSync(srcDir)) {
+          fs.mkdirSync(destDir, { recursive: true });
+          fs.cpSync(srcDir, destDir, { recursive: true });
+          console.log("Templates copied.");
+      } else {
+          console.warn("Template directory not found:", srcDir);
+      }
     } catch (error) {
       console.error("Error copying templates:", error);
     }
