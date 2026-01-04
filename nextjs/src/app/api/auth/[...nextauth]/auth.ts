@@ -1,5 +1,9 @@
 import type { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
+import {
+  SignInRequiresVerificationResponseType,
+  SignInResponseType,
+} from "@schemas/auth/sign-in";
 
 const useSecureCookies =
   process.env.NEXTAUTH_URL?.startsWith("https://") ?? false;
@@ -51,12 +55,25 @@ export const nextAuthOptions: NextAuthOptions = {
             body: JSON.stringify(credentials),
           });
 
-          if (!response.ok) {
-            console.error("[NextAuth] authorize error", response.statusText);
+          // if (!response.ok) {
+          //   console.error("[NextAuth] authorize error", response.statusText);
+          //   return null;
+          // }
+
+          const backendResponse:
+            | SignInResponseType
+            | SignInRequiresVerificationResponseType
+            | null = await response.json();
+          console.log("[NextAuth] authorize backendResponse", backendResponse);
+
+          if (!backendResponse) {
             return null;
           }
 
-          const backendResponse = await response.json();
+          if ("requiresVerification" in backendResponse) {
+            throw new Error("requiresVerification");
+          }
+
           if (
             backendResponse &&
             backendResponse.token &&
@@ -74,8 +91,11 @@ export const nextAuthOptions: NextAuthOptions = {
           }
 
           return null;
-        } catch (error) {
+        } catch (error: any) {
           console.error("[NextAuth] authorize error", error);
+          if (error.message === "requiresVerification") {
+            throw error;
+          }
           return null;
         }
       },

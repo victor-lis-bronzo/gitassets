@@ -42,17 +42,27 @@ export function SignInForm() {
   });
 
   const handleSignIn = async (data: SignInFormValues) => {
-    const result = await signIn("credentials", {
-      redirect: false,
-      email: data.email,
-      password: data.password,
-    });
-
-    if (result?.error) {
-      toast.error("Invalid credentials. Please try again.");
-    } else if (result?.ok) {
-      toast.success("Signed in successfully!");
-      router.push("/");
+    try {
+      const result = await signIn("credentials", {
+        redirect: false,
+        email: data.email,
+        password: data.password,
+      });
+  
+      if (result?.error) {
+        if (result.error === "requiresVerification") {
+          console.log("requiresVerification: A verification code has been sent to your email.");
+          toast.info("A verification code has been sent to your email.");
+        } else {
+          toast.error("Invalid credentials. Please try again.");
+        }
+      } else if (result?.ok) {
+        toast.success("Signed in successfully!");
+        router.push("/");
+      }
+    } catch (error) {
+      console.error("An unexpected error occurred during sign-in:", error);
+      toast.error("An unexpected error occurred. Please try again.");
     }
   };
 
@@ -132,3 +142,4 @@ export function SignInForm() {
     </Card>
   );
 }
+

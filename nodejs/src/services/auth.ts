@@ -11,7 +11,7 @@ import { ResendService } from "./resend";
 export class AuthService {
   static async signIn({ email, password }: SignInType): Promise<UserType> {
     const user = await prisma.user.findUnique({
-      where: { email, isVerified: true },
+      where: { email },
     });
 
     if (!user) {
