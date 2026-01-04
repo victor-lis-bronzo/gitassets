@@ -1,9 +1,6 @@
-// @ts-ignore
-// or 
-// @ts-nocheck
 "use client";
 
-import React, { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Box, ArrowRight } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -14,7 +11,9 @@ import { VerifyCodeForm } from "./verify-code-form";
 type tabsType = "signin" | "signup" | "verify-code";
 
 export default function AuthLayout() {
-  const [emailForVerification, setEmailForVerification] = useState<string | null>(null);
+  const [emailForVerification, setEmailForVerification] = useState<
+    string | null
+  >(null);
   const [activeTab, setActiveTab] = useState<tabsType>("signin");
 
   const handleVerificationRequired = ({ email }: { email: string }) => {
@@ -24,7 +23,7 @@ export default function AuthLayout() {
 
   const handleToggleTab = (tab: tabsType) => {
     setActiveTab(tab);
-  }
+  };
 
   useEffect(() => {
     if (activeTab !== "verify-code") {
@@ -57,14 +56,18 @@ export default function AuthLayout() {
       </div>
 
       <div className="w-full max-w-md px-4 animate-in zoom-in-95 duration-500">
+        {/* @ts-ignore */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+          {/* @ts-ignore */}
           <TabsList className="grid w-full grid-cols-2 bg-[#0F1629] border border-gray-800 p-1 mb-6">
+            {/* @ts-ignore */}
             <TabsTrigger
               value="signin"
               className="data-[state=active]:bg-gray-800 data-[state=active]:text-white text-gray-400"
             >
               Sign In
             </TabsTrigger>
+            {/* @ts-ignore */}
             <TabsTrigger
               value="signup"
               className="data-[state=active]:bg-gray-800 data-[state=active]:text-white text-gray-400"
@@ -73,21 +76,27 @@ export default function AuthLayout() {
             </TabsTrigger>
           </TabsList>
 
+          {/* @ts-ignore */}
           <TabsContent value="signin">
             <SignInForm onVerificationRequired={handleVerificationRequired} />
           </TabsContent>
 
+          {/* @ts-ignore */}
           <TabsContent value="signup">
             <SignUpForm />
           </TabsContent>
 
           {emailForVerification && (
-            <TabsContent value="verify-code">
-              <VerifyCodeForm
-                email={emailForVerification}
-                handleToggleTab={handleToggleTab}
-              />
-            </TabsContent>
+            <>
+              {/* @ts-ignore */}
+              <TabsContent value="verify-code">
+                {/* @ts-ignore */}
+                <VerifyCodeForm
+                  email={emailForVerification}
+                  handleToggleTab={handleToggleTab}
+                />
+              </TabsContent>
+            </>
           )}
         </Tabs>
         <div className="mt-8 text-center">

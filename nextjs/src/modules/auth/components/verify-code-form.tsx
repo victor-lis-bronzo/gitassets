@@ -4,7 +4,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
-import { signIn } from "next-auth/react";
 
 import {
   Card,
@@ -62,6 +61,7 @@ export function VerifyCodeForm({ email, handleToggleTab }: VerifyCodeFormProps) 
           error?.response?.data?.message ||
             "An error occurred while verifying your account. Please try again."
         );
+        toast.info("Please sign in again to resend the verification code.");
       },
     });
   };
@@ -114,6 +114,18 @@ export function VerifyCodeForm({ email, handleToggleTab }: VerifyCodeFormProps) 
               "Verify Code"
             )}
           </Button>
+          {/* @ts-ignore */}
+          <Label className="text-gray-400 text-sm">
+            Didn't receive the code?{" "}
+            <button
+              type="button"
+              className="text-blue-500 hover:underline"
+              onClick={() => handleToggleTab("signin")}
+            >
+              Sign in again
+            </button>{" "}
+            to resend.
+          </Label>
         </form>
       </CardContent>
     </Card>
