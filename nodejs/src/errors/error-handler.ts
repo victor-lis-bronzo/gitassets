@@ -1,6 +1,7 @@
 import { FastifyInstance } from "fastify";
 import { ZodError } from "zod";
 import { NotFoundError } from "./not-found";
+import { InvalidCodeError } from "./invalid-code"; // Import InvalidCodeError
 import {
   hasZodFastifySchemaValidationErrors,
   isResponseSerializationError,
@@ -58,6 +59,17 @@ export const errorHandler: FastifyErrorHandler = (error, request, reply) => {
 
   if (error instanceof InsufficientCreditsError) {
     return reply.status(402).send({
+      message: error.message,
+      details: {
+        method: request.method,
+        url: request.url,
+      },
+    });
+  }
+
+  // Handle InvalidCodeError specifically
+  if (error instanceof InvalidCodeError) {
+    return reply.status(400).send({
       message: error.message,
       details: {
         method: request.method,

@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { NotFoundError } from "@/errors/not-found";
-import { NotAuthorizedError } from "@/errors/not-authorized";
+import { InvalidCodeError } from "@/errors/invalid-code"; // Import the new error
 import { ResendService } from "./resend";
 import { AuthCodeSchema, AuthCodeType } from "@schemas/auth-code/base";
 import { AuthCodeTypeType } from "@schemas/auth-code/auth-code-type";
@@ -54,7 +54,7 @@ export class AuthCodeService {
     });
 
     if (!authCode) {
-      throw new NotAuthorizedError("Invalid or expired code");
+      throw new InvalidCodeError(); // Throw InvalidCodeError
     }
 
     return {
