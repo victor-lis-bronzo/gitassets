@@ -5,10 +5,8 @@ import {
   VerifyAccountSchema,
 } from "@schemas/auth/verify-account";
 import { AuthCodeService } from "@/services/auth-code";
-import { UserService } from "@/services/user";
-import { ResendService } from "@/services/resend";
-import { prisma } from "@/lib/prisma";
-import { NotFoundError } from "@/errors/not-found";
+import { AuthService, UserService } from "@/services";
+import { SignInResponseSchema } from "@schemas/auth/sign-in";
 
 export async function verifyAccount(app: FastifyTypedInstance) {
   app.withTypeProvider<ZodTypeProvider>().post(
@@ -19,46 +17,33 @@ export async function verifyAccount(app: FastifyTypedInstance) {
         tags: ["Auth"],
         body: VerifyAccountSchema,
         response: {
-          200: VerifyAccountResponseSchema,
+          200: SignInResponseSchema,
+          400: VerifyAccountResponseSchema,
         },
       },
     },
     async (request, reply) => {
       const { email, code } = request.body;
 
-      // Validate the code
-      const { isValid } = await AuthCodeService.compareCodes({
+      const { isValid, user } = await AuthCodeService.validateExistingCode({
         email,
         code,
-        type: "ACCOUNT_VALIDATION",
       });
 
-      if (!isValid) {
+      if (!isValid || !user) {
         return reply.status(400).send({
-            message: "Invalid or expired verification code.",
+          message: "Invalid verification code.",
         });
       }
 
-      // Find user to get ID and Name
-      const user = await prisma.user.findUnique({
-        where: { email },
-      });
+      await UserService.verifyUser({ email });
+      const token = AuthService.generateToken(user);
 
-      if (!user) {
-        throw new NotFoundError("User not found");
-      }
+      const { password: _, ...userWithoutPassword } = user;
 
-      // Verify user
-      await UserService.verifyUser(user.id);
-
-      // Send welcome email
-      await ResendService.sendWelcomeEmail({
-        to: email,
-        name: user.name || "User",
-      });
-
-      return reply.status(200).send({
-        message: "Account verified successfully.",
+      reply.header("Authorization", `Bearer ${token}`).send({
+        token,
+        user: userWithoutPassword,
       });
     }
   );

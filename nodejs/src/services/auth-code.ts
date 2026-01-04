@@ -5,7 +5,8 @@ import { ResendService } from "./resend";
 import { AuthCodeSchema, AuthCodeType } from "@schemas/auth-code/base";
 import { AuthCodeTypeType } from "@schemas/auth-code/auth-code-type";
 import { VerifyAuthCodeType } from "@schemas/auth-code/verify";
-import { UserIdType } from "@schemas/user";
+import { UserIdType, UserType } from "@schemas/user";
+import { UserService } from "./user";
 
 export class AuthCodeService {
   static async create(
@@ -32,50 +33,33 @@ export class AuthCodeService {
     return AuthCodeSchema.parse(authCode);
   }
 
-  static async compareCodes({
+  static async validateExistingCode({
     code,
     email,
-    type,
-  }: VerifyAuthCodeType): Promise<{ isValid: boolean }> {
-    const user = await prisma.user.findUnique({ where: { email } });
-    if (!user) throw new NotFoundError("User not found");
-
+  }: {
+    code: AuthCodeType["code"];
+    email: UserType["email"];
+  }): Promise<{ isValid: boolean; user?: UserType }> {
     const authCode = await prisma.authCode.findFirst({
       where: {
-        userId: user.id,
-        type,
-        expiresAt: {
-          gt: new Date(),
+        code,
+        user: {
+          email,
         },
+        expiresAt: { gt: new Date() },
       },
-      orderBy: {
-        createdAt: "desc",
+      include: {
+        user: true,
       },
     });
 
     if (!authCode) {
       throw new NotAuthorizedError("Invalid or expired code");
     }
-
-    // await prisma.authCode.delete({ where: { id: authCode.id } });
 
     return {
-      isValid: authCode.code === code,
+      isValid: true,
+      user: authCode.user,
     };
-  }
-
-  static async validateExistingCode(code: AuthCodeType["code"]) {
-    const authCode = await prisma.authCode.findFirst({ 
-      where: { 
-        code,
-        expiresAt: { gt: new Date() }
-      }
-    });
-
-    if (!authCode) {
-      throw new NotAuthorizedError("Invalid or expired code");
-    }
-
-    return AuthCodeSchema.parse(authCode);
   }
 }

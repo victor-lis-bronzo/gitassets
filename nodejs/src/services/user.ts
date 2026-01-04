@@ -2,7 +2,7 @@ import { prisma } from "@/lib/prisma";
 import bcrypt from "bcrypt";
 import { NotFoundError } from "@/errors/not-found";
 import { SignUpType } from "@schemas/auth/sign-up";
-import { UserIdType, UserWithoutPasswordType } from "@schemas/user";
+import { UserIdType, UserType, UserWithoutPasswordType } from "@schemas/user";
 import { NotAuthorizedError } from "@/errors/not-authorized";
 import { InsufficientCreditsError } from "@/errors/insufficient-credits";
 
@@ -88,9 +88,27 @@ export class UserService {
     return userWithoutPassword;
   }
 
-  static async verifyUser(id: UserIdType): Promise<UserWithoutPasswordType> {
+  static async verifyUser({
+    id,
+    email,
+  }: {
+    id?: UserIdType;
+    email?: UserType["email"];
+  }): Promise<UserWithoutPasswordType> {
+    const userExists = await prisma.user.findFirst({
+      where: {
+        OR: [{ id }, { email }],
+      },
+    });
+
+    if (!userExists) {
+      throw new NotFoundError("User not found");
+    }
+
     const user = await prisma.user.update({
-      where: { id },
+      where: {
+        id: userExists.id,
+      },
       data: {
         isVerified: true,
       },
