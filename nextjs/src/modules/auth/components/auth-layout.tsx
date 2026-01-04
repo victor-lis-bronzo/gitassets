@@ -1,15 +1,22 @@
-// @ts-nocheck
-// or
-// @ts-ignore
 "use client";
 
+import React from "react"; // Added React import for useState
 import Link from "next/link";
 import { Box, ArrowRight } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SignInForm } from "./sign-in-form";
 import { SignUpForm } from "./sign-up-form";
+import { VerifyCodeForm } from "./verify-code-form"; // New import
 
 export default function AuthLayout() {
+  const [emailForVerification, setEmailForVerification] = React.useState<string | null>(null);
+  const [activeTab, setActiveTab] = React.useState("signin");
+
+  const handleVerificationRequired = (email: string) => {
+    setEmailForVerification(email);
+    setActiveTab("verify-code");
+  };
+
   return (
     <div className="min-h-screen bg-[#0B1121] text-gray-100 font-sans selection:bg-blue-500/30 flex flex-col items-center justify-center relative overflow-hidden">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[120px] -z-10 pointer-events-none" />
@@ -32,7 +39,7 @@ export default function AuthLayout() {
       </div>
 
       <div className="w-full max-w-md px-4 animate-in zoom-in-95 duration-500">
-        <Tabs defaultValue="signin" className="w-full">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="grid w-full grid-cols-2 bg-[#0F1629] border border-gray-800 p-1 mb-6">
             <TabsTrigger
               value="signin"
@@ -49,12 +56,18 @@ export default function AuthLayout() {
           </TabsList>
 
           <TabsContent value="signin">
-            <SignInForm />
+            <SignInForm onVerificationRequired={handleVerificationRequired} />
           </TabsContent>
 
           <TabsContent value="signup">
             <SignUpForm />
           </TabsContent>
+
+          {emailForVerification && (
+            <TabsContent value="verify-code">
+              <VerifyCodeForm email={emailForVerification} />
+            </TabsContent>
+          )}
         </Tabs>
 
         <div className="mt-8 text-center">
