@@ -30,7 +30,11 @@ const signInSchema = z.object({
 
 type SignInFormValues = z.infer<typeof signInSchema>;
 
-export function SignInForm({ onVerificationRequired }: { onVerificationRequired: (email: string) => void }) {
+export function SignInForm({
+  onVerificationRequired,
+}: {
+  onVerificationRequired: ({ email }: { email: string }) => void;
+}) {
   const router = useRouter();
 
   const {
@@ -48,10 +52,13 @@ export function SignInForm({ onVerificationRequired }: { onVerificationRequired:
         email: data.email,
         password: data.password,
       });
-  
+
       if (result?.error) {
         if (result.error === "requiresVerification") {
-          console.log("requiresVerification: A verification code has been sent to your email.");
+          console.log(
+            "requiresVerification: A verification code has been sent to your email."
+          );
+          onVerificationRequired({ email: data.email });
           toast.info("A verification code has been sent to your email.");
         } else {
           toast.error("Invalid credentials. Please try again.");
@@ -142,4 +149,3 @@ export function SignInForm({ onVerificationRequired }: { onVerificationRequired:
     </Card>
   );
 }
-

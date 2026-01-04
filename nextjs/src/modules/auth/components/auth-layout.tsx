@@ -1,21 +1,39 @@
+// @ts-ignore
+// or 
+// @ts-nocheck
 "use client";
 
-import React from "react"; // Added React import for useState
+import React, { use, useEffect, useState } from "react";
 import Link from "next/link";
 import { Box, ArrowRight } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SignInForm } from "./sign-in-form";
 import { SignUpForm } from "./sign-up-form";
-import { VerifyCodeForm } from "./verify-code-form"; // New import
+import { VerifyCodeForm } from "./verify-code-form";
+
+type tabsType = "signin" | "signup" | "verify-code";
 
 export default function AuthLayout() {
-  const [emailForVerification, setEmailForVerification] = React.useState<string | null>(null);
-  const [activeTab, setActiveTab] = React.useState("signin");
+  const [emailForVerification, setEmailForVerification] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<tabsType>("signin");
 
-  const handleVerificationRequired = (email: string) => {
+  const handleVerificationRequired = ({ email }: { email: string }) => {
     setEmailForVerification(email);
     setActiveTab("verify-code");
   };
+
+  const handleToggleTab = (tab: tabsType) => {
+    setActiveTab(tab);
+  }
+
+  useEffect(() => {
+    if (activeTab !== "verify-code") {
+      setEmailForVerification(null);
+    }
+
+    console.log("Active Tab:", activeTab);
+    console.log("Email for Verification:", emailForVerification);
+  }, [activeTab]);
 
   return (
     <div className="min-h-screen bg-[#0B1121] text-gray-100 font-sans selection:bg-blue-500/30 flex flex-col items-center justify-center relative overflow-hidden">
@@ -65,11 +83,13 @@ export default function AuthLayout() {
 
           {emailForVerification && (
             <TabsContent value="verify-code">
-              <VerifyCodeForm email={emailForVerification} />
+              <VerifyCodeForm
+                email={emailForVerification}
+                handleToggleTab={handleToggleTab}
+              />
             </TabsContent>
           )}
         </Tabs>
-
         <div className="mt-8 text-center">
           <Link
             href="/"

@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/input-otp";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { useVerifyAccount } from "@/hooks/api/auth/use-verify-account";
 
 const verifyCodeSchema = z.object({
   code: z.string().min(6, {
@@ -31,9 +32,10 @@ type VerifyCodeFormValues = z.infer<typeof verifyCodeSchema>;
 
 interface VerifyCodeFormProps {
   email: string;
+  handleToggleTab: (tab: "signin" | "signup" | "verify-code") => void;
 }
 
-export function VerifyCodeForm({ email }: VerifyCodeFormProps) {
+export function VerifyCodeForm({ email, handleToggleTab }: VerifyCodeFormProps) {
   const router = useRouter();
 
   const {
@@ -47,38 +49,31 @@ export function VerifyCodeForm({ email }: VerifyCodeFormProps) {
     },
   });
 
-    const handleVerifyCode = async (data: VerifyCodeFormValues) => {
-      try {
-        const result = await signIn("credentials", {
-          redirect: false,
-          email,
-          code: data.code,
-          callbackUrl: "/",
-        });
+  const { mutate: verifyAccount } = useVerifyAccount()
 
-        if (result?.error) {
-          toast.error("Invalid code. Please try again.");
-        } else if (result?.ok) {
-          toast.success("Account verified successfully!");
-          router.push("/");
-        }
-      } catch (error) {
-        console.error(
-          "An unexpected error occurred during code verification:",
-          error
+  const handleVerifyCode = async ({ code }: VerifyCodeFormValues) => {
+    verifyAccount({ email, code }, {
+      onSuccess: async () => {
+        toast.success("Your account has been successfully verified!");
+        handleToggleTab("signin");
+      },
+      onError: (error: any) => {
+        toast.error(
+          error?.response?.data?.message ||
+            "An error occurred while verifying your account. Please try again."
         );
-        toast.error("An unexpected error occurred. Please try again.");
-      }
-    };
+      },
+    });
+  };
 
   return (
     <Card className="bg-[#0F1629]/80 border-gray-800 backdrop-blur-xl shadow-2xl">
-      <CardHeader>
+      <CardHeader className="mx-auto w-full">
         <CardTitle className="text-xl text-white">
           Verify your account
         </CardTitle>
-        <CardDescription className="text-gray-400">
-          Enter the 6-digit code sent to {email}.
+        <CardDescription className="text-gray-400 text-sm">
+          Enter the code sent to {email}.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">

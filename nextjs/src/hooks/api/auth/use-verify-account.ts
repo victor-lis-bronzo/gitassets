@@ -14,7 +14,7 @@ const verifyAccount = async (data: VerifyAccountData) => {
   return response.data;
 };
 
-export const useVerifyAccountMutation = () => {
+export const useVerifyAccount = () => {
   return useMutation({
     mutationFn: verifyAccount,
   });
