@@ -30,7 +30,11 @@ const signInSchema = z.object({
 
 type SignInFormValues = z.infer<typeof signInSchema>;
 
-export function SignInForm() {
+export function SignInForm({
+  onVerificationRequired,
+}: {
+  onVerificationRequired: ({ email }: { email: string }) => void;
+}) {
   const router = useRouter();
 
   const {
@@ -42,17 +46,30 @@ export function SignInForm() {
   });
 
   const handleSignIn = async (data: SignInFormValues) => {
-    const result = await signIn("credentials", {
-      redirect: false,
-      email: data.email,
-      password: data.password,
-    });
+    try {
+      const result = await signIn("credentials", {
+        redirect: false,
+        email: data.email,
+        password: data.password,
+      });
 
-    if (result?.error) {
-      toast.error("Invalid credentials. Please try again.");
-    } else if (result?.ok) {
-      toast.success("Signed in successfully!");
-      router.push("/");
+      if (result?.error) {
+        if (result.error === "requiresVerification") {
+          console.log(
+            "requiresVerification: A verification code has been sent to your email."
+          );
+          onVerificationRequired({ email: data.email });
+          toast.info("A verification code has been sent to your email.");
+        } else {
+          toast.error("Invalid credentials. Please try again.");
+        }
+      } else if (result?.ok) {
+        toast.success("Signed in successfully!");
+        router.push("/");
+      }
+    } catch (error) {
+      console.error("An unexpected error occurred during sign-in:", error);
+      toast.error("An unexpected error occurred. Please try again.");
     }
   };
 

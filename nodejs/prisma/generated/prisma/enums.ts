@@ -9,6 +9,15 @@
 * 🟢 You can import this file directly.
 */
 
+export const AuthCodeType = {
+  PASSWORD_RECOVERY: 'PASSWORD_RECOVERY',
+  ACCOUNT_VALIDATION: 'ACCOUNT_VALIDATION',
+  LOGIN: 'LOGIN'
+} as const
+
+export type AuthCodeType = (typeof AuthCodeType)[keyof typeof AuthCodeType]
+
+
 export const CardVisibility = {
   PRIVATE: 'PRIVATE',
   PUBLIC: 'PUBLIC'

@@ -1,0 +1,5 @@
+enum AuthCodeType {
+  PASSWORD_RECOVERY
+  ACCOUNT_VALIDATION
+  LOGIN
+}

@@ -384,6 +384,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 
 export const ModelName = {
+  AuthCode: 'AuthCode',
   CardTemplate: 'CardTemplate',
   CreditPackage: 'CreditPackage',
   Payment: 'Payment',
@@ -404,10 +405,84 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "cardTemplate" | "creditPackage" | "payment" | "userCard" | "user"
+    modelProps: "authCode" | "cardTemplate" | "creditPackage" | "payment" | "userCard" | "user"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
+    AuthCode: {
+      payload: Prisma.$AuthCodePayload<ExtArgs>
+      fields: Prisma.AuthCodeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AuthCodeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthCodePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AuthCodeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthCodePayload>
+        }
+        findFirst: {
+          args: Prisma.AuthCodeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthCodePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AuthCodeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthCodePayload>
+        }
+        findMany: {
+          args: Prisma.AuthCodeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthCodePayload>[]
+        }
+        create: {
+          args: Prisma.AuthCodeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthCodePayload>
+        }
+        createMany: {
+          args: Prisma.AuthCodeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AuthCodeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthCodePayload>[]
+        }
+        delete: {
+          args: Prisma.AuthCodeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthCodePayload>
+        }
+        update: {
+          args: Prisma.AuthCodeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthCodePayload>
+        }
+        deleteMany: {
+          args: Prisma.AuthCodeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AuthCodeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AuthCodeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthCodePayload>[]
+        }
+        upsert: {
+          args: Prisma.AuthCodeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthCodePayload>
+        }
+        aggregate: {
+          args: Prisma.AuthCodeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAuthCode>
+        }
+        groupBy: {
+          args: Prisma.AuthCodeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AuthCodeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AuthCodeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AuthCodeCountAggregateOutputType> | number
+        }
+      }
+    }
     CardTemplate: {
       payload: Prisma.$CardTemplatePayload<ExtArgs>
       fields: Prisma.CardTemplateFieldRefs
@@ -817,6 +892,18 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
+export const AuthCodeScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  userId: 'userId',
+  type: 'type',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type AuthCodeScalarFieldEnum = (typeof AuthCodeScalarFieldEnum)[keyof typeof AuthCodeScalarFieldEnum]
+
+
 export const CardTemplateScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -878,7 +965,8 @@ export const UserScalarFieldEnum = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   credits: 'credits',
-  role: 'role'
+  role: 'role',
+  isVerified: 'isVerified'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -890,6 +978,14 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const JsonNullValueInput = {
@@ -907,14 +1003,6 @@ export const QueryMode = {
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
-export const NullsOrder = {
-  first: 'first',
-  last: 'last'
-} as const
-
-export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
-
-
 export const JsonNullValueFilter = {
   DbNull: DbNull,
   JsonNull: JsonNull,
@@ -922,6 +1010,14 @@ export const JsonNullValueFilter = {
 } as const
 
 export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
 
@@ -945,16 +1041,16 @@ export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMod
 
 
 /**
- * Reference to a field of type 'CardVisibility'
+ * Reference to a field of type 'AuthCodeType'
  */
-export type EnumCardVisibilityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CardVisibility'>
+export type EnumAuthCodeTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AuthCodeType'>
     
 
 
 /**
- * Reference to a field of type 'CardVisibility[]'
+ * Reference to a field of type 'AuthCodeType[]'
  */
-export type ListEnumCardVisibilityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CardVisibility[]'>
+export type ListEnumAuthCodeTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AuthCodeType[]'>
     
 
 
@@ -969,6 +1065,34 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
+ * Reference to a field of type 'CardVisibility'
+ */
+export type EnumCardVisibilityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CardVisibility'>
+    
+
+
+/**
+ * Reference to a field of type 'CardVisibility[]'
+ */
+export type ListEnumCardVisibilityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CardVisibility[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -1015,20 +1139,6 @@ export type ListEnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
- * Reference to a field of type 'Json'
- */
-export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-/**
- * Reference to a field of type 'QueryMode'
- */
-export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
-    
-
-
-/**
  * Reference to a field of type 'UserRole'
  */
 export type EnumUserRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserRole'>
@@ -1039,6 +1149,13 @@ export type EnumUserRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
  * Reference to a field of type 'UserRole[]'
  */
 export type ListEnumUserRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserRole[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 /**
@@ -1136,6 +1253,7 @@ export type PrismaClientOptions = ({
   comments?: runtime.SqlCommenterPlugin[]
 }
 export type GlobalOmitConfig = {
+  authCode?: Prisma.AuthCodeOmit
   cardTemplate?: Prisma.CardTemplateOmit
   creditPackage?: Prisma.CreditPackageOmit
   payment?: Prisma.PaymentOmit

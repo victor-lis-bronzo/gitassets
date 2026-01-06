@@ -1,1 +1,1 @@
-export * from './functions/isJson'
+export * from './functions/is-json'

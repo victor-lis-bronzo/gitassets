@@ -4,7 +4,13 @@ import { AuthService } from "@/services/auth";
 import { FastifyTypedInstance } from "@/@types/fastify";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
-import { SignInResponseSchema, SignInSchema } from "@schemas/auth/sign-in";
+import {
+  SignInRequiresVerificationResponseSchema,
+  SignInResponseSchema,
+  SignInSchema,
+} from "@schemas/auth/sign-in";
+import { AuthCodeService } from "@/services/auth-code";
+import { ResendService } from "@/services/resend";
 
 export function signIn(app: FastifyTypedInstance) {
   app.withTypeProvider<ZodTypeProvider>().post(
@@ -16,6 +22,7 @@ export function signIn(app: FastifyTypedInstance) {
         body: SignInSchema,
         response: {
           200: SignInResponseSchema,
+          403: SignInRequiresVerificationResponseSchema,
         },
       },
     },
@@ -26,6 +33,23 @@ export function signIn(app: FastifyTypedInstance) {
         email,
         password,
       });
+
+      if (!user.isVerified) {
+        const code = await AuthCodeService.create(
+          user.id,
+          "ACCOUNT_VALIDATION"
+        );
+
+        const emailSent = await ResendService.sendVerificationEmail({
+          to: user.email,
+          name: user.name || user.email.split("@")[0],
+          code: code.code,
+        });
+
+        return reply.status(403).send({
+          requiresVerification: true,
+        });
+      }
 
       const token = AuthService.generateToken(user);
 

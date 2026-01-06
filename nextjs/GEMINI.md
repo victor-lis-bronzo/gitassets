@@ -83,3 +83,16 @@ The main page can be modified by editing `src/app/page.tsx`. The page will auto-
 - **Data Fetching**: API calls are abstracted into custom hooks in `src/hooks/api` using TanStack Query for caching and state management. Direct `useEffect` for data fetching is discouraged.
 - **Styling**: Utility-first CSS with Tailwind CSS. `cn()` utility is used for conditional class merging.
 - **Path Aliases**: The alias `@/*` maps to `src/*`, and `@packages/*` maps to external/monorepo packages (e.g., shared Zod schemas).
+- **SOLID**: The project adheres to SOLID principles, ensuring maintainable and scalable code.
+
+
+## SOLID Principles
+- **S — Single Responsibility Principle:** Uma classe ou componente deve ter apenas um motivo para mudar.
+
+- **O — Open/Closed Principle:** Entidades de software devem estar abertas para extensão, mas fechadas para modificação.
+
+- **L — Liskov Substitution Principle:** Objetos de uma superclasse devem ser substituíveis por objetos de suas subclasses sem quebrar a aplicação.
+
+- **I — Interface Segregation Principle:** Prefira várias interfaces específicas a uma única interface geral. Um cliente não deve ser forçado a depender de interfaces que não utiliza.
+
+- **D — Dependency Inversion Principle:** Módulos de alto nível não devem depender de módulos de baixo nível. Ambos devem depender de abstrações.

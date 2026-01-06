@@ -5,6 +5,8 @@ import { env } from "@/config/env";
 import { InvalidCredentials } from "@/errors/invalid-credentials";
 import { SignInType } from "@schemas/auth/sign-in";
 import { UserType, UserWithoutPasswordType } from "@schemas/user";
+import { AuthCodeService } from "./auth-code";
+import { ResendService } from "./resend";
 
 export class AuthService {
   static async signIn({ email, password }: SignInType): Promise<UserType> {
@@ -17,7 +19,6 @@ export class AuthService {
     }
 
     const isPasswordCorrect = await bcrypt.compare(password, user.password);
-
     if (!isPasswordCorrect) {
       throw new InvalidCredentials();
     }

@@ -1,0 +1,12 @@
+model AuthCode {
+  id        String   @id @default(cuid())
+  code      String
+  
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  type      AuthCodeType
+  
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}

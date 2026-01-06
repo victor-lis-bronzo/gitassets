@@ -11,6 +11,7 @@ export const UserSchema = z.object({
   createdAt: z.date(),
   updatedAt: z.date(),
   role: userRole,
+  isVerified: z.boolean(),
 });
 
 export type UserType = z.infer<typeof UserSchema>;
