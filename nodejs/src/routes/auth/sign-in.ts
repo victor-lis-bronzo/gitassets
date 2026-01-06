@@ -9,6 +9,8 @@ import {
   SignInResponseSchema,
   SignInSchema,
 } from "@schemas/auth/sign-in";
+import { AuthCodeService } from "@/services/auth-code";
+import { ResendService } from "@/services/resend";
 
 export function signIn(app: FastifyTypedInstance) {
   app.withTypeProvider<ZodTypeProvider>().post(
@@ -32,7 +34,18 @@ export function signIn(app: FastifyTypedInstance) {
         password,
       });
 
-      if (user.isVerified === false) {
+      if (!user.isVerified) {
+        const code = await AuthCodeService.create(
+          user.id,
+          "ACCOUNT_VALIDATION"
+        );
+
+        const emailSent = await ResendService.sendVerificationEmail({
+          to: user.email,
+          name: user.name || user.email.split("@")[0],
+          code: code.code,
+        });
+
         return reply.status(403).send({
           requiresVerification: true,
         });

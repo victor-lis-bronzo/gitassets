@@ -19,20 +19,8 @@ export class AuthService {
     }
 
     const isPasswordCorrect = await bcrypt.compare(password, user.password);
-
     if (!isPasswordCorrect) {
       throw new InvalidCredentials();
-    }
-
-    if (!user.isVerified) {
-      const code = await AuthCodeService.create(user.id, "ACCOUNT_VALIDATION");
-      const emailSent = await ResendService.sendVerificationEmail({
-        to: user.email,
-        name: user.name || user.email.split("@")[0],
-        code: code.code,
-      });
-
-      return user;
     }
 
     return user;
