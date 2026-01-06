@@ -8,11 +8,11 @@ import { verifyUserType } from "@/middlewares/verify-user-type";
 
 export async function UserCardRoutes(app: FastifyTypedInstance) {
   app.register(getUserCard);
+  app.register(getUserCards);
   app.register(createUserCard);
   app.register(updateUserCard);
   app.register((app) => {
     app.addHook("preHandler", verifyUserType(["ADMIN"]));
-    app.register(getUserCards);
     app.register(deleteUserCard);
   });
 }
