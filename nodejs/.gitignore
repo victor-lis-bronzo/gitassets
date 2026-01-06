@@ -2,3 +2,4 @@ node_modules
 prisma/generated
 generated
 **/generated
+pnpm-lock.yaml

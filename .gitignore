@@ -65,3 +65,5 @@ log.txt
 *.swo
 *.dump
 nginx/domains.env
+
+pnpm-lock.yaml
