@@ -13,8 +13,8 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { CardTemplateForm } from "./card-template-form";
-import { useCreateCardTemplate } from "@/hooks/react-query/card-template/use-create-card-template";
-import { useUpdateCardTemplate } from "@/hooks/react-query/card-template/use-update-card-template";
+import { useCreateCardTemplate } from "@/hooks/react-query/card-template/use-create";
+import { useUpdateCardTemplate } from "@/hooks/react-query/card-template/use-update";
 import {
   CardTemplateType,
   CreateCardTemplateType,
