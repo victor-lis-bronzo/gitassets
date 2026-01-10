@@ -14,7 +14,7 @@ interface ProfileUserInfoProps {
 export function ProfileUserInfo({ user }: ProfileUserInfoProps) {
   return (
     <Card className="md:col-span-1 bg-gray-900 border-gray-800 text-white">
-      <CardHeader className="flex flex-col items-center">
+      <CardHeader className="flex flex-col items-center my-auto">
         {/* @ts-ignore */}
         <Avatar className="h-24 w-24 mb-4 border-2 border-gray-700">
           {/* @ts-ignore */}
