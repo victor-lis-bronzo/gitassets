@@ -18,6 +18,10 @@ import {
 } from "@/components/ui/input-otp";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { UpdateProfileType } from "@schemas/user";
+import { useUpdateProfile } from "@/hooks/react-query/user/use-update-profile";
+import { toast } from "sonner";
+import { signOut } from "next-auth/react";
 
 const verifyCodeSchema = z.object({
   code: z.string().min(6, {
@@ -29,12 +33,14 @@ type VerifyCodeFormValues = z.infer<typeof verifyCodeSchema>;
 
 interface ProfileCodeVerificationProps {
   email?: string;
+  userUpdated: UpdateProfileType;
   onCancel?: () => void;
 }
 
 export function ProfileCodeVerification({
   email,
   onCancel,
+  userUpdated,
 }: ProfileCodeVerificationProps) {
   const {
     handleSubmit,
@@ -47,9 +53,20 @@ export function ProfileCodeVerification({
     },
   });
 
+  const { mutate: updateProfile } = useUpdateProfile();
+
   const handleVerifyCode = async ({ code }: VerifyCodeFormValues) => {
-    console.log({ code });
-    // TODO: Implement profile verification logic
+    updateProfile({ ...userUpdated, code }, {
+      onSuccess: () => {
+        toast.success("Profile updated successfully!");
+        signOut({ callbackUrl: "/login" });
+      },
+      onError: (error: any) => {
+        const errorMessage =
+          error.response?.data?.message || "An unexpected error occurred.";
+        toast.error(errorMessage);
+      }
+    });
   };
 
   return (

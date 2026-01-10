@@ -16,6 +16,7 @@ import { UpdateProfileSchema, UpdateProfileType } from "@schemas/user";
 import { useForm } from "react-hook-form";
 import { useState } from "react";
 import { LockIcon, SaveIcon, UnlockIcon } from "lucide-react";
+import { useSendUpdateCode } from "@/hooks/react-query/user/use-send-update-code";
 
 interface ProfileAccountDetailsProps {
   user: UpdateProfileType;
@@ -28,6 +29,8 @@ export function ProfileAccountDetails({
 }: ProfileAccountDetailsProps) {
   const [isLocked, setIsLocked] = useState<boolean>(true);
 
+  const { mutate: sendUpdateCode } = useSendUpdateCode();
+
   const form = useForm<UpdateProfileType>({
     resolver: zodResolver(UpdateProfileSchema as any),
     defaultValues: {
@@ -39,6 +42,7 @@ export function ProfileAccountDetails({
 
   async function onSubmit(data: UpdateProfileType) {
     handleFormSubmit?.(data);
+    sendUpdateCode();
   }
 
   return (
