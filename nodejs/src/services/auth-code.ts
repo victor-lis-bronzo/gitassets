@@ -36,13 +36,16 @@ export class AuthCodeService {
   static async validateExistingCode({
     code,
     email,
+    type,
   }: {
     code: AuthCodeType["code"];
     email: UserType["email"];
+    type: AuthCodeTypeType;
   }): Promise<{ isValid: boolean; user?: UserType }> {
     const authCode = await prisma.authCode.findFirst({
       where: {
         code,
+        type,
         user: {
           email,
         },

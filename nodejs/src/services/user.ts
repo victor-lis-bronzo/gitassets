@@ -2,7 +2,12 @@ import { prisma } from "@/lib/prisma";
 import bcrypt from "bcrypt";
 import { NotFoundError } from "@/errors/not-found";
 import { SignUpType } from "@schemas/auth/sign-up";
-import { UserIdType, UserType, UserWithoutPasswordType } from "@schemas/user";
+import {
+  UserIdType,
+  UserType,
+  UserWithoutPasswordType,
+  UpdateProfileType,
+} from "@schemas/user";
 import { NotAuthorizedError } from "@/errors/not-authorized";
 import { InsufficientCreditsError } from "@/errors/insufficient-credits";
 
@@ -27,6 +32,46 @@ export class UserService {
         name: data.name,
         password: hashedPassword,
       },
+    });
+
+    const { password, ...userWithoutPassword } = user;
+
+    return userWithoutPassword;
+  }
+
+  static async update({
+    id,
+    data,
+  }: {
+    id: UserIdType;
+    data: UpdateProfileType;
+  }): Promise<UserWithoutPasswordType> {
+    const updateData: any = {
+      name: data.name,
+      email: data.email,
+    };
+
+    if (data.password && data.password.length > 0) {
+      const saltRounds = 10;
+      updateData.password = await bcrypt.hash(data.password, saltRounds);
+    }
+
+    if (data.email) {
+      const userWithSameEmail = await prisma.user.findFirst({
+        where: {
+          email: data.email,
+          id: { not: id },
+        },
+      });
+
+      if (userWithSameEmail) {
+        throw new NotAuthorizedError("User with same e-mail already exists.");
+      }
+    }
+
+    const user = await prisma.user.update({
+      where: { id },
+      data: updateData,
     });
 
     const { password, ...userWithoutPassword } = user;

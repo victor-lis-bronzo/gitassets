@@ -28,6 +28,7 @@ export async function verifyAccount(app: FastifyTypedInstance) {
       const { isValid, user } = await AuthCodeService.validateExistingCode({
         email,
         code,
+        type: "ACCOUNT_VALIDATION",
       });
 
       if (!isValid || !user) {
