@@ -1,7 +1,7 @@
 import { UpdateProfileType } from "@schemas/user";
 import { useState } from "react";
 import { ProfileAccountDetails } from "./profile-account-details";
-import ProfileCodeVerification from "./profile-code-verification";
+import { ProfileCodeVerification } from "./profile-code-verification";
 
 interface ProfileFormHandlerProps {
   user: UpdateProfileType;
@@ -26,7 +26,7 @@ export function ProfileFormHandler({ user }: ProfileFormHandlerProps) {
           handleFormSubmit={handleFormSubmit}
         />
       ) : (
-        <ProfileCodeVerification />
+        <ProfileCodeVerification email={user.email} />
       )}
     </>
   );
