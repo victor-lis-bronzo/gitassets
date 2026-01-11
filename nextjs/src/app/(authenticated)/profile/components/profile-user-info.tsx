@@ -6,9 +6,10 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { UserWithoutPasswordType } from "@schemas/user";
 
 interface ProfileUserInfoProps {
-  user: any;
+  user: UserWithoutPasswordType;
 }
 
 export function ProfileUserInfo({ user }: ProfileUserInfoProps) {

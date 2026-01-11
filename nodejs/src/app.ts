@@ -2,7 +2,6 @@ import { env } from "@/config/env";
 
 import cors from "@fastify/cors";
 import fastify from "fastify";
-import { fastifyWebsocket } from "@fastify/websocket";
 import fastifySwagger from "@fastify/swagger";
 import fastifySwaggerUI from "@fastify/swagger-ui";
 

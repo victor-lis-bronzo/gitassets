@@ -26,7 +26,7 @@ export function ProfileFormHandler({ user }: ProfileFormHandlerProps) {
           handleFormSubmit={handleFormSubmit}
         />
       ) : (
-        <ProfileCodeVerification email={user.email} />
+        <ProfileCodeVerification email={user.email} userUpdated={userSubmitted!} onCancel={() => setStep("Form")} />
       )}
     </>
   );

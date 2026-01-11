@@ -1,5 +1,4 @@
 import { FastifyTypedInstance } from "@/@types/fastify";
-import { authenticate } from "@/middlewares/authenticate";
 import { AuthCodeService } from "@/services/auth-code";
 import { UserService } from "@/services/user";
 import { UpdateProfileSchema, ProfileResponseSchema } from "@schemas/user";

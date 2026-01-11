@@ -21,7 +21,7 @@ import { Label } from "@/components/ui/label";
 import { UpdateProfileType } from "@schemas/user";
 import { useUpdateProfile } from "@/hooks/react-query/user/use-update-profile";
 import { toast } from "sonner";
-import { signOut } from "next-auth/react";
+import { useSession } from "next-auth/react";
 
 const verifyCodeSchema = z.object({
   code: z.string().min(6, {
@@ -54,12 +54,13 @@ export function ProfileCodeVerification({
   });
 
   const { mutate: updateProfile } = useUpdateProfile();
+  const { update: updateSession } = useSession();
 
   const handleVerifyCode = async ({ code }: VerifyCodeFormValues) => {
     updateProfile({ ...userUpdated, code }, {
       onSuccess: () => {
         toast.success("Profile updated successfully!");
-        signOut({ callbackUrl: "/login" });
+        updateSession();
       },
       onError: (error: any) => {
         const errorMessage =
