@@ -10,9 +10,9 @@
 */
 
 export const AuthCodeType = {
-  PASSWORD_RECOVERY: 'PASSWORD_RECOVERY',
   ACCOUNT_VALIDATION: 'ACCOUNT_VALIDATION',
-  LOGIN: 'LOGIN'
+  LOGIN: 'LOGIN',
+  PROFILE_UPDATE: 'PROFILE_UPDATE'
 } as const
 
 export type AuthCodeType = (typeof AuthCodeType)[keyof typeof AuthCodeType]

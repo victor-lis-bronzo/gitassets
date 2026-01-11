@@ -6,7 +6,7 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import useGetAllCardTemplates from "@/hooks/react-query/card-template/get-all";
+import useGetAllCardTemplates from "@/hooks/react-query/card-template/use-get-all";
 import { FeaturedAssets } from "./featured-assets";
 import { FeaturedAssetsHeader } from "./featured-assets-header";
 import { PriceFilters } from "./price-filters";

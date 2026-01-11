@@ -3,8 +3,8 @@
 // @ts-ignore
 "use client";
 
-import useGetAllCardTemplates from "@/hooks/react-query/card-template/get-all";
-import { useDeleteCardTemplate } from "@/hooks/react-query/card-template/use-delete-card-template";
+import useGetAllCardTemplates from "@/hooks/react-query/card-template/use-get-all";
+import { useDeleteCardTemplate } from "@/hooks/react-query/card-template/use-delete";
 import {
   Table,
   TableBody,

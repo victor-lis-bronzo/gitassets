@@ -47,6 +47,13 @@ export function Header() {
           >
             Credits
           </Button>
+          {/* <Button
+            variant="ghost"
+            className="text-gray-300 hover:text-white hover:bg-gray-800/50"
+            onClick={() => router.push('/profile')}
+          >
+            Profile
+          </Button> */}
         </nav>
 
         <div className="flex items-center gap-3">

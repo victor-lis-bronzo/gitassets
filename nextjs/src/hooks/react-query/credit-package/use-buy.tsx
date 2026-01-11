@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import api from "@/config/api/client";
 import { toast } from "sonner";
-import { signOut } from "next-auth/react";
+import { useSession } from "next-auth/react";
 
 type BuyCreditPackageResponse = {
   message: string;
@@ -17,12 +17,13 @@ async function buyCreditPackage(id: string) {
 }
 
 export function useBuyCreditPackage() {
+  const { update: updateSession } = useSession();
   return useMutation({
     mutationFn: buyCreditPackage,
     onSuccess: async (data: BuyCreditPackageResponse) => {
       window.location.href = data.payment_url;
       setTimeout(() => {
-        signOut({ callbackUrl: "/login" });
+        updateSession();
       }, 2000);
     },
     onError: () => {

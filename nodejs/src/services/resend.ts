@@ -103,4 +103,40 @@ export class ResendService {
 
     console.log("Email de verificação enviado com sucesso! ID:", data.data?.id);
   }
+
+  static async sendProfileUpdateEmail({
+    to,
+    name,
+    code,
+  }: Pick<ResendEmailParams, "to"> & {
+    name: string;
+    code: string;
+  }): Promise<void> {
+    let html = await getHtmlFile({
+      filePath: "src/templates/emails/profile-update-code.html",
+    });
+    html = html.replaceAll("{{name}}", name);
+    html = html.replaceAll("{{code}}", code);
+    html = html.replaceAll("{{year}}", new Date().getFullYear().toString());
+
+    const data = await resend.emails.send({
+      from: env.RESEND_EMAIL_FROM,
+      to: [to],
+      subject: "Update your GitCards profile",
+      html,
+    });
+
+    if (data.error) {
+      console.error(
+        "Erro ao enviar email de atualização de perfil pelo Resend:",
+        data.error
+      );
+      throw new Error("Falha no envio de email de atualização de perfil");
+    }
+
+    console.log(
+      "Email de atualização de perfil enviado com sucesso! ID:",
+      data.data?.id
+    );
+  }
 }

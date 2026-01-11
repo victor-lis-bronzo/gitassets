@@ -11,7 +11,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import useAcquireCardTemplate from "@/hooks/react-query/card-template/acquire";
+import useAcquireCardTemplate from "@/hooks/react-query/card-template/use-acquire";
 
 type FeaturedAssetsProps = {
   assets: CardTemplateWithUserType[];
