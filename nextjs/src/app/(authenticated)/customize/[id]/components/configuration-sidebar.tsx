@@ -35,7 +35,7 @@ export function ConfigurationSidebar({ card, handleCopyCode }: ConfigurationSide
   );
 
   const schemaShape = dataAsArray.reduce((acc, field) => {
-    acc[field.key] = z.string();
+    acc[field.key] = z.any();
     return acc;
   }, {} as Record<string, any>);
 
