@@ -97,7 +97,10 @@ export class ResendService {
     });
 
     if (data.error) {
-      console.error("Erro ao enviar email de verificação pelo Resend:", data.error);
+      console.error(
+        "Erro ao enviar email de verificação pelo Resend:",
+        data.error
+      );
       throw new Error("Falha no envio de email de verificação");
     }
 
@@ -136,6 +139,39 @@ export class ResendService {
 
     console.log(
       "Email de atualização de perfil enviado com sucesso! ID:",
+      data.data?.id
+    );
+  }
+
+  static async sendLoginCode({
+    to,
+    name,
+    code,
+  }: Pick<ResendEmailParams, "to"> & {
+    name: string;
+    code: string;
+  }): Promise<void> {
+    let html = await getHtmlFile({
+      filePath: "src/templates/emails/sign-in-code.html",
+    });
+    html = html.replaceAll("{{name}}", name);
+    html = html.replaceAll("{{code}}", code);
+    html = html.replaceAll("{{year}}", new Date().getFullYear().toString());
+    const data = await resend.emails.send({
+      from: env.RESEND_EMAIL_FROM,
+      to: [to],
+      subject: "Your GitCards login code",
+      html,
+    });
+    if (data.error) {
+      console.error(
+        "Erro ao enviar email de código de login pelo Resend:",
+        data.error
+      );
+      throw new Error("Falha no envio de email de código de login");
+    }
+    console.log(
+      "Email de código de login enviado com sucesso! ID:",
       data.data?.id
     );
   }

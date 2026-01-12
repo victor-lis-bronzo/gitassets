@@ -93,6 +93,16 @@ export class UserService {
     return userWithoutPassword;
   }
 
+  static async getUserByEmail(
+    email: UserType["email"]
+  ): Promise<UserWithoutPasswordType["id"] | null> {
+    const user = await prisma.user.findUnique({
+      where: { email },
+    });
+
+    return user ? user.id : null;
+  }
+
   static async addCredits(
     id: UserIdType,
     amount: number
