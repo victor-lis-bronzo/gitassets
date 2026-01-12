@@ -25,7 +25,7 @@ export async function sendUpdateCode(app: FastifyTypedInstance) {
 
       await ResendService.sendProfileUpdateEmail({
         to: user.email,
-        name: user.name,
+        name: user.name!,
         code,
       });
 
