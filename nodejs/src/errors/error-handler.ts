@@ -37,7 +37,7 @@ export const errorHandler: FastifyErrorHandler = (error, request, reply) => {
 
   if (isResponseSerializationError(error)) {
     return reply.status(500).send({
-      error: "Internal Server Error",
+      error: "Unknown error, try again please!",
       message: "Response doesn't match the schema",
       details: {
         issues: error.validation,
@@ -90,7 +90,7 @@ export const errorHandler: FastifyErrorHandler = (error, request, reply) => {
 
   console.log("Unhandled error:", error);
   return reply.status(500).send({
-    message: "Internal Server Error",
+    message: "Unknown error, try again please!",
     details: {
       // issues: error,
       method: request.method,

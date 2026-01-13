@@ -1,25 +1,26 @@
 import { prisma } from "@/lib/prisma";
-import { NotFoundError } from "@/errors/not-found";
-import { InvalidCodeError } from "@/errors/invalid-code"; // Import the new error
+import { BadRequest } from "@/errors/bad-request";
+import { InvalidCodeError } from "@/errors/invalid-code";
 import { ResendService } from "./resend";
-import { AuthCodeSchema, AuthCodeType } from "@schemas/auth-code/base";
-import { AuthCodeTypeType } from "@schemas/auth-code/auth-code-type";
-import { VerifyAuthCodeType } from "@schemas/auth-code/verify";
-import { UserIdType, UserType } from "@schemas/user";
+import { AuthCodeType } from "@schemas/auth-code/base";
+import { UserType } from "@schemas/user/base";
 import { UserService } from "./user";
 
 export class AuthCodeService {
-  static async create(
-    userId: UserIdType,
-    type: AuthCodeTypeType
-  ): Promise<AuthCodeType> {
+  static async create({
+    userId,
+    type,
+  }: {
+    userId: UserType["id"];
+    type: AuthCodeType["type"];
+  }): Promise<AuthCodeType> {
     const code = Math.floor(100000 + Math.random() * 900000).toString();
     const expiresAt = new Date(Date.now() + 15 * 60 * 1000); // 15 minutes
 
     // Invalidate previous codes of the same type for this user
-    // await prisma.authCode.deleteMany({
-    //   where: { userId, type },
-    // });
+    await prisma.authCode.deleteMany({
+      where: { userId, type },
+    });
 
     const authCode = await prisma.authCode.create({
       data: {
@@ -30,7 +31,7 @@ export class AuthCodeService {
       },
     });
 
-    return AuthCodeSchema.parse(authCode);
+    return authCode;
   }
 
   static async validateExistingCode({
@@ -40,7 +41,7 @@ export class AuthCodeService {
   }: {
     code: AuthCodeType["code"];
     email: UserType["email"];
-    type: AuthCodeTypeType;
+    type: AuthCodeType["type"];
   }): Promise<{ isValid: boolean; user?: UserType }> {
     const authCode = await prisma.authCode.findFirst({
       where: {
@@ -57,7 +58,7 @@ export class AuthCodeService {
     });
 
     if (!authCode) {
-      throw new InvalidCodeError(); // Throw InvalidCodeError
+      throw new InvalidCodeError();
     }
 
     return {

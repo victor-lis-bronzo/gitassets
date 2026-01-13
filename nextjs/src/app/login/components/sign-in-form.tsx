@@ -22,6 +22,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { ForgotPasswordDialog } from "./forgot-password-dialog";
 
 const signInSchema = z.object({
   email: z.string().email({ message: "Invalid email address." }),
@@ -110,12 +111,7 @@ export function SignInForm({
               <Label htmlFor="password-signin" className="text-gray-300">
                 Password
               </Label>
-              <Link
-                href="#"
-                className="text-xs text-blue-400 hover:text-blue-300 transition-colors"
-              >
-                Forgot password?
-              </Link>
+              <ForgotPasswordDialog />
             </div>
             <div className="relative">
               <Lock className="absolute left-3 top-3 h-4 w-4 text-gray-500" />
