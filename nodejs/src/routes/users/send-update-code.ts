@@ -21,7 +21,7 @@ export async function sendUpdateCode(app: FastifyTypedInstance) {
     async (request, reply) => {
       const user = request.user!;
 
-      const { code } = await AuthCodeService.create(user.id, "PROFILE_UPDATE");
+      const { code } = await AuthCodeService.create({userId: user.id, type: "PROFILE_UPDATE"});
 
       await ResendService.sendProfileUpdateEmail({
         to: user.email,

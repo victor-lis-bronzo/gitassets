@@ -1,5 +1,6 @@
 import { FastifyTypedInstance } from "@/@types/fastify";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
+import { z } from "zod";
 import { UserService } from "@/services";
 import { SendLoginCodeSchema } from "@schemas/auth/send-login-code";
 import { BadRequest, BadRequestSchema } from "@/errors/bad-request";
@@ -15,7 +16,7 @@ export async function sendLoginCode(app: FastifyTypedInstance) {
         tags: ["Auth"],
         body: SendLoginCodeSchema,
         response: {
-          204: { description: "Login code sent" },
+          204: z.null().describe("Login code sent"),
           400: BadRequestSchema,
         },
       },
