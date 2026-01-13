@@ -29,16 +29,25 @@ export function signIn(app: FastifyTypedInstance) {
     async (request, reply) => {
       const { email, password } = request.body;
 
-      const user = await AuthService.signIn({
-        email,
-        password,
-      });
+      let user = null;
+      try {
+        user = await AuthService.signIn({ email, password });
+      } catch (error) {
+        user = await AuthService.signInWithCode({
+          email,
+          code: password,
+        });
+      }
+
+      if (!user) {
+        throw new InvalidCredentials();
+      }
 
       if (!user.isVerified) {
-        const code = await AuthCodeService.create(
-          user.id,
-          "ACCOUNT_VALIDATION"
-        );
+        const code = await AuthCodeService.create({
+          userId: user.id,
+          type: "ACCOUNT_VALIDATION",
+        });
 
         const emailSent = await ResendService.sendVerificationEmail({
           to: user.email,
