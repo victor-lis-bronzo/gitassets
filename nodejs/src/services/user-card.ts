@@ -81,15 +81,29 @@ export class UserCardService {
       throw new NotFoundError("Card template not found");
     }
 
-    const templateFieldKeys = isJson(template.fields || "{}")
-      ? Object.keys(JSON.parse(template.fields || "{}"))
-      : [];
+    let templateFieldsObj: Record<string, any> = {};
+    if (template.fields) {
+      if (typeof template.fields === "string") {
+        try {
+          const parsed = JSON.parse(template.fields);
+          if (parsed && typeof parsed === "object") {
+            templateFieldsObj = parsed;
+          }
+        } catch {
+          templateFieldsObj = {};
+        }
+      } else if (typeof template.fields === "object") {
+         templateFieldsObj = template.fields as Record<string, any>;
+      }
+    }
+    
+    const templateFieldKeys = Object.keys(templateFieldsObj);
 
     const userCards = await prisma.userCard.findMany({
       where: { templateId: templateId.id },
     });
 
-    userCards.forEach((userCard) => {
+    for (const userCard of userCards) {
       let userCardData: Record<string, any> = {};
 
       try {
@@ -122,19 +136,17 @@ export class UserCardService {
       }
 
       if (updated) {
-        prisma.userCard
-          .update({
+        try {
+          await prisma.userCard.update({
             where: { id: userCard.id },
             data: { data: userCardData },
-          })
-          .then((data) => {
-            console.log(`User card data updated`, data);
-          })
-          .catch((error) => {
-            console.error(`Error updating user card data`, error);
           });
+          console.log(`User card ${userCard.id} data updated`);
+        } catch (error) {
+          console.error(`Error updating user card ${userCard.id} data`, error);
+        }
       }
-    });
+    }
   }
 
   static async findManyByTemplateId(

@@ -1,10 +1,8 @@
-// @ts-nocheck
-// or
-// @ts-ignore
 "use client";
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 import {
   CreateCardTemplateSchema,
   CreateCardTemplateType,
@@ -41,10 +39,31 @@ export function CardTemplateForm({
   isLoading,
 }: CardTemplateFormProps) {
   const form = useForm<CreateCardTemplateType>({
-    resolver: zodResolver(CreateCardTemplateSchema as any),
+    resolver: zodResolver(
+      CreateCardTemplateSchema.extend({
+        fields: z.string().refine(
+          (val) => {
+            if (!val) return true;
+            try {
+              JSON.parse(val);
+              return true;
+            } catch {
+              return false;
+            }
+          },
+          {
+            message: "Invalid JSON format",
+          }
+        ),
+      }) as any
+    ),
     defaultValues: defaultValues
       ? {
           ...defaultValues,
+          fields:
+            typeof defaultValues.fields === "object"
+              ? JSON.stringify(defaultValues.fields, null, 2)
+              : defaultValues.fields,
         }
       : {
           name: "",
@@ -66,9 +85,22 @@ export function CardTemplateForm({
     return () => subscription.unsubscribe();
   }, [form]);
 
+  const handleSubmit = (data: CreateCardTemplateType) => {
+    let fields = data.fields;
+    if (typeof fields === "string" && fields) {
+      try {
+        fields = JSON.parse(fields);
+      } catch {
+        // Should not happen due to validation
+        fields = {};
+      }
+    }
+    onSubmit({ ...data, fields });
+  };
+
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+      <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
         <FormField
           control={form.control}
           name="name"
@@ -94,9 +126,12 @@ export function CardTemplateForm({
                     <SelectValue placeholder="Select visibility" />
                   </SelectTrigger>
                 </FormControl>
+                {/* @ts-ignore */}
                 <SelectContent>
+                  {/* @ts-ignore */}
                   <SelectItem value="PUBLIC">Public</SelectItem>
-                  <SelectItem value="PRIVATE">Private</SelectItem>
+                  {/* @ts-ignore */}
+                  <SelectItem value=  "PRIVATE">Private</SelectItem>
                 </SelectContent>
               </Select>
               <FormMessage />
@@ -154,11 +189,6 @@ export function CardTemplateForm({
                 <Textarea
                   placeholder='[{"key": "name", "label": "Name", "type": "text"}]'
                   {...field}
-                  value={
-                    typeof field.value === "object"
-                      ? JSON.stringify(field.value)
-                      : field.value
-                  }
                   className="min-h-[150px]"
                 />
               </FormControl>

@@ -118,6 +118,10 @@ export class CardTemplateService {
       },
     });
 
+    await UserCardService.updateUserCardsDataByTemplateFields({
+      templateId: { id },
+    });
+
     return CardTemplateSchema.parse(cardTemplate);
   }
 
