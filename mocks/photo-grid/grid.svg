@@ -1,0 +1,82 @@
+<svg width="630" height="310" viewBox="0 0 630 310" xmlns="http://www.w3.org/2000/svg" font-family="monospace">
+  <defs>
+    <rect id="placeholder" width="150" height="150" fill="#2d333b" />
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800');
+      .caption-bg { fill: #0d1117; opacity: 0.8; }
+      .tech-text { font-family: 'Inter', monospace; font-size: 12px; fill: #e6edf3; letter-spacing: 1px; }
+    </style>
+  </defs>
+
+  <a href="{{LINK_1}}">
+    <g transform="translate(0, 0)">
+      <use href="#placeholder" />
+      <image href="{{IMAGEM_1}}" width="150" height="150" preserveAspectRatio="xMidYMid slice"/>
+      <rect x="0" y="120" width="150" height="30" class="caption-bg" />
+      <text x="10" y="140" text-anchor="start" class="tech-text">{{TEXTO_1}}</text>
+    </g>
+  </a>
+
+  <a href="{{LINK_2}}">
+    <g transform="translate(160, 0)">
+      <use href="#placeholder" />
+      <image href="{{IMAGEM_2}}" width="150" height="150" preserveAspectRatio="xMidYMid slice"/>
+      <rect x="0" y="120" width="150" height="30" class="caption-bg" />
+      <text x="10" y="140" text-anchor="start" class="tech-text">{{TEXTO_2}}</text>
+    </g>
+  </a>
+
+  <a href="{{LINK_3}}">
+    <g transform="translate(320, 0)">
+      <use href="#placeholder" />
+      <image href="{{IMAGEM_3}}" width="150" height="150" preserveAspectRatio="xMidYMid slice"/>
+      <rect x="0" y="120" width="150" height="30" class="caption-bg" />
+      <text x="10" y="140" text-anchor="start" class="tech-text">{{TEXTO_3}}</text>
+    </g>
+  </a>
+
+  <a href="{{LINK_4}}">
+    <g transform="translate(480, 0)">
+      <use href="#placeholder" />
+      <image href="{{IMAGEM_4}}" width="150" height="150" preserveAspectRatio="xMidYMid slice"/>
+      <rect x="0" y="120" width="150" height="30" class="caption-bg" />
+      <text x="10" y="140" text-anchor="start" class="tech-text">{{TEXTO_4}}</text>
+    </g>
+  </a>
+
+  <a href="{{LINK_5}}">
+    <g transform="translate(0, 160)">
+      <use href="#placeholder" />
+      <image href="{{IMAGEM_5}}" width="150" height="150" preserveAspectRatio="xMidYMid slice"/>
+      <rect x="0" y="120" width="150" height="30" class="caption-bg" />
+      <text x="10" y="140" text-anchor="start" class="tech-text">{{TEXTO_5}}</text>
+    </g>
+  </a>
+
+  <a href="{{LINK_6}}">
+    <g transform="translate(160, 160)">
+      <use href="#placeholder" />
+      <image href="{{IMAGEM_6}}" width="150" height="150" preserveAspectRatio="xMidYMid slice"/>
+      <rect x="0" y="120" width="150" height="30" class="caption-bg" />
+      <text x="10" y="140" text-anchor="start" class="tech-text">{{TEXTO_6}}</text>
+    </g>
+  </a>
+
+  <a href="{{LINK_7}}">
+    <g transform="translate(320, 160)">
+      <use href="#placeholder" />
+      <image href="{{IMAGEM_7}}" width="150" height="150" preserveAspectRatio="xMidYMid slice"/>
+      <rect x="0" y="120" width="150" height="30" class="caption-bg" />
+      <text x="10" y="140" text-anchor="start" class="tech-text">{{TEXTO_7}}</text>
+    </g>
+  </a>
+
+  <a href="{{LINK_8}}">
+    <g transform="translate(480, 160)">
+      <use href="#placeholder" />
+      <image href="{{IMAGEM_8}}" width="150" height="150" preserveAspectRatio="xMidYMid slice"/>
+      <rect x="0" y="120" width="150" height="30" class="caption-bg" />
+      <text x="10" y="140" text-anchor="start" class="tech-text">{{TEXTO_8}}</text>
+    </g>
+  </a>
+</svg>
