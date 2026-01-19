@@ -15,7 +15,6 @@ import {
 import { UserIdType } from "@schemas/user";
 import z from "zod";
 import { CardTemplateType } from "@schemas/card-template";
-import { isJson } from "@/utils";
 
 export class UserCardService {
   static async create(
