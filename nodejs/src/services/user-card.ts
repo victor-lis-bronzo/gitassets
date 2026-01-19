@@ -81,23 +81,29 @@ export class UserCardService {
       throw new NotFoundError("Card template not found");
     }
 
-    let templateFieldsObj: Record<string, any> = {};
+    let templateFieldKeys: string[] = [];
+
     if (template.fields) {
+      let parsedFields: any = template.fields;
+      
       if (typeof template.fields === "string") {
         try {
-          const parsed = JSON.parse(template.fields);
-          if (parsed && typeof parsed === "object") {
-            templateFieldsObj = parsed;
-          }
+          parsedFields = JSON.parse(template.fields);
         } catch {
-          templateFieldsObj = {};
+          parsedFields = null;
         }
-      } else if (typeof template.fields === "object") {
-         templateFieldsObj = template.fields as Record<string, any>;
+      }
+
+      if (parsedFields) {
+        if (Array.isArray(parsedFields)) {
+           // If it's an array, we expect objects with a "key" property
+           templateFieldKeys = parsedFields.map((f: any) => f.key).filter(Boolean);
+        } else if (typeof parsedFields === "object") {
+           // If it's an object, we use the keys
+           templateFieldKeys = Object.keys(parsedFields);
+        }
       }
     }
-    
-    const templateFieldKeys = Object.keys(templateFieldsObj);
 
     const userCards = await prisma.userCard.findMany({
       where: { templateId: templateId.id },
