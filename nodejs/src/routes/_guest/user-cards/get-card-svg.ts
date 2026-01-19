@@ -3,10 +3,11 @@ import { ZodTypeProvider } from "fastify-type-provider-zod";
 import { FastifyRequest } from "fastify";
 import { z } from "zod";
 import { UserCardService } from "@/services/user-card";
+import { isImageUrl, fetchImageBase64 } from "@/utils/functions/image-helpers";
 
-// Define schema for route parameters
+
 const GetCardSvgParamsSchema = z.object({
-  id: z.string().cuid(), // This is the userCardId
+  id: z.string().cuid(),
 });
 
 type GetCardSvgParamsType = z.infer<typeof GetCardSvgParamsSchema>;
@@ -30,11 +31,21 @@ export async function getCardSvgGuest(app: FastifyTypedInstance) {
       let { svgContent, data } = await UserCardService.getGuestCardSvgData(id);
 
       const keys = Object.keys(data);
-      keys.forEach((key) => {
+
+      for (const key of keys) {
         const value = data[key] as string;
         const placeholder = `{{${key}}}`;
-        svgContent = svgContent.replaceAll(placeholder, value);
-      });
+        let replacement = value;
+        if (isImageUrl(value)) {
+          try {
+            const { base64, mime } = await fetchImageBase64(value);
+            replacement = `data:${mime};base64,${base64}`;
+          } catch {
+            // keep original value on error
+          }
+        }
+        svgContent = svgContent.replaceAll(placeholder, replacement);
+      }
 
       reply
         .header(

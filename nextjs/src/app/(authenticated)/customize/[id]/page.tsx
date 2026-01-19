@@ -31,7 +31,9 @@ export default function CustomizePage() {
   }
 
   const handleCopyCode = () => {
-    const apiUrl = `https://gitcards.victorlisbronzo.me/api/card/`;
+    const apiUrl = process.env.NODE_ENV === "development"
+      ? `http://localhost:3000/api/card/`
+      : `https://gitcards.victorlisbronzo.me/api/card/`;
     const randomRefresh = `?v=${Math.random().toString(36).substring(2, 8)}`;
     navigator?.clipboard?.writeText(apiUrl + `${userCard!.id}` + randomRefresh);
     toast.success("Card URL copied to clipboard!");
