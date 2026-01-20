@@ -1,4 +1,4 @@
-![](https://gitcards.api.victorlisbronzo.me/card/cmjhew7bb00032ajvo8q4vzpw?v=1)
+# ![Git Cards Banner](https://gitcards.api.victorlisbronzo.me/card/cmjhew7bb00032ajvo8q4vzpw?v=1)
 
 # GitCards 🚀
 
@@ -46,4 +46,26 @@ Este repositório contém o código fonte completo da plataforma, construído co
 
 ---
 
+## CRUCIAL
+
+```mermaid
+flowchart LR
+    subgraph Root[Project Root]
+        direction TB
+        NextJS[Next.js (Frontend)]
+        NodeJS[Node.js (Backend)]
+        Packages[Packages (Shared Schemas)]
+        Nginx[Nginx (Proxy)]
+    end
+    
+    NextJS -->|API Calls| NodeJS
+    NodeJS -->|Database Access| PostgreSQL[(PostgreSQL)]
+    NodeJS -->|Shared Types| Packages
+    Packages -->|Zod Schemas| NextJS
+    Nginx -->|Reverse Proxy| NextJS & NodeJS
+```
+
+---
+
 Feito com 💜 para a comunidade dev.
+
