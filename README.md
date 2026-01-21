@@ -108,57 +108,44 @@ O GitCards utiliza uma arquitetura robusta baseada em **Typescript End-to-End**.
 sequenceDiagram
     autonumber
     actor User as 👤 Usuário
-    box "Frontend (Next.js Client)" #000000
-        participant UI as Client Component<br/>(Browser)
+    box "Client Side (Browser)" #000000
+        participant UI as 🖥️ UI Component
     end
-    box "Frontend (Next.js Server)" #222222
-        participant Action as ⚡ Server Action<br/>(Server-Side)
-        participant Cache as 💾 Next.js Data Cache
+    box "Server Side (Next.js Runtime)" #222222
+        participant Action as ⚡ Server Action
+        participant Service as 🧠 Service (Importado)
+        participant ORM as 🔌 Prisma Client
     end
-    box "Backend (Node.js/Fastify)" #333333
-        participant API as API Route
-        participant Service as ⚙️ Business Service
-        participant ORM as Prisma ORM
-    end
-    participant DB as PostgreSQL
+    participant DB as 🐘 PostgreSQL
 
-    Note over User, DB: 🚀 Início do Fluxo (Ex: Buscar Dados ou Mutação)
-
-    User->>UI: Interage (Click / Form Submit)
-    UI->>Action: Invoca Server Action<br/>(Chamada RPC criptografada)
+    Note over User, DB: ⚡ Fluxo Otimizado (Zero HTTP Interno)
+    
+    User->>UI: Interação (Click / Submit)
+    UI->>Action: Invoca Server Action (RPC)
     activate Action
+    
+    Note right of Action: 🔒 Auth Check (Session)<br/>✅ Validação Zod (Input)
+    
+    Action->>Service: await UserCardService.get(id)
+    activate Service
+    
+    Note right of Service: 📦 Execução direta em memória<br/>(Sem serialização HTTP JSON)
 
-    Note right of Action: 🔒 O browser não vê a URL<br/>do Backend Node.js
+    Service->>ORM: prisma.userCard.findUnique()
+    activate ORM
+    ORM->>DB: SQL Query
+    DB-->>ORM: Result Set
+    deactivate ORM
+    
+    Service-->>Action: Retorna Objeto/DTO
+    deactivate Service
+    
+    Note left of Action: 💾 Opcional: Cachear com<br/>unstable_cache() aqui
 
-    Action->>Cache: Verifica Cache (Tags/Time)
-    alt Cache Hit (Dados em cache)
-        Cache-->>Action: Retorna dados cacheados
-    else Cache Miss (Busca fresca)
-        Action->>API: HTTP Fetch (Server-to-Server)
-        activate API
-
-        API->>Service: Chama Service.execute()
-        activate Service
-
-        Service->>ORM: Query (Prisma)
-        activate ORM
-        ORM->>DB: SQL Execution
-        DB-->>ORM: Result Set
-        deactivate ORM
-
-        Service-->>API: Retorna Entidade de Domínio
-        deactivate Service
-
-        API-->>Action: HTTP 200 OK (JSON)
-        deactivate API
-
-        Action->>Cache: Armazena resultado (revalidateTag)
-    end
-
-    Action-->>UI: Retorna Dados Serializados (RSC Payload)
+    Action-->>UI: Retorna Payload Serializado
     deactivate Action
-
-    UI-->>User: Atualiza Interface (Hydration)
+    
+    UI-->>User: Atualiza Interface
 ```
 
 Feito com 💜 para a comunidade dev.
