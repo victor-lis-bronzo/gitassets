@@ -28,6 +28,7 @@ O **GitCards** resolve isso oferecendo uma loja de **Cards SVG Premium**. Não s
 Este repositório contém o código fonte completo da plataforma, construído com tecnologias modernas:
 
 ### Monorepo (TurboRepo)
+
 - **Frontend**: [Next.js](https://nextjs.org/) (App Router)
 - **Backend**: [Node.js](https://nodejs.org/) com [Fastify](https://www.fastify.io/)
 - **Database**: PostgreSQL com [Prisma ORM](https://www.prisma.io/)
@@ -72,19 +73,19 @@ sequenceDiagram
     Hook->>Client: Executa função de fetch
     Client->>Route: HTTP GET /user-cards/:id
     activate Route
-    
+
     Note right of Client: Validação de Auth (JWT)<br/>via Middleware
 
     Route->>Route: Valida Params com Zod
     Route->>Service: Chama UserCardService.findById(id)
     activate Service
-    
+
     Service->>Prisma: prisma.userCard.findUnique()
     activate Prisma
     Prisma->>DB: Query SQL
     DB-->>Prisma: Retorna dados brutos
     deactivate Prisma
-    
+
     Service->>Service: Valida retorno com Zod Schema
     Service-->>Route: Retorna Objeto UserCard
     deactivate Service
@@ -95,11 +96,13 @@ sequenceDiagram
     Client-->>Hook: Resolve Promise com dados
     Hook-->>Page: Atualiza estado (data, isLoading)
     deactivate Hook
-    
+
     Page-->>User: Renderiza o Card SVG na tela
 ```
 
-## Arquitetura Atual
+## 🔄 Arquitetura e Fluxo de Dados
+
+O GitCards utiliza uma arquitetura robusta baseada em **Typescript End-to-End**. O fluxo abaixo ilustra o ciclo de vida de uma requisição (ex: buscar um User Card), demonstrando como o **Frontend (Next.js)** atua como BFF (Backend-for-Frontend) usando Server Actions para se comunicar com o **Backend (Node.js)**.
 
 ```mermaid
 sequenceDiagram
@@ -124,7 +127,7 @@ sequenceDiagram
     User->>UI: Interage (Click / Form Submit)
     UI->>Action: Invoca Server Action<br/>(Chamada RPC criptografada)
     activate Action
-    
+
     Note right of Action: 🔒 O browser não vê a URL<br/>do Backend Node.js
 
     Action->>Cache: Verifica Cache (Tags/Time)
@@ -133,19 +136,19 @@ sequenceDiagram
     else Cache Miss (Busca fresca)
         Action->>API: HTTP Fetch (Server-to-Server)
         activate API
-        
+
         API->>Service: Chama Service.execute()
         activate Service
-        
+
         Service->>ORM: Query (Prisma)
         activate ORM
         ORM->>DB: SQL Execution
         DB-->>ORM: Result Set
         deactivate ORM
-        
+
         Service-->>API: Retorna Entidade de Domínio
         deactivate Service
-        
+
         API-->>Action: HTTP 200 OK (JSON)
         deactivate API
 
@@ -156,7 +159,6 @@ sequenceDiagram
     deactivate Action
 
     UI-->>User: Atualiza Interface (Hydration)
----
+```
 
 Feito com 💜 para a comunidade dev.
-
