@@ -46,7 +46,7 @@ Este repositório contém o código fonte completo da plataforma, construído co
 
 ---
 
-## CRUCIAL
+## Arquitetura Antiga
 
 ```mermaid
 sequenceDiagram
@@ -99,6 +99,63 @@ sequenceDiagram
     Page-->>User: Renderiza o Card SVG na tela
 ```
 
+## Arquitetura Atual
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as 👤 Usuário
+    box "Frontend (Next.js Client)" #000000
+        participant UI as Client Component<br/>(Browser)
+    end
+    box "Frontend (Next.js Server)" #222222
+        participant Action as ⚡ Server Action<br/>(Server-Side)
+        participant Cache as 💾 Next.js Data Cache
+    end
+    box "Backend (Node.js/Fastify)" #333333
+        participant API as API Route
+        participant Service as ⚙️ Business Service
+        participant ORM as Prisma ORM
+    end
+    participant DB as PostgreSQL
+
+    Note over User, DB: 🚀 Início do Fluxo (Ex: Buscar Dados ou Mutação)
+
+    User->>UI: Interage (Click / Form Submit)
+    UI->>Action: Invoca Server Action<br/>(Chamada RPC criptografada)
+    activate Action
+    
+    Note right of Action: 🔒 O browser não vê a URL<br/>do Backend Node.js
+
+    Action->>Cache: Verifica Cache (Tags/Time)
+    alt Cache Hit (Dados em cache)
+        Cache-->>Action: Retorna dados cacheados
+    else Cache Miss (Busca fresca)
+        Action->>API: HTTP Fetch (Server-to-Server)
+        activate API
+        
+        API->>Service: Chama Service.execute()
+        activate Service
+        
+        Service->>ORM: Query (Prisma)
+        activate ORM
+        ORM->>DB: SQL Execution
+        DB-->>ORM: Result Set
+        deactivate ORM
+        
+        Service-->>API: Retorna Entidade de Domínio
+        deactivate Service
+        
+        API-->>Action: HTTP 200 OK (JSON)
+        deactivate API
+
+        Action->>Cache: Armazena resultado (revalidateTag)
+    end
+
+    Action-->>UI: Retorna Dados Serializados (RSC Payload)
+    deactivate Action
+
+    UI-->>User: Atualiza Interface (Hydration)
 ---
 
 Feito com 💜 para a comunidade dev.
