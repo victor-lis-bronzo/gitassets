@@ -1,5 +1,3 @@
-import AuthLayout from "@/app/login/components/auth-layout";
-
 export default function LoginPage() {
-  return <AuthLayout />;
+  return <h1>Login</h1>
 }

@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "GitCards - Marketplace for Developers",
-  description: "Buy and sell reusable visual assets for your GitHub profile.",
+  title: "Git Cards - Marketplace for Developers",
+  description: "Buy reusable visual assets for your GitHub profile.",
 };
 
 export default function RootLayout({
