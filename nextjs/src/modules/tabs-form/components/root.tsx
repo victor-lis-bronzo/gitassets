@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { TabsRootProps } from "../_types/tabs-root";
+import { TabsRootProps } from "../_types/root";
 
 export function Root({ children, className }: TabsRootProps) {
   return (

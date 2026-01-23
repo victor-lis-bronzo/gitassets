@@ -1,11 +1,11 @@
 import { Tabs } from "@/components/ui/tabs";
-import { TabsContainerProps } from "../_types/tabs-container";
 import { cn } from "@/lib/utils";
+import { ContainerProps } from "../_types/container";
 
-export default function Container({ children, className }: TabsContainerProps) {
+export default function Container({ children, className, defaultValue }: ContainerProps) {
   return (
     // @ts-ignore
-    <Tabs defaultValue="account" className={cn("w-[400px] mx-auto", className)}>
+    <Tabs defaultValue={defaultValue} className={cn("w-[400px] mx-auto", className)}>
       {children}
     </Tabs>
   );

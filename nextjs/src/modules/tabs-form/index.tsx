@@ -1,7 +1,3 @@
-import Container from "./components/container";
-import { Root } from "./components/root";
+import { createTabsForm } from "./factory";
 
-export const TabsFormModule = {
-  Root,
-  Container,
-}
+export { createTabsForm };

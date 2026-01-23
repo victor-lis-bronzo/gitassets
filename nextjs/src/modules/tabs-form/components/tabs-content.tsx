@@ -1,20 +1,11 @@
 import { TabsContent } from "@/components/ui/tabs";
-import { TabsContentProps } from "../_types/tabs-content";
+import { ReactNode } from "react";
 
-export default function TabsContentComponent({ tabs }: TabsContentProps) {
+export default function TabsContentComponent({ value, children }: { value: string; children: ReactNode }) {
   return (
     // @ts-ignore
-    <TabsContent>
-      {tabs.map((tab) => {
-        return (
-          <>
-            {/* @ts-ignore */}
-            <TabsContent key={tab.value} value={tab.value}>
-              {tab.children}
-            </TabsContent>
-          </>
-        )
-      })}
+    <TabsContent value={value}>
+      {children}
     </TabsContent>
   );
 }
