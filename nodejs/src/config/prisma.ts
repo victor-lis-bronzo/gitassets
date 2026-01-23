@@ -1,25 +1,20 @@
-import dotenv from "dotenv";
-dotenv.config();
+import "dotenv/config";
+import { Pool } from 'pg'; 
+import { PrismaPg } from '@prisma/adapter-pg';
+import { PrismaClient } from "../../prisma/generated/client"; 
 
-import { PrismaClient } from "../../prisma/generated/prisma/client";
-import { Pool } from "pg";
-import { PrismaPg } from "@prisma/adapter-pg";
+const connectionString = `${process.env.DATABASE_URL}`;
+const pool = new Pool({ connectionString });
 
-const prismaClientSingleton = () => {
-  const connectionString = process.env.DATABASE_URL;
-  const pool = new Pool({ connectionString });
+const adapter = new PrismaPg(pool);
 
-  const adapter = new PrismaPg(pool);
-
-  console.log("Prisma Client initialized with PostgreSQL adapter.");
-  return new PrismaClient({ adapter });
-};
+const prismaClient = new PrismaClient({ adapter });
 
 declare global {
-  var prisma: undefined | ReturnType<typeof prismaClientSingleton>;
+  var prisma: undefined | PrismaClient;
 }
 
-const prisma = globalThis.prisma ?? prismaClientSingleton();
+const prisma = globalThis.prisma ?? prismaClient;
 
 export default prisma;
 
