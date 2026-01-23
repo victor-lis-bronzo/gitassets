@@ -4,7 +4,9 @@ import { Root } from "./components/root";
 import TabsListComponent from "./components/tabs-list";
 import TabsContentComponent from "./components/tabs-content";
 
-export function createTabsForm<T extends string>(tabsConfig: { value: T; label: string }[]) {
+import { TabsFactory } from "./_types/tabs-factory";
+
+export function createTabsForm<T extends string>(tabsConfig: TabsFactory<T>) {
   const TypedContainer = ({ children, defaultValue, className }: { children: React.ReactNode; defaultValue: T; className?: string }) => (
     <Container defaultValue={defaultValue} className={className}>
       {children}

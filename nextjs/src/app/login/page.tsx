@@ -5,9 +5,9 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 
 const TABS_CONFIG = [
-  { value: "account", label: "Conta" },
-  { value: "password", label: "Senha" },
-  { value: "preferences", label: "Preferências" },
+  { value: "account", label: "Conta", isVisible: () => true },
+  { value: "password", label: "Senha", isVisible: () => true },
+  { value: "preferences", label: "Preferências", isVisible: () => true },
 ] as const;
 
 const AuthTabs = createTabsForm(TABS_CONFIG);

@@ -1,5 +1,5 @@
 import { TabsListValue } from "./list";
 
-export type TabsContentProps = {
-  tabs: (TabsListValue["value"] & { children: React.ReactNode })[];
+export type TabsContentProps<T extends string> = {
+  tabs: (TabsListValue<T> & { children: React.ReactNode })[];
 };
