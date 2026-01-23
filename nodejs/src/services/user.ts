@@ -1,6 +1,6 @@
-import prisma from "@/config/prisma";
+import prisma from "@config/prisma";
 import bcrypt from "bcrypt";
-import { NotFoundError } from "@/errors/not-found";
+import { NotFoundError } from "@errors/not-found";
 import { SignUpType } from "@schemas/auth/sign-up";
 import {
   UserIdType,
@@ -8,8 +8,8 @@ import {
   UserWithoutPasswordType,
   UpdateProfileType,
 } from "@schemas/user";
-import { NotAuthorizedError } from "@/errors/not-authorized";
-import { InsufficientCreditsError } from "@/errors/insufficient-credits";
+import { NotAuthorizedError } from "@errors/not-authorized";
+import { InsufficientCreditsError } from "@errors/insufficient-credits";
 
 export class UserService {
   static async create(data: SignUpType): Promise<UserWithoutPasswordType> {

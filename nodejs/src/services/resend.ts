@@ -1,5 +1,5 @@
-import { env } from "@/config/env";
-import { getHtmlFile } from "@/utils/functions/get-html";
+import { env } from "@config/env";
+import { getHtmlFile } from "@utils/functions/get-html";
 import { Resend } from "resend";
 
 const resend = new Resend(env.RESEND_API_KEY);

@@ -1,6 +1,6 @@
-import prisma from "@/config/prisma";
-import { BadRequest } from "@/errors/bad-request";
-import { InvalidCodeError } from "@/errors/invalid-code";
+import prisma from "@config/prisma";
+import { BadRequest } from "@errors/bad-request";
+import { InvalidCodeError } from "@errors/invalid-code";
 import { ResendService } from "./resend";
 import { AuthCodeType } from "@schemas/auth-code/base";
 import { UserType } from "@schemas/user/base";

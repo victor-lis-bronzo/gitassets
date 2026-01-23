@@ -1,6 +1,6 @@
 import { z } from "zod";
-import prisma from "@/config/prisma";
-import { NotFoundError } from "@/errors/not-found";
+import prisma from "@config/prisma";
+import { NotFoundError } from "@errors/not-found";
 import {
   PaymentIdType,
   PaymentSchema,
@@ -76,14 +76,14 @@ export class PaymentService {
 
   static async findMany(): Promise<PaymentType[]> {
     const payments = await prisma.payment.findMany();
-    return z.array(PaymentSchema).parse(payments);
+    return payments.map((payment) => PaymentSchema.parse(payment));
   }
 
   static async findManyByUserId(userId: UserIdType): Promise<PaymentType[]> {
     const payments = await prisma.payment.findMany({
       where: { userId },
     });
-    return z.array(PaymentSchema).parse(payments);
+    return payments.map((payment) => PaymentSchema.parse(payment));
   }
 
   static async update(

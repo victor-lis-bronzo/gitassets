@@ -1,5 +1,5 @@
-import prisma from "@/config/prisma";
-import { NotFoundError } from "@/errors/not-found";
+import prisma from "@config/prisma";
+import { NotFoundError } from "@errors/not-found";
 import {
   UserCardIdType,
   UserCardSchema,
@@ -15,7 +15,7 @@ import {
 import { UserIdType } from "@schemas/user";
 import z from "zod";
 import { CardTemplateType } from "@schemas/card-template";
-import { isJson } from "@/utils";
+import { isJson } from "@utils";
 
 export class UserCardService {
   static async create(
@@ -162,7 +162,7 @@ export class UserCardService {
       where: { templateId },
     });
 
-    return z.array(UserCardSchema).parse(userCards);
+    return userCards.map((userCard) => UserCardSchema.parse(userCard));
   }
 
   static async update(

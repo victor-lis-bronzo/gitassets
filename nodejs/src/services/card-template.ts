@@ -1,7 +1,7 @@
 import { Prisma } from "@prisma/generated/prisma/client";
 import { z } from "zod";
-import prisma from "@/config/prisma";
-import { NotFoundError } from "@/errors/not-found";
+import prisma from "@config/prisma";
+import { NotFoundError } from "@errors/not-found";
 import {
   CardTemplateIdType,
   CardTemplateSchema,
@@ -15,7 +15,7 @@ import { UserIdType } from "@schemas/user";
 import { UserService } from "./user";
 import { UserCardService } from "./user-card";
 import { UserCardType } from "@schemas/user-card";
-import { isJson } from "@/utils";
+import { isJson } from "@utils";
 
 export class CardTemplateService {
   static async create(

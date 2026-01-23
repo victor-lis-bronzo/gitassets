@@ -22,6 +22,11 @@
     "paths": {
       "@/*": ["./src/*"],
       "@services/*": ["../nodejs/src/services/*"],
+      "@config/*": ["../nodejs/src/config/*"],
+      "@errors/*": ["../nodejs/src/errors/*"],
+      "@lib/*": ["../nodejs/src/lib/*"],
+      "@utils": ["../nodejs/src/utils"],
+      "@utils/*": ["../nodejs/src/utils/*"],
       "@schemas/*": ["../packages/schemas/*"]
     }
   },

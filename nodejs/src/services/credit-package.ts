@@ -1,6 +1,6 @@
 import { z } from "zod";
-import prisma from "@/config/prisma";
-import { NotFoundError } from "@/errors/not-found";
+import prisma from "@config/prisma";
+import { NotFoundError } from "@errors/not-found";
 import {
   CreditPackageSchema,
   CreditPackageType,
