@@ -1,6 +1,8 @@
 import { createTabsForm } from "@/modules/tabs-form";
 import { SignInForm } from "./components/sign-in";
 import { SignUpForm } from "./components/sign-up";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 
 const TABS_CONFIG = [
   {
@@ -23,8 +25,16 @@ export default function LoginPage() {
     <div className="flex justify-center items-center min-h-screen bg-primary-foreground">
       <AuthTabs.Root>
         <AuthTabs.Container defaultValue="signup" className="w-125 min-h-72">
+          <AuthTabs.Header className="flex justify-center items-center pb-6">
+            <h1 className="text-2xl font-bold">Acessar a plataforma</h1>
+          </AuthTabs.Header>
           <AuthTabs.List />
           <AuthTabs.Content />
+          <AuthTabs.Footer className="flex justify-center pt-6">
+            <Link href="/" className="flex items-center text-sm text-muted-foreground hover:underline">
+              <ArrowLeft className="mr-2" /> Voltar para Home
+            </Link>
+          </AuthTabs.Footer>
         </AuthTabs.Container>
       </AuthTabs.Root>
     </div>
