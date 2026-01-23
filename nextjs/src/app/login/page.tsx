@@ -1,20 +1,31 @@
 import { createTabsForm } from "@/modules/tabs-form";
 
 const TABS_CONFIG = [
-  { value: "account", label: "Conta", isVisible: () => true, component: () => "Conta" },
-  { value: "password", label: "Senha", isVisible: () => true, component: () => "Senha" },
-  { value: "preferences", label: "Preferências", isVisible: () => true, component: () => "Preferências" },
+  {
+    value: "account",
+    label: "Conta",
+    isVisible: true,
+    component: <h1>Formulário de Conta</h1>,
+  },
+  {
+    value: "password",
+    label: "Senha",
+    isVisible: () => true,
+    component: <h1>Formulário de Senha</h1>
+  },
 ] as const;
 
 const AuthTabs = createTabsForm(TABS_CONFIG);
 
-export default function ExamplePage() {
+export default function LoginPage() {
   return (
-    <AuthTabs.Root>
-      <AuthTabs.Container defaultValue="account" className="w-[500px]">
-        <AuthTabs.List />
-        <AuthTabs.Content />
-      </AuthTabs.Container>
-    </AuthTabs.Root>
+    <div className="flex justify-center items-center min-h-screen bg-primary-foreground">
+      <AuthTabs.Root>
+        <AuthTabs.Container defaultValue="account" className="w-125 min-h-72">
+          <AuthTabs.List />
+          <AuthTabs.Content />
+        </AuthTabs.Container>
+      </AuthTabs.Root>
+    </div>
   );
 }

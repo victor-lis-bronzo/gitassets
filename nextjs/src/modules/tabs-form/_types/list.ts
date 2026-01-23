@@ -1,6 +1,8 @@
-export type TabsListValue<T extends string> = {
+import { ReactNode } from "react";
+
+export type TabsListValue<T extends string = string> = {
   readonly value: T;
   readonly label: string;
-  readonly component?: () => React.ReactNode | React.ReactNode;
-  readonly isVisible?: () => boolean | boolean;
+  readonly component: (() => ReactNode) | ReactNode;
+  readonly isVisible?: boolean | (() => boolean);
 };
