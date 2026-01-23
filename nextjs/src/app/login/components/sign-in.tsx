@@ -13,6 +13,7 @@ import {
   FormMessage,
 } from "@/components/ui/form"
 import { SignInSchema, SignInType } from "@schemas/auth/sign-in"
+import { ArrowRight } from "lucide-react"
 
 export function SignInForm() {
   const form = useForm<SignInType>({
@@ -29,34 +30,63 @@ export function SignInForm() {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="w-full max-w-sm space-y-6">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="w-full space-y-5 py-2">
+
+        {/* Campo de Email */}
         <FormField
           control={form.control}
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              {/* @ts-ignore */}
+              <FormLabel className="text-muted-foreground">Email</FormLabel>
               <FormControl>
-                <Input placeholder="john@example.com" type="email" {...field} />
+                <Input
+                  placeholder="exemplo@gitcards.io"
+                  type="email"
+                  className="h-11 bg-secondary/50 border-transparent focus:border-primary/50 hover:bg-secondary/80 transition-all duration-200"
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
+
+        {/* Campo de Senha com Link de recuperação */}
         <FormField
           control={form.control}
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Password</FormLabel>
+              <div className="flex items-center justify-between">
+                {/* @ts-ignore */}
+                <FormLabel className="text-muted-foreground">Senha</FormLabel>
+                <a href="#" className="text-xs text-primary hover:text-primary/80 hover:underline font-medium transition-colors">
+                  Esqueceu a senha?
+                </a>
+              </div>
               <FormControl>
-                <Input placeholder="********" type="password" {...field} />
+                <Input
+                  placeholder="••••••••"
+                  type="password"
+                  className="h-11 bg-secondary/50 border-transparent focus:border-primary/50 hover:bg-secondary/80 transition-all duration-200"
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
-        <Button type="submit">Submit</Button>
+
+        {/* Botão de Submit com "Glow" e Identidade */}
+        <Button
+          type="submit"
+          className="w-full h-11 mt-4 text-base font-bold shadow-[0_0_10px_rgba(52,223,139,0.2)] hover:shadow-[0_0_20px_rgba(52,223,139,0.4)] transition-all duration-300"
+        >
+          Entrar na Plataforma
+          <ArrowRight className="ml-2 w-4 h-4" />
+        </Button>
       </form>
     </Form>
   )

@@ -10,6 +10,7 @@ const TABS_CONFIG = [
   {
     value: "login",
     label: "Entrar",
+    description: "Já possui uma conta? Entre agora!",
     component: () => <SignInForm />
   }
 ];
