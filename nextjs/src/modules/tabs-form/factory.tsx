@@ -7,6 +7,9 @@ import { SmartList } from "./components/smart-list";
 import { cn } from "@/lib/utils";
 import { SmartContent, SmartContentProps } from "./components/smart-content";
 
+import { Header } from "./components/header";
+import { Footer } from "./components/footer";
+
 export function createTabsForm<T extends string>(tabsConfig: TabsFactory<T>) {
   const TypedContainer = ({ children, defaultValue, className }: { children: React.ReactNode; defaultValue: T; className?: string }) => (
     <Container defaultValue={defaultValue} className={cn("bg-primary-foreground", className)}>
@@ -27,5 +30,7 @@ export function createTabsForm<T extends string>(tabsConfig: TabsFactory<T>) {
     Container: TypedContainer,
     List: TypedList,
     Content: TypedContent,
+    Header: Header,
+    Footer: Footer,
   };
 }
