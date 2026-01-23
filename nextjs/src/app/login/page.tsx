@@ -1,17 +1,18 @@
 import { createTabsForm } from "@/modules/tabs-form";
 import { SignInForm } from "./components/sign-in";
+import { SignUpForm } from "./components/sign-up";
 
 const TABS_CONFIG = [
   {
     value: "signup",
     label: "Criar Conta",
-    component: () => <h1>lucas</h1>
+    component: <SignUpForm />
   },
   {
     value: "login",
     label: "Entrar",
     description: "Já possui uma conta? Entre agora!",
-    component: () => <SignInForm />
+    component: <SignInForm />
   }
 ];
 
