@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitCards - Preços</title>
+    <style>
+        /* --- VARIAVEIS GLOBAIS --- */
+        :root {
+            --bg-color: #1a1a2e; 
+            --accent-color: #34df8b;
+            --text-white: #f0f0f5;
+            --text-gray: #a0a0b0;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(52, 223, 139, 0.2);
+            --transition: all 0.3s ease;
+            --glow: 0 0 25px rgba(52, 223, 139, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* --- HEADER (Padrão) --- */
+        header {
+            padding: 1.5rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(26, 26, 46, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--text-white); }
+        .logo span { color: var(--accent-color); }
+
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a { color: var(--text-gray); font-size: 0.95rem; transition: var(--transition); }
+        .nav-links a:hover { color: var(--accent-color); }
+
+        .btn {
+            display: inline-block;
+            padding: 0.6rem 1.4rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            box-shadow: 0 4px 15px rgba(52, 223, 139, 0.15);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 223, 139, 0.3);
+        }
+
+        /* --- HERO SECTION --- */
+        .pricing-hero {
+            padding-top: 160px;
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .pricing-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .pricing-hero p {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- SWITCHER (Mensal/Anual ou Créditos) --- */
+        .pricing-switcher {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 4rem;
+        }
+
+        .switcher-label {
+            font-size: 0.9rem;
+            color: var(--text-white);
+            font-weight: 600;
+        }
+        
+        .switcher-label.inactive {
+            color: var(--text-gray);
+        }
+
+        /* --- CARDS DE PREÇO --- */
+        .pricing-grid {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            align-items: stretch; /* Garante mesma altura */
+            margin-bottom: 6rem;
+        }
+
+        .price-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 2.5rem;
+            width: 320px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .price-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+        }
+
+        /* Destaque para o card central */
+        .price-card.popular {
+            background: linear-gradient(145deg, rgba(52, 223, 139, 0.05), rgba(26, 26, 46, 0.8));
+            border-color: var(--accent-color);
+            box-shadow: var(--glow);
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        .price-card.popular:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .badge-popular {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-color);
+            color: var(--bg-color);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .plan-name {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-white);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: baseline;
+            gap: 5px;
+        }
+        
+        .plan-price span {
+            font-size: 1rem;
+            color: var(--text-gray);
+            font-weight: 400;
+        }
+
+        .coin-amount {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 1.5rem 0;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .coin-icon {
+            background: rgba(52, 223, 139, 0.2);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .features-list {
+            margin: 2rem 0;
+            flex: 1;
+        }
+
+        .feature-item {
+            margin-bottom: 1rem;
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .check-icon {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .price-btn {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: bold;
+            background: rgba(255,255,255,0.05);
+            color: var(--text-white);
+            border: 1px solid rgba(255,255,255,0.1);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .price-card.popular .price-btn {
+            background: var(--accent-color);
+            color: var(--bg-color);
+            border: none;
+        }
+        
+        .price-btn:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .price-card.popular .price-btn:hover {
+            box-shadow: 0 0 20px rgba(52, 223, 139, 0.4);
+        }
+
+        /* --- TRUST / PAYMENT --- */
+        .trust-section {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .trust-logos {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            opacity: 0.5;
+            margin-top: 1rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--text-gray);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 3rem 0;
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .pricing-hero h1 { font-size: 2.2rem; }
+            .pricing-grid { flex-direction: column; align-items: center; }
+            .price-card { width: 100%; max-width: 350px; }
+            .price-card.popular { transform: none; }
+            .price-card.popular:hover { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Git<span>Cards</span></div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                    <li><a href="how-it-works.html">Como Funciona</a></li>
+                    <li><a href="#" style="color: var(--accent-color);">Preços</a></li>
+                </ul>
+                <a href="#" class="btn btn-primary">Entrar</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- Hero -->
+        <section class="pricing-hero">
+            <h1>Invista na sua Presença Digital</h1>
+            <p>Adquira pacotes de créditos e desbloqueie templates premium para sempre. Sem mensalidades, seus créditos nunca expiram.</p>
+        </section>
+
+        <!-- Pricing Grid -->
+        <section class="pricing-grid">
+            
+            <!-- Basic Tier -->
+            <div class="price-card">
+                <div class="plan-name">Dev Júnior</div>
+                <div class="plan-price">R$ 14,90</div>
+                
+                <div class="coin-amount">
+                    <div class="coin-icon">🪙</div>
+                    50 Créditos
+                </div>
+
+                <ul class="features-list">
+                    <li class="feature-item"><span class="check-icon">✓</span> Compra única</li>
+                    <li class="feature-item"><span class="check-icon">✓</span> Acesso ao Marketplace</li>
+                    <li class="feature-item"><span class="check-icon">✓</span> Cards Básicos (~2 cards)</li>
+                    <li class="feature-item"><span class="check-icon">✓</span> Suporte via Email</li>
+                </ul>
+
+                <button class="price-btn">Comprar Pacote</button>
+            </div>
+
+            <!-- Popular Tier -->
+            <div class="price-card popular">
+                <div class="badge-popular">Mais Vendido</div>
+                <div class="plan-name">Tech Lead</div>
+                <div class="plan-price">R$ 39,90 <span>(Economize 20%)</span></div>
+                
+                <div class="coin-amount">
+                    <div class="coin-icon">🪙</div>
+                    200 Créditos
+                </div>
+
+                <ul class="features-list">
+                    <li class="feature-item"><span class="check-icon">✓</span> Compra única</li>
+                    <li class="feature-item"><span class="check-icon">✓</span> Acesso Total ao Marketplace</li>
+                    <li class="feature-item"><span class="check-icon">✓</span> Cards Premium (~5 cards)</li>
+                    <li class="feature-item"><span class="check-icon">✓</span> Prioridade na renderização</li>
+                    <li class="feature-item"><span class="check-icon">✓</span> Acesso antecipado a novos temas</li>
+                </ul>
+
+                <button class="price-btn">Quero Este!</button>
+            </div>
+
+            <!-- Pro Tier -->
+            <div class="price-card">
+                <div class="plan-name">CTO / Studio</div>
+                <div class="plan-price">R$ 89,90</div>
+                
+                <div class="coin-amount">
+                    <div class="coin-icon">🪙</div>
+                    600 Créditos
+                </div>
+
+                <ul class="features-list">
+                    <li class="feature-item"><span class="check-icon">✓</span> Ideal para múltiplos perfis</li>
+                    <li class="feature-item"><span class="check-icon">✓</span> Acesso a Templates Animados</li>
+                    <li class="feature-item"><span class="check-icon">✓</span> Customização de Cores Hex</li>
+                    <li class="feature-item"><span class="check-icon">✓</span> Suporte Prioritário</li>
+                    <li class="feature-item"><span class="check-icon">✓</span> Remoção de marca d'água</li>
+                </ul>
+
+                <button class="price-btn">Comprar Pacote</button>
+            </div>
+
+        </section>
+
+        <!-- Payment Methods / Trust -->
+        <section class="trust-section">
+            <p style="color: var(--text-gray); margin-bottom: 1rem;">Pagamento seguro processado via:</p>
+            <div class="trust-logos">
+                <span>Mercado Pago</span>
+                <span>PIX</span>
+                <span>Cartão de Crédito</span>
+            </div>
+            <p style="font-size: 0.85rem; margin-top: 2rem; color: #666;">
+                * Os créditos são vinculados à sua conta do GitHub e podem ser usados para adquirir qualquer item do Marketplace. <br>
+                Reembolso garantido em até 7 dias caso não utilize os créditos.
+            </p>
+        </section>
+
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 GitCards. Feito com 💜 e TypeScript.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

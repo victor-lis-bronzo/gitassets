@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitCards - Marketplace</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <nav>
+          <div class="logo">Git<span>Cards</span></div>
+          <ul class="nav-links">
+            <li><a href="../home/index.html">Home</a></li>
+            <li>
+              <a href="marketplace.html" style="color: var(--accent-color)">Marketplace</a>
+            </li>
+            <li><a href="#">Meus Cards</a></li>
+            <li>
+              <div class="user-balance">
+                <span>🪙 240 Créditos</span>
+              </div>
+            </li>
+            <li>
+              <div
+                class="author-avatar"
+                style="width: 32px; height: 32px; background: #555"
+              ></div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="market-header">
+        <h1>Explore Templates</h1>
+        <p style="color: var(--text-gray); margin-bottom: 2rem">
+          Descubra designs incríveis criados pela comunidade para o seu perfil.
+        </p>
+
+        <div class="search-container">
+          <input
+            type="text"
+            class="search-input"
+            placeholder="Buscar por tags, estilos ou autores..."
+          />
+        </div>
+
+        <div class="filters">
+          <button class="filter-btn active">Todos</button>
+          <button class="filter-btn">Populares 🔥</button>
+          <button class="filter-btn">Novos 🆕</button>
+          <button class="filter-btn">Minimalistas</button>
+          <button class="filter-btn">Dark Mode</button>
+          <button class="filter-btn">Animes</button>
+        </div>
+      </section>
+
+      <section class="template-grid">
+        <div class="product-card">
+          <div class="card-preview">
+            <span class="card-tag">Dark</span>
+            <div class="preview-mock mock-cyber"></div>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3 class="card-title">Cyber Stats v2</h3>
+              <div class="card-author">
+                <div class="author-avatar" style="background: purple"></div>
+                <span>por @neon_dev</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="price">⚡ 50</span>
+              <button class="btn btn-primary btn-sm">Comprar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="card-preview">
+            <span class="card-tag">Clean</span>
+            <div class="preview-mock mock-minimal"></div>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3 class="card-title">Minimalist White</h3>
+              <div class="card-author">
+                <div class="author-avatar" style="background: #ccc"></div>
+                <span>por @design_pro</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="price">Grátis</span>
+              <button class="btn btn-outline btn-sm" style="width: auto">
+                Adicionar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="card-preview">
+            <span class="card-tag">Glass</span>
+            <div class="preview-mock mock-glass"></div>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3 class="card-title">Glassmorphism UI</h3>
+              <div class="card-author">
+                <div class="author-avatar" style="background: blue"></div>
+                <span>por @ui_master</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="price">⚡ 120</span>
+              <button class="btn btn-primary btn-sm">Comprar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="card-preview">
+            <span class="card-tag">Retro</span>
+            <div
+              class="preview-mock mock-dark"
+              style="border-style: dashed"
+            ></div>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3 class="card-title">Terminal Mode</h3>
+              <div class="card-author">
+                <div class="author-avatar" style="background: green"></div>
+                <span>por @hacker_one</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="price">⚡ 30</span>
+              <button class="btn btn-primary btn-sm">Comprar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="card-preview">
+            <span class="card-tag">Anime</span>
+            <div
+              class="preview-mock mock-cyber"
+              style="background: linear-gradient(to right, #ff9966, #ff5e62)"
+            ></div>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3 class="card-title">Sunset Vibes</h3>
+              <div class="card-author">
+                <div class="author-avatar" style="background: orange"></div>
+                <span>por @art_gurl</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="price">⚡ 45</span>
+              <button class="btn btn-primary btn-sm">Comprar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="card-preview">
+            <span class="card-tag">Pro</span>
+            <div
+              class="preview-mock mock-glass"
+              style="background: rgba(52, 223, 139, 0.1)"
+            ></div>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3 class="card-title">Enterprise Dashboard</h3>
+              <div class="card-author">
+                <div class="author-avatar" style="background: #34df8b"></div>
+                <span>por @gitcards_official</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="price">⚡ 200</span>
+              <button class="btn btn-primary btn-sm">Comprar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2026 GitCards. Feito com 💜 e TypeScript.</p>
+      </div>
+    </footer>
+  </body>
+</html>
