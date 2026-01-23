@@ -1,6 +1,6 @@
 import { Prisma } from "@prisma/generated/prisma/client";
 import { z } from "zod";
-import { prisma } from "@/lib/prisma";
+import prisma from "@/config/prisma";
 import { NotFoundError } from "@/errors/not-found";
 import {
   CardTemplateIdType,
@@ -89,7 +89,7 @@ export class CardTemplateService {
         },
       },
     });
-    return z.array(CardTemplateWithUserSchema).parse(cardTemplates);
+    return cardTemplates.map((cardTemplate) => CardTemplateWithUserSchema.parse(cardTemplate))
   }
 
   static async update(

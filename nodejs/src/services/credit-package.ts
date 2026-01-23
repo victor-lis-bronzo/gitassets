@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { prisma } from "@/lib/prisma";
+import prisma from "@/config/prisma";
 import { NotFoundError } from "@/errors/not-found";
 import {
   CreditPackageSchema,
@@ -21,6 +21,6 @@ export class CreditPackageService {
 
   static async findMany(): Promise<CreditPackageType[]> {
     const creditPackages = await prisma.creditPackage.findMany();
-    return z.array(CreditPackageSchema).parse(creditPackages);
+    return creditPackages.map((creditPackage) => CreditPackageSchema.parse(creditPackage));
   }
 }

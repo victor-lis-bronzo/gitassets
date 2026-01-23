@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/prisma";
+import prisma from "@/config/prisma";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { env } from "@/config/env";
@@ -6,7 +6,6 @@ import { InvalidCredentials } from "@/errors/invalid-credentials";
 import { SignInType } from "@schemas/auth/sign-in";
 import { UserType, UserWithoutPasswordType } from "@schemas/user";
 import { AuthCodeService } from "./auth-code";
-import { ResendService } from "./resend";
 
 export class AuthService {
   static async signIn({ email, password }: SignInType): Promise<UserType> {
@@ -67,7 +66,7 @@ export class AuthService {
       {
         subject: user.id,
         expiresIn: "7d",
-      }
+      },
     );
 
     return token;

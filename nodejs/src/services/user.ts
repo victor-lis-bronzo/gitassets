@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/prisma";
+import prisma from "@/config/prisma";
 import bcrypt from "bcrypt";
 import { NotFoundError } from "@/errors/not-found";
 import { SignUpType } from "@schemas/auth/sign-up";

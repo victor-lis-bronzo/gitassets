@@ -1,8 +1,5 @@
 import CredentialsProvider from "next-auth/providers/credentials";
-import {
-  SignInRequiresVerificationResponseType,
-  SignInResponseType,
-} from "@schemas/auth/sign-in";
+import { AuthService } from "@services/auth";
 
 export const credentialsProvider = CredentialsProvider({
   name: "credentials",
@@ -12,48 +9,21 @@ export const credentialsProvider = CredentialsProvider({
   },
   async authorize(credentials) {
     try {
-      const signInUrl = `${process.env.API_URL}/auth/sign-in`;
-
-      const response = await fetch(signInUrl, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(credentials),
+      const response = await AuthService.signIn({
+        email: credentials?.email || "",
+        password: credentials?.password || "",
       });
 
-      const backendResponse:
-        | SignInResponseType
-        | SignInRequiresVerificationResponseType
-        | null = await response.json();
-      
-      console.log("[NextAuth] authorize backendResponse", backendResponse);
+      const token = AuthService.generateToken(response);
 
-      if (!backendResponse) {
-        return null;
-      }
-
-      if ("requiresVerification" in backendResponse) {
-        throw new Error("requiresVerification");
-      }
-
-      if (
-        backendResponse &&
-        "token" in backendResponse &&
-        backendResponse.token &&
-        backendResponse.user
-      ) {
-        return {
-          id: backendResponse.user.id,
-          name: backendResponse.user.name,
-          email: backendResponse.user.email,
-          credits: backendResponse.user.credits,
-          role: backendResponse.user.role,
-          token: backendResponse.token,
-        };
-      }
-
-      return null;
+      return {
+        id: response.id,
+        name: response.name,
+        email: response.email,
+        credits: response.credits,
+        role: response.role,
+        token: token,
+      };
     } catch (error: any) {
       console.error("[NextAuth] authorize error", error);
       if (error.message === "requiresVerification") {

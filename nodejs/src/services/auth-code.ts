@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/prisma";
+import prisma from "@/config/prisma";
 import { BadRequest } from "@/errors/bad-request";
 import { InvalidCodeError } from "@/errors/invalid-code";
 import { ResendService } from "./resend";
