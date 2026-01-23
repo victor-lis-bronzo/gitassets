@@ -27,6 +27,6 @@ export function createTabsForm<T extends string>(tabsConfig: TabsFactory<T>) {
     Root: Root,
     Container: TypedContainer,
     List: TypedList,
-    Content: TypedContent,
+    Content: () => tabsConfig.map((tab) => <TypedContent value={tab.value}>{typeof tab.component === "function" ? tab.component() : tab.component}</TypedContent>),
   };
 }
