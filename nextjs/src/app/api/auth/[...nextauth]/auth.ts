@@ -1,9 +1,9 @@
 import type { NextAuthOptions } from "next-auth";
-import { authCookies } from "@/modules/auth/config/cookies";
-import { credentialsProvider } from "@/modules/auth/providers/credentials";
-import { jwtCallback } from "@/modules/auth/callbacks/jwt";
-import { sessionCallback } from "@/modules/auth/callbacks/session";
-import { signOutEvent } from "@/modules/auth/config/events";
+import { authCookies } from "../_settings/config/cookies";
+import { credentialsProvider } from "../_settings/providers/credentials";
+import { jwtCallback } from "../_settings/callbacks/jwt";
+import { sessionCallback } from "../_settings/callbacks/session";
+import { signOutEvent } from "../_settings/config/events";
 
 export const nextAuthOptions: NextAuthOptions = {
   secret: process.env.NEXTAUTH_SECRET,

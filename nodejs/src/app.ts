@@ -15,15 +15,9 @@ import { SwaggerTheme, SwaggerThemeNameEnum } from "swagger-themes";
 import { errorHandler } from "./errors/error-handler";
 import { printRequestData } from "./middlewares/print-request-data";
 
-import { AuthRoutes } from "./routes/auth";
-import { UsersRoutes } from "./routes/users";
-
 import { authenticate } from "./middlewares/authenticate";
 import { GuestRoutes } from "./routes/_guest";
-import { CardTemplatesRoutes } from "./routes/card-templates";
-import { UserCardRoutes } from "./routes/user-cards";
 import { CreditPackagesRoutes } from "./routes/credit-packages";
-import { PaymentsRoutes } from "./routes/payments";
 
 export const app = fastify();
 
@@ -75,15 +69,10 @@ app.setSerializerCompiler(serializerCompiler);
 app.addHook("preHandler", printRequestData);
 
 app.register(GuestRoutes);
-app.register(AuthRoutes, { prefix: "/auth" });
 
 app.register((app) => {
   app.addHook("onRequest", authenticate);
-  app.register(UsersRoutes, { prefix: "/users" });
-  app.register(CardTemplatesRoutes, { prefix: "/card-templates" });
-  app.register(UserCardRoutes, { prefix: "/user-cards" });
   app.register(CreditPackagesRoutes, { prefix: "/credit-packages" });
-  app.register(PaymentsRoutes, { prefix: "/payments" });
 });
 
 app.listen({ port: env.PORT, host: "0.0.0.0" }).then(async () => {
