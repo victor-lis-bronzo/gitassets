@@ -4,11 +4,12 @@ import { Root } from "./components/root";
 
 import { TabsFactory } from "./_types/tabs-factory";
 import { SmartList } from "./components/smart-list";
+import { cn } from "@/lib/utils";
 import { SmartContent, SmartContentProps } from "./components/smart-content";
 
 export function createTabsForm<T extends string>(tabsConfig: TabsFactory<T>) {
   const TypedContainer = ({ children, defaultValue, className }: { children: React.ReactNode; defaultValue: T; className?: string }) => (
-    <Container defaultValue={defaultValue} className={className}>
+    <Container defaultValue={defaultValue} className={cn("bg-primary-foreground", className)}>
       {children}
     </Container>
   );
