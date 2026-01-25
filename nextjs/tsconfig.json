@@ -21,7 +21,14 @@
     ],
     "paths": {
       "@/*": ["./src/*"],
-      "@gitcards/api/*": ["../nodejs/src/*"]
+      "@gitcards/nodejs/*": ["../nodejs/src/*"],
+      "@config/*": ["../nodejs/src/config/*"],
+      "@errors/*": ["../nodejs/src/errors/*"],
+      "@lib/*": ["../nodejs/src/lib/*"],
+      "@utils": ["../nodejs/src/utils"],
+      "@utils/*": ["../nodejs/src/utils/*"],
+      "@prisma/*": ["../nodejs/prisma/*"],
+      "@schemas/*": ["../packages/schemas/*"]
     }
   },
   "include": [
@@ -32,7 +39,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": [
-    "node_modules"
-  ]
+  "exclude": ["node_modules"]
 }

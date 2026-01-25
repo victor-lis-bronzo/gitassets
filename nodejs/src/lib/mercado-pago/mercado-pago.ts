@@ -1,4 +1,4 @@
-import { env } from "@/config/env";
+import { env } from "@config/env";
 import { MercadoPagoConfig, Payment, Preference, Order } from "mercadopago";
 
 const mpClient = new MercadoPagoConfig({
