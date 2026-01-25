@@ -12,7 +12,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form"
-import { SignInSchema, SignInType } from "@schemas/auth/sign-in"
+import { SignInSchema, SignInType } from "@gitcards/packages/schemas/auth/sign-in"
 import { ArrowRight } from "lucide-react"
 
 export function SignInForm() {

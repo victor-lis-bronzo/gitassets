@@ -10,11 +10,11 @@ import {
   GetUserCardsResponseType,
   GetUserCardResponseSchema,
   GetUserCardResponseType,
-} from "@schemas/user-card";
+} from "@gitcards/packages/schemas/user-card";
 
-import { UserIdType } from "@schemas/user";
+import { UserIdType } from "@gitcards/packages/schemas/user";
 import z from "zod";
-import { CardTemplateType } from "@schemas/card-template";
+import { CardTemplateType } from "@gitcards/packages/schemas/card-template";
 import { isJson } from "@utils";
 
 export class UserCardService {

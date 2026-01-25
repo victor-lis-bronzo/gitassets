@@ -2,8 +2,8 @@ import prisma from "@config/prisma";
 import { BadRequest } from "@errors/bad-request";
 import { InvalidCodeError } from "@errors/invalid-code";
 import { ResendService } from "./resend";
-import { AuthCodeType } from "@schemas/auth-code/base";
-import { UserType } from "@schemas/user/base";
+import { AuthCodeType } from "@gitcards/packages/schemas/auth-code/base";
+import { UserType } from "@gitcards/packages/schemas/user/base";
 import { UserService } from "./user";
 
 export class AuthCodeService {

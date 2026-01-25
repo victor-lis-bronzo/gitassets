@@ -1,11 +1,11 @@
-import prisma from "../config/prisma";
+import prisma from "@config/prisma";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import { env } from "../config/env";
-import { SignInType } from "@gitcards/packages";
-import { UserType, UserWithoutPasswordType } from "@gitcards/packages";
+import { env } from "@config/env";
+import { SignInType } from "@gitcards/packages/schemas/auth";
+import { UserType, UserWithoutPasswordType } from "@gitcards/packages/schemas/user";
 import { AuthCodeService } from "./auth-code";
-import { InvalidCredentials } from "../errors/invalid-credentials";
+import { InvalidCredentials } from "@errors/invalid-credentials";
 
 export class AuthService {
   static async signIn({ email, password }: SignInType): Promise<UserType> {

@@ -1,13 +1,13 @@
 import prisma from "@config/prisma";
 import bcrypt from "bcrypt";
 import { NotFoundError } from "@errors/not-found";
-import { SignUpType } from "@schemas/auth/sign-up";
+import { SignUpType } from "@gitcards/packages/schemas/auth/sign-up";
 import {
   UserIdType,
   UserType,
   UserWithoutPasswordType,
   UpdateProfileType,
-} from "@schemas/user";
+} from "@gitcards/packages/schemas/user";
 import { NotAuthorizedError } from "@errors/not-authorized";
 import { InsufficientCreditsError } from "@errors/insufficient-credits";
 

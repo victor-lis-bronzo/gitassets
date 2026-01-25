@@ -1,4 +1,4 @@
-import { UserWithoutPasswordType } from "@schemas/user";
+import { UserWithoutPasswordType } from "@gitcards/packages/schemas/user";
 import { DefaultSession } from "next-auth";
 
 declare module "next-auth" {

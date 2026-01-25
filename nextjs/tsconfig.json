@@ -28,7 +28,7 @@
       "@utils": ["../nodejs/src/utils"],
       "@utils/*": ["../nodejs/src/utils/*"],
       "@prisma/*": ["../nodejs/prisma/*"],
-      "@schemas/*": ["../packages/schemas/*"]
+      "@gitcards/packages/schemas/*": ["../packages/schemas/*"]
     }
   },
   "include": [
