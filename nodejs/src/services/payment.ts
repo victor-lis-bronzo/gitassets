@@ -1,20 +1,24 @@
 import { z } from "zod";
+
 import prisma from "@config/prisma";
 import { NotFoundError } from "@errors/not-found";
+
 import {
   PaymentIdType,
   PaymentSchema,
   PaymentType,
   CreatePaymentType,
   UpdatePaymentType,
+  PaymentStatusType,
 } from "@schemas/payment";
 
 import { UserIdType } from "@schemas/user";
 import { UserService } from "./user";
 import { CreditPackageService } from "./credit-package";
-import { PaymentStatus, Prisma } from "@prisma/generated/prisma/client";
+import { PaymentStatus } from "@prisma/generated/enums";
+import { Prisma } from "@prisma/generated/client";
 
-function mapMercadoPagoStatus(status: string): PaymentStatus {
+function mapMercadoPagoStatus(status: string): PaymentStatusType {
   switch (status) {
     case "approved":
       return PaymentStatus.APPROVED;

@@ -1,5 +1,5 @@
 {
-  "name": "gitcards-api",
+  "name": "@gitcards/nodejs",
   "version": "1.0.0",
   "type": "module",
   "description": "",
