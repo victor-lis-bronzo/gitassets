@@ -1,0 +1,15 @@
+model UserCard {
+  id        String   @id @default(cuid())
+  
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+
+  templateId String
+  template   CardTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+
+  // Exemplo de valor: { "name1": "Fulano", "github": "devfulano", "background": "#000" }
+  data      Json
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

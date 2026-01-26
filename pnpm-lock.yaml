@@ -12,6 +12,28 @@ importers:
         specifier: ^2.3.3
         version: 2.6.3
 
+  database:
+    dependencies:
+      '@prisma/adapter-pg':
+        specifier: ^7.1.0
+        version: 7.1.0
+      bcrypt:
+        specifier: ^6.0.0
+        version: 6.0.0
+      dotenv:
+        specifier: ^17.2.1
+        version: 17.2.3
+      pg:
+        specifier: ^8.17.2
+        version: 8.17.2
+      prisma:
+        specifier: ^7.1.0
+        version: 7.1.0(@types/react@19.2.7)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(typescript@5.9.3)
+    devDependencies:
+      '@types/node':
+        specifier: ^20
+        version: 20.19.27
+
   nextjs:
     dependencies:
       '@gitcards/nodejs':

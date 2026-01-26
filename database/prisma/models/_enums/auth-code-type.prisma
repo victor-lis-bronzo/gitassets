@@ -1,0 +1,5 @@
+enum AuthCodeType {
+  ACCOUNT_VALIDATION
+  LOGIN
+  PROFILE_UPDATE
+}

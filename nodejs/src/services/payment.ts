@@ -15,8 +15,8 @@ import {
 import { UserIdType } from "@gitcards/packages/schemas/user";
 import { UserService } from "./user";
 import { CreditPackageService } from "./credit-package";
-import { PaymentStatus } from "prisma/generated/enums";
-import { Prisma } from "prisma/generated/client";
+import { PaymentStatus } from "../../prisma/generated/enums";
+import { Prisma } from "../../prisma/generated/client";
 
 function mapMercadoPagoStatus(status: string): PaymentStatusType {
   switch (status) {

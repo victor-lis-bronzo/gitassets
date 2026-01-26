@@ -1,0 +1,18 @@
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  credits Int @default(0)
+
+  role       UserRole @default(USER)
+  isVerified Boolean  @default(false)
+
+  cardTemplates CardTemplate[]
+  cards         UserCard[]
+  payments      Payment[]
+  authCodes     AuthCode[]
+}
