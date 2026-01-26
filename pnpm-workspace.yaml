@@ -2,3 +2,4 @@ packages:
   - "nextjs"
   - "packages"
   - "nodejs"
+  - "database"

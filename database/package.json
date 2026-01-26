@@ -20,9 +20,15 @@
     "bcrypt": "^6.0.0",
     "dotenv": "^17.2.1",
     "pg": "^8.17.2",
-    "prisma": "^7.1.0"
+    "prisma": "^7.1.0",
+    "tsx": "^4.20.5"
   },
   "devDependencies": {
-    "@types/node": "^20"
+    "@types/node": "^20",
+    "@types/bcrypt": "^6.0.0",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/pg": "^8.15.6",
+    "prisma": "^7.1.0",
+    "tsconfig-paths": "^4.2.0"
   }
 }
