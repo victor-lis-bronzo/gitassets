@@ -67,3 +67,6 @@ log.txt
 nginx/domains.env
 
 pnpm-lock.yaml
+
+# AI
+.ai/

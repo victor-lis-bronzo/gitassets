@@ -3,10 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --webpack",
-    "!dev": "next dev --turbopack",
-    "build": "next build --webpack",
-    "!build": "next build --turbopack",
+    "dev": "next dev --turbopack",
+    "build": "next build --turbopack",
     "start": "next start",
     "start:standalone": "node .next/standalone/server.js"
   },

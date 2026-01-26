@@ -27,29 +27,29 @@ export const publicRoutes = ["/", "/login", "/home"];
 export const adminRoutes = ["/admin", "/admin/:path*"];
 
 export default async function proxy(req: NextRequest) {
-  const pathname = req.nextUrl.pathname;
+  // const pathname = req.nextUrl.pathname;
 
-  if (publicRoutes.includes(pathname)) {
-    return NextResponse.next();
-  }
+  // if (publicRoutes.includes(pathname)) {
+  //   return NextResponse.next();
+  // }
 
-  const token = (await getToken({
-    req,
-    secret: process.env.NEXTAUTH_SECRET,
-  })) as Token | null;
-  console.log("Middleware token:", token);
+  // const token = (await getToken({
+  //   req,
+  //   secret: process.env.NEXTAUTH_SECRET,
+  // })) as Token | null;
+  // console.log("Middleware token:", token);
 
-  if (!token) {
-    const url = new URL("/login", req.nextUrl.origin);
-    url.searchParams.set("callbackUrl", req.nextUrl.pathname);
-    return NextResponse.redirect(url);
-  }
+  // if (!token) {
+    // const url = new URL("/login", req.nextUrl.origin);
+  //   url.searchParams.set("callbackUrl", req.nextUrl.pathname);
+    // return NextResponse.redirect(url);
+  // }
 
-  const isAdminRoute = pathname.startsWith("/admin");
+  // const isAdminRoute = pathname.startsWith("/admin");
 
-  if (isAdminRoute && token.user?.role !== "ADMIN") {
-    return NextResponse.redirect(new URL("/", req.nextUrl.origin));
-  }
+  // if (isAdminRoute && token.user?.role !== "ADMIN") {
+  //   return NextResponse.redirect(new URL("/", req.nextUrl.origin));
+  // }
 
   return NextResponse.next();
 }

@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
     "@gitcards/packages",
     "@gitcards/database",
   ],
+  serverExternalPackages: ["@prisma/client", "prisma"],
   webpack: (config) => {
     config.resolve.extensionAlias = {
       ".js": [".ts", ".tsx", ".js", ".jsx"],
