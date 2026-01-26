@@ -112,6 +112,7 @@ function FieldLabel({
   ...props
 }: React.ComponentProps<typeof Label> & { className?: string }) {
   return (
+    // @ts-ignore
     <Label
       data-slot="field-label"
       className={cn(

@@ -208,6 +208,9 @@ importers:
       '@gitcards/packages':
         specifier: workspace:*
         version: link:../packages
+      '@prisma/client':
+        specifier: ^7.3.0
+        version: 7.3.0(prisma@7.3.0(@types/react@19.2.7)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(typescript@5.9.3))(typescript@5.9.3)
       axios:
         specifier: ^1.12.2
         version: 1.13.2

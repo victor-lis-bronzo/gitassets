@@ -13,17 +13,11 @@ export const credentialsProvider = CredentialsProvider({
         email: credentials?.email || "",
         password: credentials?.password || "",
       });
-      console.log("Authorize response:", response);
 
       const token = AuthService.generateToken(response);
-      console.log("Generated token:", token);
 
       return {
-        id: response.id,
-        name: response.name,
-        email: response.email,
-        credits: response.credits,
-        role: response.role,
+        ...response,
         token: token,
       };
     } catch (error: any) {

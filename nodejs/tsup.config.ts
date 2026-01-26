@@ -10,6 +10,7 @@ export default defineConfig({
   dts: false,
   clean: true,
   outDir: "dist",
+  noExternal: ["@gitcards/packages", "@gitcards/database"],
   onSuccess: async () => {
     console.log("Copying templates...");
     try {

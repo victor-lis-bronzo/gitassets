@@ -8,6 +8,7 @@ const TABS_CONFIG = [
   {
     value: "signup",
     label: "Criar Conta",
+    description: "Novo por aqui? Crie uma conta!",
     component: <SignUpForm />
   },
   {
@@ -25,8 +26,9 @@ export default function LoginPage() {
     <div className="flex justify-center items-center min-h-screen bg-primary-foreground">
       <AuthTabs.Root>
         <AuthTabs.Container defaultValue="signup" className="w-125 min-h-72">
-          <AuthTabs.Header className="flex justify-center items-center pb-6">
+          <AuthTabs.Header className="flex flex-col justify-center items-center pb-6">
             <h1 className="text-2xl font-bold">Acessar a plataforma</h1>
+            <p className="text-sm text-muted-foreground">Comece agora mesmo!</p>
           </AuthTabs.Header>
           <AuthTabs.List />
           <AuthTabs.Content />

@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils/index";
 function Label({
   className,
   ...props
-}: React.ComponentProps<typeof LabelPrimitive.Root>) {
+}: React.ComponentProps<typeof LabelPrimitive.Root> & { className?: string }) {
   return (
     <LabelPrimitive.Root
       data-slot="label"
