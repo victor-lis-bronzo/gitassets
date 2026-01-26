@@ -28,9 +28,6 @@ RUN pnpm install
 # Mude para o diretório da aplicação para buildar
 WORKDIR /app/nodejs
 
-# Gere o Prisma Client
-RUN pnpm --filter @gitcards/database run generate
-
 # Build da aplicação
 RUN pnpm run build
 
@@ -38,4 +35,4 @@ RUN pnpm run build
 EXPOSE 3435
 
 # Comando para iniciar a aplicação
-CMD ["/bin/sh", "-c", "npx prisma migrate deploy && pnpm start"]
+CMD ["/bin/sh", "-c", "pnpm start"]
