@@ -9,6 +9,8 @@ import { InvalidCredentials } from "@errors/invalid-credentials";
 
 export class AuthService {
   static async signIn({ email, password }: SignInType): Promise<UserType> {
+    console.log("AuthService.signIn called with:", { email, password });
+
     const user = await prisma.user.findUnique({
       where: { email },
     });

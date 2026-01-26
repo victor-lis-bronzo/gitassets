@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/form"
 import { SignInSchema, SignInType } from "@gitcards/packages/schemas/auth/sign-in"
 import { ArrowRight } from "lucide-react"
+import { signIn } from "next-auth/react"
 
 export function SignInForm() {
   const form = useForm<SignInType>({
@@ -25,7 +26,11 @@ export function SignInForm() {
   })
 
   function onSubmit(data: SignInType) {
-    console.log(data)
+    signIn("credentials", {
+      email: data.email,
+      password: data.password,
+      callbackUrl: "/dashboard",
+    })
   }
 
   return (
