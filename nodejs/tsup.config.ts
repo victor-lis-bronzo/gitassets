@@ -10,7 +10,6 @@ export default defineConfig({
   dts: false,
   clean: true,
   outDir: "dist",
-  external: ["@prisma/client"],
   onSuccess: async () => {
     console.log("Copying templates...");
     try {

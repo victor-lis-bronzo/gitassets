@@ -26,7 +26,7 @@ export const config = {
 export const publicRoutes = ["/", "/login", "/home"];
 export const adminRoutes = ["/admin", "/admin/:path*"];
 
-export default async function middleware(req: NextRequest) {
+export default async function proxy(req: NextRequest) {
   const pathname = req.nextUrl.pathname;
 
   if (publicRoutes.includes(pathname)) {
