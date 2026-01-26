@@ -1,4 +1,4 @@
-import prisma from "@config/prisma";
+import prisma from "@gitcards/database";
 import { NotFoundError } from "@errors/not-found";
 import {
   UserCardIdType,

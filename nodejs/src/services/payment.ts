@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import prisma from "@config/prisma";
+import prisma, { PaymentStatus, Prisma } from "@gitcards/database";
 import { NotFoundError } from "@errors/not-found";
 
 import {
@@ -15,8 +15,6 @@ import {
 import { UserIdType } from "@gitcards/packages/schemas/user";
 import { UserService } from "./user";
 import { CreditPackageService } from "./credit-package";
-import { PaymentStatus } from "../../prisma/generated/enums";
-import { Prisma } from "../../prisma/generated/client";
 
 function mapMercadoPagoStatus(status: string): PaymentStatusType {
   switch (status) {

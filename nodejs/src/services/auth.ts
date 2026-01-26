@@ -1,4 +1,4 @@
-import prisma from "@config/prisma";
+import prisma from "@gitcards/database";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { env } from "@config/env";

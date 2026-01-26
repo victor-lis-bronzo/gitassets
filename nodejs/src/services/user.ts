@@ -1,4 +1,4 @@
-import prisma from "@config/prisma";
+import prisma from "@gitcards/database";
 import bcrypt from "bcrypt";
 import { NotFoundError } from "@errors/not-found";
 import { SignUpType } from "@gitcards/packages/schemas/auth/sign-up";

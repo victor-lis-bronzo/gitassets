@@ -1,6 +1,5 @@
-import { Prisma } from "@prisma/generated/prisma/client";
+import prisma, { Prisma } from "@gitcards/database";
 import { z } from "zod";
-import prisma from "@config/prisma";
 import { NotFoundError } from "@errors/not-found";
 import {
   CardTemplateIdType,

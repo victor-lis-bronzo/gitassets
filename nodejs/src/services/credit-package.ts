@@ -1,5 +1,5 @@
 import { z } from "zod";
-import prisma from "@config/prisma";
+import prisma from "@gitcards/database";
 import { NotFoundError } from "@errors/not-found";
 import {
   CreditPackageSchema,
