@@ -16,6 +16,9 @@ COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
 # Copie os pacotes compartilhados
 COPY packages ./packages
 
+# Copie o pacote de banco de dados
+COPY database ./database
+
 # Copie a aplicação nodejs
 COPY nodejs ./nodejs
 
@@ -26,7 +29,7 @@ RUN pnpm install
 WORKDIR /app/nodejs
 
 # Gere o Prisma Client
-RUN pnpm run generate
+RUN pnpm --filter @gitcards/database run generate
 
 # Build da aplicação
 RUN pnpm run build

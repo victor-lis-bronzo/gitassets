@@ -12,6 +12,8 @@ COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
 # Copia os package.json dos filhos para o pnpm saber o que instalar
 COPY packages/package.json ./packages/package.json
 COPY nextjs/package.json ./nextjs/package.json
+COPY nodejs/package.json ./nodejs/package.json
+COPY database/package.json ./database/package.json
 
 # Agora, com o pnpm-workspace.yaml corrigido, ele vai ler essas pastas e instalar o 'next'
 RUN pnpm install
@@ -27,6 +29,8 @@ COPY --from=deps /app/node_modules ./node_modules
 # e PRECISAM ser copiadas para que o comando 'next' seja encontrado localmente
 COPY --from=deps /app/packages/node_modules ./packages/node_modules
 COPY --from=deps /app/nextjs/node_modules ./nextjs/node_modules
+COPY --from=deps /app/nodejs/node_modules ./nodejs/node_modules
+COPY --from=deps /app/database/node_modules ./database/node_modules
 
 COPY --from=deps /app/package.json ./package.json
 COPY --from=deps /app/pnpm-lock.yaml ./pnpm-lock.yaml
@@ -35,6 +39,8 @@ COPY --from=deps /app/pnpm-workspace.yaml ./pnpm-workspace.yaml
 # B. Copia o código fonte
 COPY packages ./packages
 COPY nextjs ./nextjs
+COPY nodejs ./nodejs
+COPY database ./database
 
 # C. Builda o projeto
 ENV NEXT_TELEMETRY_DISABLED 1
