@@ -28,7 +28,7 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^20.19.27",
     "@types/pg": "^8.16.0",
-    "prisma": "^7.1.0",
+    "prisma": "^7.3.0",
     "tsconfig-paths": "^4.2.0"
   }
 }
