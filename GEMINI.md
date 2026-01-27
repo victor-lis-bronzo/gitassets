@@ -1,5 +1,9 @@
 # Gemini Project Context: GitCards
 
+## Keybindings
+- **CTRL + F**: Search within this document.
+- **CTRL + ENTER**: Break line creating a new paragraph (without submitting).
+
 This document provides a comprehensive overview of the GitCards monorepo project, intended to be used as a context for AI-powered development assistance. The project is a full-stack application with a Next.js frontend and a Node.js (Fastify) backend.
 
 ## Global Conventions
