@@ -6,10 +6,9 @@
     "dev": "turbo dev",
     "lint": "turbo lint",
     "clean": "turbo clean",
+    "setup:env": "copy /Y .env nextjs\\.env && copy /Y .env nodejs\\.env && copy /Y .env database\\.env",
     "docker:up": "docker compose -f docker-compose.yaml up -d --build --force-recreate",
-    "docker:cp": "docker cp backup_gitcards.dump gitcards_postgres_db:/tmp/backup.dump",
-    "db:restore:win": ".postgresql\\restore_db.bat",
-    "db:restore:sh": "sh .postgresql\\restore_db.sh"
+    "docker:cp": "docker cp backup_gitcards.dump gitcards_postgres_db:/tmp/backup.dump"
   },
   "devDependencies": {
     "dotenv-cli": "^11.0.0",
