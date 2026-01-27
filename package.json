@@ -14,6 +14,14 @@
   "devDependencies": {
     "turbo": "^2.3.3"
   },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "core-js",
+      "sharp",
+      "@prisma/engines",
+      "prisma"
+    ]
+  },
   "packageManager": "pnpm@9.15.0",
   "engines": {
     "node": ">=18"
