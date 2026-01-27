@@ -75,6 +75,6 @@ app.register((app) => {
   app.register(CreditPackagesRoutes, { prefix: "/credit-packages" });
 });
 
-app.listen({ port: env.PORT, host: "0.0.0.0" }).then(async () => {
-  console.log("Server running on port " + env.PORT);
+app.listen({ port: env.NODEJS_PORT, host: "0.0.0.0" }).then(async () => {
+  console.log("Server running on port " + env.NODEJS_PORT);
 });

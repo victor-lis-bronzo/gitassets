@@ -10,9 +10,9 @@
     "./*": "./*.ts"
   },
   "scripts": {
-    "generate": "prisma generate",
-    "migrate": "prisma migrate",
-    "studio": "prisma studio",
+    "generate": "dotenv -e ../../.env -- prisma generate",
+    "migrate": "dotenv -e ../../.env -- prisma migrate",
+    "studio": "dotenv -e ../../.env -- prisma studio",
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
