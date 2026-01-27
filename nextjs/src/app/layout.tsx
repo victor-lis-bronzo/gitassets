@@ -5,7 +5,8 @@ import { Toaster } from "@/components/ui/sonner";
 import { Providers } from "./providers";
 import { Header } from "@/modules/header";
 import Link from "next/link";
-import { UserCircle2 } from "lucide-react";
+import { LogIn, UserCircle2 } from "lucide-react";
+import { getServerSession } from "next-auth";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
   description: "Buy reusable visual assets for your GitHub profile.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
@@ -38,7 +39,6 @@ export default function RootLayout({
               <span className="text-white">Git</span>
               <span className="text-[#2DDC84]">Cards</span>
             </Header.Logo>
-
             <Header.Nav>
               <Link href="#" className="hover:text-white transition-colors">
                 Marketplace
@@ -51,10 +51,14 @@ export default function RootLayout({
               </Link>
             </Header.Nav>
 
-            <Header.Action className="flex">
-              <UserCircle2 className="mr-2" />
-              Entrar
-            </Header.Action>
+            <Header.Signed href="/profile">
+              <UserCircle2 className="mr-2 size-4.5" />
+              <span>Perfil</span>
+            </Header.Signed>
+            <Header.Unsigned href="/login">
+              <LogIn className="mr-2 size-4.5" />
+              <span>Entrar</span>
+            </Header.Unsigned>
           </Header.Root>
           {children}
           <Toaster />

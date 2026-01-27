@@ -1,10 +1,11 @@
-// header/index.tsx
 import { Root } from "./components/root";
-import { Logo, Nav, Action } from "./components";
+import { Logo, Nav } from "./components/elements";
+import { Signed, Unsigned } from "./components/elements/action";
 
 export const Header = {
   Root: Root,
   Logo: Logo,
   Nav: Nav,
-  Action: Action,
+  Signed: Signed,
+  Unsigned: Unsigned,
 };

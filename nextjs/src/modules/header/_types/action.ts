@@ -1,4 +1,10 @@
 export type HeaderActionProps = {
   children: React.ReactNode;
-  onClick?: () => void;
+  className?: string;
+};
+
+export type ActionVariantProps = {
+  children: React.ReactNode;
+  className?: string;
+  href: string;
 };
