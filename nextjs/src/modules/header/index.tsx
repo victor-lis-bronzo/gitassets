@@ -6,6 +6,8 @@ export const Header = {
   Root: Root,
   Logo: Logo,
   Nav: Nav,
-  Signed: Signed,
-  Unsigned: Unsigned,
+  Action: {
+    Signed: Signed,
+    Unsigned: Unsigned,
+  },
 };

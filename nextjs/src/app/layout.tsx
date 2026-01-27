@@ -51,14 +51,14 @@ export default async function RootLayout({
               </Link>
             </Header.Nav>
 
-            <Header.Signed href="/profile">
+            <Header.Action.Signed href="/profile">
               <UserCircle2 className="mr-2 size-4.5" />
               <span>Perfil</span>
-            </Header.Signed>
-            <Header.Unsigned href="/login">
+            </Header.Action.Signed>
+            <Header.Action.Unsigned href="/login">
               <LogIn className="mr-2 size-4.5" />
               <span>Entrar</span>
-            </Header.Unsigned>
+            </Header.Action.Unsigned>
           </Header.Root>
           {children}
           <Toaster />
