@@ -3,10 +3,10 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
+  "main": "./index.ts",
+  "types": "./index.ts",
   "exports": {
-    "./schemas/*": "./schemas/*"
+    ".": "./index.ts"
   },
   "dependencies": {
     "zod": "^4.1.13"
