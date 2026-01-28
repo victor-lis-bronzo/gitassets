@@ -5,8 +5,9 @@ import { Toaster } from "@/components/ui/sonner";
 import { Providers } from "./providers";
 import { Header } from "@/modules/header";
 import Link from "next/link";
-import { LogIn, UserCircle2 } from "lucide-react";
+import { LogIn, Menu, UserCircle2 } from "lucide-react";
 import { getServerSession } from "next-auth";
+import { Button } from "@/components/ui/button";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -62,8 +63,6 @@ export default async function RootLayout({
                 <span>Entrar</span>
               </Header.Action.Unsigned>
             </Header.Group>
-
-            
           </Header.Root>
           {children}
           <Toaster />
