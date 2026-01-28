@@ -3,14 +3,22 @@
   "version": "1.0.0",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./services": "./src/services/index.ts"
+  },
+  "typesVersions": {
+    "*": {
+      "services": [
+        "./src/services/index.ts"
+      ]
+    }
   },
   "description": "",
   "main": "./src/index.ts",
-  "scripts": {
+"scripts": {
     "dev": "tsx watch src/app.ts",
     "build": "tsup",
-    "start": "node -r tsconfig-paths/register dist/app.js",
+    "start": "node dist/app.js", 
     "docker-compose": "docker compose up -d"
   },
   "keywords": [],

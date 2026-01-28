@@ -68,5 +68,8 @@ nginx/domains.env
 
 pnpm-lock.yaml
 
+# .turbo
+.turbo
+
 # AI
 .ai/
