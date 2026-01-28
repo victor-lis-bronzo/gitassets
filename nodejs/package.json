@@ -2,8 +2,11 @@
   "name": "@gitcards/nodejs",
   "version": "1.0.0",
   "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "description": "",
-  "main": "index.js",
+  "main": "./src/index.ts",
   "scripts": {
     "dev": "tsx watch src/app.ts",
     "build": "tsup",
@@ -15,12 +18,12 @@
   "license": "ISC",
   "packageManager": "pnpm@10.14.0",
   "dependencies": {
+    "@gitcards/database": "workspace:*",
+    "@gitcards/packages": "workspace:*",
     "@fastify/cors": "^11.1.0",
     "@fastify/swagger": "^9.5.1",
     "@fastify/swagger-ui": "^5.2.3",
     "@fastify/websocket": "^11.2.0",
-    "@gitcards/database": "workspace:*",
-    "@gitcards/packages": "workspace:*",
     "@prisma/client": "^7.3.0",
     "axios": "^1.12.2",
     "bcrypt": "^6.0.0",
