@@ -39,26 +39,31 @@ export default async function RootLayout({
               <span className="text-white">Git</span>
               <span className="text-[#2DDC84]">Cards</span>
             </Header.Logo>
-            <Header.Nav>
-              <Link href="#" className="hover:text-white transition-colors">
-                Marketplace
-              </Link>
-              <Link href="#" className="hover:text-white transition-colors">
-                Como Funciona
-              </Link>
-              <Link href="#" className="hover:text-white transition-colors">
-                Preços
-              </Link>
-            </Header.Nav>
 
-            <Header.Action.Signed href="/profile">
-              <UserCircle2 className="mr-2 size-4.5" />
-              <span>Perfil</span>
-            </Header.Action.Signed>
-            <Header.Action.Unsigned href="/login">
-              <LogIn className="mr-2 size-4.5" />
-              <span>Entrar</span>
-            </Header.Action.Unsigned>
+            <Header.Group className="md:flex hidden">
+              <Header.Nav>
+                <Link href="#" className="hover:text-white transition-colors">
+                  Marketplace
+                </Link>
+                <Link href="#" className="hover:text-white transition-colors">
+                  Como Funciona
+                </Link>
+                <Link href="#" className="hover:text-white transition-colors">
+                  Preços
+                </Link>
+              </Header.Nav>
+
+              <Header.Action.Signed href="/profile">
+                <UserCircle2 className="mr-2 size-4.5" />
+                <span>Perfil</span>
+              </Header.Action.Signed>
+              <Header.Action.Unsigned href="/login">
+                <LogIn className="mr-2 size-4.5" />
+                <span>Entrar</span>
+              </Header.Action.Unsigned>
+            </Header.Group>
+
+            
           </Header.Root>
           {children}
           <Toaster />

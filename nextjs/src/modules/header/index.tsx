@@ -1,5 +1,6 @@
 import { Root } from "./components/root";
 import { Logo, Nav } from "./components/elements";
+import { Group } from "./components/elements/group";
 import { Signed, Unsigned } from "./components/elements/action";
 
 export const Header = {
@@ -10,4 +11,5 @@ export const Header = {
     Signed: Signed,
     Unsigned: Unsigned,
   },
+  Group: Group,
 };
