@@ -2,10 +2,10 @@
   "name": "gitcards",
   "private": true,
   "scripts": {
-    "clean:turbo": "turbo clean",
-    "build:turbo": "turbo build",
-    "dev:turbo": "turbo dev",
-    "lint:turbo": "turbo lint",
+    "turbo:clean": "turbo clean",
+    "turbo:build": "turbo build",
+    "turbo:dev": "turbo dev",
+    "turbo:lint": "turbo lint",
     "setup:env": "copy /Y .env nextjs\\.env && copy /Y .env nodejs\\.env && copy /Y .env database\\.env",
     "docker:up": "docker compose -f docker-compose.yaml up -d --build --force-recreate",
     "docker:cp": "docker cp backup_gitcards.dump gitcards_postgres_db:/tmp/backup.dump"
