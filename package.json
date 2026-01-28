@@ -2,17 +2,25 @@
   "name": "gitcards",
   "private": true,
   "scripts": {
-    "build": "turbo build",
-    "dev": "turbo dev",
-    "lint": "turbo lint",
-    "clean": "turbo clean",
+    "clean:turbo": "turbo clean",
+    "build:turbo": "turbo build",
+    "dev:turbo": "turbo dev",
+    "lint:turbo": "turbo lint",
+    "setup:env": "copy /Y .env nextjs\\.env && copy /Y .env nodejs\\.env && copy /Y .env database\\.env",
     "docker:up": "docker compose -f docker-compose.yaml up -d --build --force-recreate",
-    "docker:cp": "docker cp backup_gitcards.dump gitcards_postgres_db:/tmp/backup.dump",
-    "db:restore:win": ".postgresql\\restore_db.bat",
-    "db:restore:sh": "sh .postgresql\\restore_db.sh"
+    "docker:cp": "docker cp backup_gitcards.dump gitcards_postgres_db:/tmp/backup.dump"
   },
   "devDependencies": {
+    "dotenv-cli": "^11.0.0",
     "turbo": "^2.3.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "core-js",
+      "sharp",
+      "@prisma/engines",
+      "prisma"
+    ]
   },
   "packageManager": "pnpm@9.15.0",
   "engines": {

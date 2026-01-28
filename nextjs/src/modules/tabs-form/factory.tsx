@@ -5,7 +5,7 @@ import { Root } from "./components/root";
 import { TabsFactory } from "./_types/tabs-factory";
 import { SmartList } from "./components/smart-list";
 import { cn } from "@/lib/utils";
-import { SmartContent, SmartContentProps } from "./components/smart-content";
+import { SmartContent } from "./components/smart-content";
 
 import { Header } from "./components/header";
 import { Footer } from "./components/footer";
