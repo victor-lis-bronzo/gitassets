@@ -1,9 +1,17 @@
 import { Hero } from "@/modules/hero";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Github } from "lucide-react";
+import { Github } from "lucide-react";
 
 export default async function Home() {
-  const processedSvg = await fetch("https://gitcards.api.victorlisbronzo.me/card/cmjhew7bb00032ajvo8q4vzpw?v=2").then(res => res.text());
+  const processedSvg = await fetch(
+    "https://gitcards.api.victorlisbronzo.me/card/cmjhew7bb00032ajvo8q4vzpw?v=2",
+  ).then((res) => res.text());
+
+  const responsiveSvg = processedSvg
+    .replace(/width="[^"]*"/, 'width="100%"')
+    .replace(/height="[^"]*"/, 'height="100%"')
+    .replace("<svg", '<svg preserveAspectRatio="xMidYMid meet"');
+  
   return (
     <main>
       <Hero.Root>
@@ -31,8 +39,8 @@ export default async function Home() {
               variant="outline"
               className="border-gray-700 text-gray-300 hover:bg-white/5 hover:text-white text-lg h-12 px-8"
             >
-              <Github className="mr-2 h-5 w-5" />
-              Ver no GitHub
+              <Github className="ml-2 h-5 w-5" />
+              <span className="mr-2">Ver no GitHub</span>
             </Button>
           </Hero.Actions>
         </Hero.Content>
@@ -40,21 +48,10 @@ export default async function Home() {
         <Hero.Visuals>
           <Hero.Card>
             <div
-              className="w-full h-full flex items-center justify-center overflow-hidden rounded-lg [&>svg]:max-w-full [&>svg]:max-h-full"
-              dangerouslySetInnerHTML={{ __html: processedSvg }}
+              className="px-6 py-8 w-full h-full flex items-center justify-center overflow-hidden rounded-lg [&>svg]:max-w-full [&>svg]:max-h-full"
+              dangerouslySetInnerHTML={{ __html: responsiveSvg }}
             />
-            {/* <div className="space-y-3">
-              <div className="h-2 w-1/3 bg-gray-700/50 rounded animate-pulse" />
-              <div className="h-32 w-full bg-gradient-to-br from-primary/20 to-purple-500/20 rounded-md border border-white/5 flex items-center justify-center">
-                <span className="text-primary font-mono text-xs">
-                  git-cards-preview.png
-                </span>
-              </div>
-              <div className="space-y-2">
-                <div className="h-2 w-full bg-gray-800 rounded" />
-                <div className="h-2 w-5/6 bg-gray-800 rounded" />
-              </div>
-            </div> */}
+            {/* <Image src={processedSvg} alt="Profile Card" width={400} height={250} /> */}
           </Hero.Card>
         </Hero.Visuals>
       </Hero.Root>

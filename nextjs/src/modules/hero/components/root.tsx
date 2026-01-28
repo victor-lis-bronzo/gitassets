@@ -12,8 +12,6 @@ export function Root({ children, className }: HeroBaseProps) {
       <div className="px-8 w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         {children}
       </div>
-
-      {/* <div className="absolute top-0 right-0 -z-10 w-[500px] h-[500px] blur-[120px] rounded-full translate-x-1/3 -translate-y-1/4" /> */}
     </section>
   );
 }
