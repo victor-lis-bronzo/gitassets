@@ -1,5 +1,3 @@
-import { z } from "zod";
-
 import prisma, { PaymentStatus, Prisma } from "@gitcards/database";
 import { NotFoundError } from "@errors/not-found";
 

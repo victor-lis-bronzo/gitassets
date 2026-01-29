@@ -4,8 +4,8 @@ import {
   mpPayment,
   mpPreference
 } from "@lib/mercado-pago/mercado-pago";
-import { GetPaymentType } from "@gitcards/packages/schemas/mercado-pago/payment/get";
-import { GetPreferenceType } from "@gitcards/packages/schemas/mercado-pago/preference/get";
+import { GetPaymentType } from "@gitcards/packages/schemas";
+import { GetPreferenceType } from "@gitcards/packages/schemas";
 import { UserWithoutPasswordType } from "@gitcards/packages/schemas/user";
 import { CreditPackageType } from "@gitcards/packages/schemas/credit-package";
 

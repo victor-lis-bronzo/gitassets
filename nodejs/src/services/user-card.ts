@@ -10,7 +10,7 @@ import {
   GetUserCardsResponseType,
   GetUserCardResponseSchema,
   GetUserCardResponseType,
-} from "@gitcards/packages/schemas/user-card";
+} from "@gitcards/packages/schemas";
 
 import { UserIdType } from "@gitcards/packages/schemas/user";
 import z from "zod";

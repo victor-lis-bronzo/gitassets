@@ -10,10 +10,10 @@ import {
   CardTemplateWithUserSchema,
   CardTemplateWithUserType,
 } from "@gitcards/packages/schemas/card-template";
-import { UserIdType } from "@gitcards/packages/schemas/user";
+import { UserIdType } from "@gitcards/packages/schemas";
+import { UserCardType } from "@gitcards/packages/schemas";
 import { UserService } from "./user";
 import { UserCardService } from "./user-card";
-import { UserCardType } from "@gitcards/packages/schemas/user-card";
 
 export class CardTemplateService {
   static async create(

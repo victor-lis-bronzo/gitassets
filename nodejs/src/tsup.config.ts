@@ -8,4 +8,5 @@ export default defineConfig({
   dts: false,
   clean: true,
   outDir: "dist",
+  external: ["@gitcards/packages", "@gitcards/database" ],
 });
