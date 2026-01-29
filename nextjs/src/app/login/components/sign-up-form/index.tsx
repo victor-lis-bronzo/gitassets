@@ -14,8 +14,12 @@ import {
 } from "@/components/ui/form"
 import { SignUpSchema, SignUpType } from "@gitcards/packages"
 import { ArrowRight, User, Mail, Lock } from "lucide-react"
+import SignUpAction from "./actions/sign-up"
+import { toast } from "sonner"
+import { useRouter } from "next/navigation"
 
 export function SignUpForm() {
+  const router = useRouter()
   const form = useForm<SignUpType>({
     resolver: zodResolver(SignUpSchema as any),
     defaultValues: {
@@ -25,8 +29,27 @@ export function SignUpForm() {
     },
   })
 
-  function onSubmit(data: SignUpType) {
-    console.log(data)
+  async function onSubmit(data: SignUpType) {
+    try {
+      const result = await SignUpAction(data)
+
+      if (result.success) {
+        toast.success(result.message || "Conta criada com sucesso! Faça login para continuar.")
+        router.push("/login")
+      } else {
+        if (result.error) {
+          toast.error(result.error)
+        }
+        if (result.errors) {
+          Object.entries(result.errors).forEach(([key, messages]) => {
+            form.setError(key as any, { message: messages[0] })
+          })
+        }
+      }
+    } catch (error) {
+      toast.error("Erro inesperado. Tente novamente.")
+      console.error(error)
+    }
   }
 
   return (

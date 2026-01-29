@@ -1,6 +1,6 @@
 import { createTabsForm } from "@/modules/tabs-form";
-import { SignInForm } from "./components/sign-in";
-import { SignUpForm } from "./components/sign-up";
+import { SignInForm } from "./components/sign-in-form";
+import { SignUpForm } from "./components/sign-up-form";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
