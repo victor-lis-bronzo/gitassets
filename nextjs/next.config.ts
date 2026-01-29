@@ -27,6 +27,9 @@ const nextConfig: NextConfig = {
     config.externals = [...(config.externals || []), "@prisma/client"];
     return config;
   },
+  // turbopack: {
+  //   root: "../"
+  // }
 };
 
 export default nextConfig;

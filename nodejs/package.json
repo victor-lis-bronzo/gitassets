@@ -3,17 +3,17 @@
   "version": "1.0.0",
   "type": "module",
   "main": "./dist/index.js",
-  "module": "./dist/index.mjs",
+  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",      
-      "import": "./dist/index.mjs",
+      "import": "./dist/index.js",
       "require": "./dist/index.js"
     },
     "./services": {
        "types": "./dist/services/index.d.ts",
-       "import": "./dist/services/index.mjs", 
+       "import": "./dist/services/index.js", 
        "require": "./dist/services/index.js"
     }
   },
