@@ -23,7 +23,7 @@ const AuthTabs = createTabsForm(TABS_CONFIG);
 
 export default function LoginPage() {
   return (
-    <div className="flex justify-center items-center min-h-screen bg-primary-foreground">
+    <div className="flex justify-center items-center my-16 bg-primary-foreground">
       <AuthTabs.Root>
         <AuthTabs.Container defaultValue="signup" className="w-125 min-h-72">
           <AuthTabs.Header className="flex flex-col justify-center items-center pb-6">

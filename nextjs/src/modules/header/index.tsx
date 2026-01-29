@@ -2,7 +2,7 @@ import { Root } from "./components/root";
 import { Logo, Nav } from "./components/elements";
 import { Group } from "./components/elements/group";
 import { Signed, Unsigned } from "./components/elements/action";
-import { MenuItem, MenuRoot, MenuSeparator, MenuTrigger } from "./components/elements/menu";
+import { MenuItem, MenuRoot, MenuSeparator, MenuTrigger, MenuLabel } from "./components/elements/menu";
 import { MenuContent } from "./components/elements/menu/content";
 
 export const Header = {
@@ -15,9 +15,11 @@ export const Header = {
   },
   Group: Group,
   Menu: Object.assign(MenuRoot, {
+    Root: MenuRoot,
     Trigger: MenuTrigger,
     Content: MenuContent,
     Item: MenuItem,
-    Separator: MenuSeparator
+    Separator: MenuSeparator,
+    Label: MenuLabel,
   }),
 };

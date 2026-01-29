@@ -1,5 +1,7 @@
-export function Nav({ children }: { children: React.ReactNode }) {
+import { cn } from "@/lib/utils";
+
+export function Nav({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <nav className="flex gap-8 text-gray-400 items-center">{children}</nav>
+    <nav className={cn(`flex gap-8 text-gray-400 items-center`, className)}>{children}</nav>
   );
 }

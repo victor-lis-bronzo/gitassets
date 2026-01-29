@@ -89,7 +89,7 @@ export function SignInForm() {
           type="submit"
           className="w-full h-11 mt-4 text-base font-bold shadow-[0_0_10px_rgba(52,223,139,0.2)] hover:shadow-[0_0_20px_rgba(52,223,139,0.4)] transition-all duration-300"
         >
-          Entrar na Plataforma
+          {form.formState.isSubmitting ? "Entrando..." : "Entrar"}
           <ArrowRight className="ml-2 w-4 h-4" />
         </Button>
       </form>
