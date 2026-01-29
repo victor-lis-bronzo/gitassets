@@ -13,11 +13,11 @@ const nextConfig: NextConfig = {
     ]
   },
   transpilePackages: [
-    "@gitcards/nodejs",
+    // "@gitcards/nodejs",
     "@gitcards/packages",
     "@gitcards/database",
   ],
-  serverExternalPackages: ["@prisma/client", "prisma"],
+  serverExternalPackages: ["@prisma/client", "prisma", "@gitcards/nodejs"],
   webpack: (config) => {
     config.resolve.extensionAlias = {
       ".js": [".ts", ".tsx", ".js", ".jsx"],
