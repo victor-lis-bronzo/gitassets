@@ -15,7 +15,6 @@ import {
 import { UserIdType } from "@gitcards/packages/schemas/user";
 import z from "zod";
 import { CardTemplateType } from "@gitcards/packages/schemas/card-template";
-import { isJson } from "@utils";
 
 export class UserCardService {
   static async create(

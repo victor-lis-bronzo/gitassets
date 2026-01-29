@@ -14,7 +14,6 @@ import { UserIdType } from "@gitcards/packages/schemas/user";
 import { UserService } from "./user";
 import { UserCardService } from "./user-card";
 import { UserCardType } from "@gitcards/packages/schemas/user-card";
-import { isJson } from "@utils";
 
 export class CardTemplateService {
   static async create(

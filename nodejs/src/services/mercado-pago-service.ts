@@ -1,20 +1,13 @@
 import { env } from "@config/env";
 import { NotFoundError } from "@errors/not-found";
 import {
-  mpOrder,
   mpPayment,
-  mpPreference,
+  mpPreference
 } from "@lib/mercado-pago/mercado-pago";
-import { CreatePreferenceType } from "@gitcards/packages/schemas/mercado-pago/preference/create";
 import { GetPaymentType } from "@gitcards/packages/schemas/mercado-pago/payment/get";
 import { GetPreferenceType } from "@gitcards/packages/schemas/mercado-pago/preference/get";
-import crypto from "crypto";
-import { InvalidSignature } from "@errors/invalid-signature";
-import { OrderCreateData } from "mercadopago/dist/clients/order/create/types";
-import { CardTemplateType } from "@gitcards/packages/schemas/card-template";
-import { UserType, UserWithoutPasswordType } from "@gitcards/packages/schemas/user";
+import { UserWithoutPasswordType } from "@gitcards/packages/schemas/user";
 import { CreditPackageType } from "@gitcards/packages/schemas/credit-package";
-import { OrderResponse } from "mercadopago/dist/clients/order/commonTypes";
 
 export class MercadoPagoService {
   // static async createPayment({

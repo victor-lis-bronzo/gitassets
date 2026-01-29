@@ -3,12 +3,13 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 export default defineConfig({
-  entry: ["src/app.ts"],
+  entry: ["src/app.ts", "src/index.ts", "src/services/index.ts"],
   format: ["esm"],
   target: "node20",
   sourcemap: true,
-  dts: false,
+  dts: true,
   clean: true,
+  splitting: false,
   outDir: "dist",
   noExternal: ["@gitcards/packages", "@gitcards/database"],
   onSuccess: async () => {
