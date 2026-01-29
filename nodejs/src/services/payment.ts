@@ -8,9 +8,9 @@ import {
   CreatePaymentType,
   UpdatePaymentType,
   PaymentStatusType,
-} from "@gitcards/packages/schemas/payment";
+} from "@gitcards/packages";
 
-import { UserIdType } from "@gitcards/packages/schemas/user";
+import { UserIdType } from "@gitcards/packages";
 import { UserService } from "./user";
 import { CreditPackageService } from "./credit-package";
 

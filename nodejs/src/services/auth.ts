@@ -2,8 +2,8 @@ import prisma from "@gitcards/database";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { env } from "@config/env";
-import { SignInType } from "@gitcards/packages/schemas";
-import { UserType, UserWithoutPasswordType } from "@gitcards/packages/schemas";
+import { SignInType } from "@gitcards/packages";
+import { UserType, UserWithoutPasswordType } from "@gitcards/packages";
 import { AuthCodeService } from "./auth-code";
 import { InvalidCredentials } from "@errors/invalid-credentials";
 

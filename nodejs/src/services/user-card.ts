@@ -10,11 +10,10 @@ import {
   GetUserCardsResponseType,
   GetUserCardResponseSchema,
   GetUserCardResponseType,
-} from "@gitcards/packages/schemas";
+} from "@gitcards/packages";
 
-import { UserIdType } from "@gitcards/packages/schemas/user";
-import z from "zod";
-import { CardTemplateType } from "@gitcards/packages/schemas/card-template";
+import { UserIdType } from "@gitcards/packages";
+import { CardTemplateType } from "@gitcards/packages";
 
 export class UserCardService {
   static async create(

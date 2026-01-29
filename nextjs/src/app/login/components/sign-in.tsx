@@ -12,7 +12,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form"
-import { SignInSchema, SignInType } from "@gitcards/packages/schemas"
+import { SignInSchema, SignInType } from "@gitcards/packages"
 import { ArrowRight } from "lucide-react"
 import { signIn } from "next-auth/react"
 

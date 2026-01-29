@@ -4,7 +4,7 @@ import { NotFoundError } from "@errors/not-found";
 import {
   CreditPackageSchema,
   CreditPackageType,
-} from "@gitcards/packages/schemas/credit-package";
+} from "@gitcards/packages";
 
 export class CreditPackageService {
   static async findById(id: CreditPackageType["id"]): Promise<CreditPackageType> {

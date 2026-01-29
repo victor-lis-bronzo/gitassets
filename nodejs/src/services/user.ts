@@ -1,13 +1,13 @@
 import prisma from "@gitcards/database";
 import bcrypt from "bcrypt";
 import { NotFoundError } from "@errors/not-found";
-import { SignUpType } from "@gitcards/packages/schemas";
+import { SignUpType } from "@gitcards/packages";
 import {
   UserIdType,
   UserType,
   UserWithoutPasswordType,
   UpdateProfileType,
-} from "@gitcards/packages/schemas/user";
+} from "@gitcards/packages";
 import { NotAuthorizedError } from "@errors/not-authorized";
 import { InsufficientCreditsError } from "@errors/insufficient-credits";
 

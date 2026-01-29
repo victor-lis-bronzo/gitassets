@@ -2,7 +2,7 @@ import { FastifyTypedInstance } from "@/@types/fastify";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
 import { UserService } from "@/services";
-import { SendLoginCodeSchema } from "@gitcards/packages/schemas/auth/send-login-code";
+import { SendLoginCodeSchema } from "@gitcards/packages/auth/send-login-code";
 import { BadRequest, BadRequestSchema } from "@/errors/bad-request";
 import { AuthCodeService } from "@/services/auth-code";
 import { ResendService } from "@/services/resend";

@@ -3,12 +3,29 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "main": "./index.ts",
-  "types": "./index.ts",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
   "exports": {
-    "./*": "./*/index.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./schemas/*": {
+      "types": "./dist/schemas/*/index.d.ts",
+      "import": "./dist/schemas/*/index.mjs",
+      "require": "./dist/schemas/*/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch"
   },
   "dependencies": {
     "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.0"
   }
 }

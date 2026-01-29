@@ -1,5 +1,4 @@
 import prisma, { Prisma } from "@gitcards/database";
-import { z } from "zod";
 import { NotFoundError } from "@errors/not-found";
 import {
   CardTemplateIdType,
@@ -9,9 +8,9 @@ import {
   UpdateCardTemplateType,
   CardTemplateWithUserSchema,
   CardTemplateWithUserType,
-} from "@gitcards/packages/schemas/card-template";
-import { UserIdType } from "@gitcards/packages/schemas";
-import { UserCardType } from "@gitcards/packages/schemas";
+} from "@gitcards/packages";
+import { UserIdType } from "@gitcards/packages";
+import { UserCardType } from "@gitcards/packages";
 import { UserService } from "./user";
 import { UserCardService } from "./user-card";
 

@@ -5,7 +5,7 @@ import { NotFoundError } from "@/errors/not-found";
 import { PaymentService } from "@/services";
 import { CreditPackageService } from "@/services/credit-package";
 import { MercadoPagoService } from "@/services/mercado-pago-service";
-import { CreditPackageParamsSchema } from "@gitcards/packages/schemas";
+import { CreditPackageParamsSchema } from "@gitcards/packages";
 
 export async function buyCreditPackage(app: FastifyTypedInstance) {
   app.withTypeProvider<ZodTypeProvider>().post(
