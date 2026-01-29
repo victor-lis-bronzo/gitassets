@@ -160,7 +160,7 @@ export class UserCardService {
       where: { templateId },
     });
 
-    return userCards.map((userCard) => UserCardSchema.parse(userCard));
+    return userCards.map((userCard: any) => UserCardSchema.parse(userCard));
   }
 
   static async update(

@@ -76,14 +76,14 @@ export class PaymentService {
 
   static async findMany(): Promise<PaymentType[]> {
     const payments = await prisma.payment.findMany();
-    return payments.map((payment) => PaymentSchema.parse(payment));
+    return payments.map((payment: any) => PaymentSchema.parse(payment));
   }
 
   static async findManyByUserId(userId: UserIdType): Promise<PaymentType[]> {
     const payments = await prisma.payment.findMany({
       where: { userId },
     });
-    return payments.map((payment) => PaymentSchema.parse(payment));
+    return payments.map((payment: any) => PaymentSchema.parse(payment));
   }
 
   static async update(

@@ -86,7 +86,7 @@ export class CardTemplateService {
         },
       },
     });
-    return cardTemplates.map((cardTemplate) => CardTemplateWithUserSchema.parse(cardTemplate))
+    return cardTemplates.map((cardTemplate: any) => CardTemplateWithUserSchema.parse(cardTemplate))
   }
 
   static async update(

@@ -21,6 +21,6 @@ export class CreditPackageService {
 
   static async findMany(): Promise<CreditPackageType[]> {
     const creditPackages = await prisma.creditPackage.findMany();
-    return creditPackages.map((creditPackage) => CreditPackageSchema.parse(creditPackage));
+    return creditPackages.map((creditPackage: any) => CreditPackageSchema.parse(creditPackage));
   }
 }
