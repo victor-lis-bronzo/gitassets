@@ -1,4 +1,4 @@
-import { PrismaClient } from "./prisma/generated/client";
+import { PrismaClient } from "./prisma/generated/client.js";
 import { PrismaPg } from '@prisma/adapter-pg'
 
 const prismaClientSingleton = () => {
@@ -19,4 +19,4 @@ export default prisma;
 
 if (process.env.NODE_ENV !== "production") globalThis.prismaGlobal = prisma;
 
-export * from "./prisma/generated/client";
+export * from "./prisma/generated/client.js";

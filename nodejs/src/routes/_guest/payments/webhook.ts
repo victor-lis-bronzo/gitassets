@@ -4,7 +4,7 @@ import { MercadoPagoService, PaymentService } from "@/services";
 import {
   PaymentSignatureSchema,
   PaymentWebhookSchema,
-} from "@gitcards/packages/mercado-pago/payment";
+} from "@gitcards/packages";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
 

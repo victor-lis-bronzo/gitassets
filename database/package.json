@@ -3,13 +3,16 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "main": "./index.ts",
-  "types": "./index.ts",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./index.ts",
-    "./*": "./*.ts"
+    ".": "./dist/index.js",
+    "./*": "./dist/*.js"
   },
   "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
     "generate": "dotenv -e ../../.env -- prisma generate",
     "migrate": "dotenv -e ../../.env -- prisma migrate",
     "studio": "dotenv -e ../../.env -- prisma studio",
@@ -29,6 +32,7 @@
     "@types/node": "^20.19.27",
     "@types/pg": "^8.16.0",
     "prisma": "^7.3.0",
-    "tsconfig-paths": "^4.2.0"
+    "tsconfig-paths": "^4.2.0",
+    "tsup": "^8.5.0"
   }
 }
