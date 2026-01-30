@@ -10,14 +10,20 @@ const nextConfig: NextConfig = {
         port: "",
         pathname: "/**",
       },
-    ]
+    ],
   },
   transpilePackages: [
-    // "@gitcards/nodejs",
-    "@gitcards/packages",
-    "@gitcards/database",
+    // "@gitcards/api",
+    // "@gitcards/packages",
+    // "@gitcards/database",
   ],
-  serverExternalPackages: ["@prisma/client", "prisma", "@gitcards/nodejs"],
+  serverExternalPackages: [
+    "@prisma/client",
+    "prisma",
+    "@gitcards/api",
+    "@gitcards/database",
+    "@gitcards/packages",
+  ],
   webpack: (config) => {
     config.resolve.extensionAlias = {
       ".js": [".ts", ".tsx", ".js", ".jsx"],

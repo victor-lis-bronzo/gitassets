@@ -6,7 +6,7 @@
     "turbo:build": "turbo build",
     "turbo:dev": "turbo dev",
     "turbo:lint": "turbo lint",
-    "packages:build": "pnpm --filter @gitcards/nodejs build",
+    "packages:build": "pnpm --filter @gitcards/api build",
     "setup:env": "copy /Y .env nextjs\\.env && copy /Y .env nodejs\\.env && copy /Y .env database\\.env",
     "docker:up": "docker compose -f docker-compose.yaml up -d --build --force-recreate",
     "docker:cp": "docker cp backup_gitcards.dump gitcards_postgres_db:/tmp/backup.dump"
