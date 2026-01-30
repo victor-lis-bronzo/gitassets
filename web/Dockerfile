@@ -14,6 +14,11 @@ FROM base AS installer
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
+# --- CORREÇÃO AQUI ---
+# Define que estamos em ambiente de CI para evitar prompts interativos do pnpm
+ENV CI=true
+# ---------------------
+
 # Copia apenas os arquivos de definição (package.json, lockfiles) gerados pelo prune
 COPY --from=pruner /app/out/json/ .
 COPY --from=pruner /app/out/pnpm-lock.yaml ./pnpm-lock.yaml
@@ -27,7 +32,7 @@ COPY --from=pruner /app/out/full/ .
 COPY turbo.json turbo.json
 
 # Aqui o Turbo é esperto: ele só compila o que o 'web' precisa
-RUN pnpm turbo build --filter=web...
+RUN pnpm turbo build --filter=@gitcards/web...
 
 # 4. Runner: Imagem final leve
 FROM base AS runner
