@@ -1,6 +1,6 @@
 packages:
-  - "nextjs"
-  - "packages"
-  - "nodejs"
   - "database"
+  - "packages"
   - "core"
+  - "api"
+  - "web"
