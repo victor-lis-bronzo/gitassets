@@ -1,4 +1,4 @@
-import { UserRoleType } from "@gitcards/packages/user/user-role";
+import { UserRoleType } from "@gitcards/packages";
 import { FastifyReply, FastifyRequest } from "fastify";
 
 export function verifyUserType(allowedTypes: UserRoleType[]) {

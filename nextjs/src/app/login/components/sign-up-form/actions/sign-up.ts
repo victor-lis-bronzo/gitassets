@@ -1,6 +1,6 @@
 "use server";
 
-import { UserService } from "@gitcards/nodejs/services";
+import { UserService } from "@gitcards/core";
 import { SignUpSchema, SignUpType } from "@gitcards/packages";
 
 export type SignUpResponse = {

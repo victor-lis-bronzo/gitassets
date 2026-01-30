@@ -4,7 +4,7 @@ import {
   CreditPackageParamsSchema,
   GetCreditPackageResponseSchema,
 } from "@gitcards/packages";
-import { CreditPackageService } from "@/services/credit-package";
+import { CreditPackageService } from "@gitcards/core";
 
 export async function getCreditPackage(app: FastifyTypedInstance) {
   app.withTypeProvider<ZodTypeProvider>().get(

@@ -1,6 +1,6 @@
 import { FastifyTypedInstance } from "@/@types/fastify";
 import { InvalidSignature } from "@/errors/invalid-signature";
-import { MercadoPagoService, PaymentService } from "@/services";
+import { MercadoPagoService, PaymentService } from "@gitcards/core";
 import {
   PaymentSignatureSchema,
   PaymentWebhookSchema,

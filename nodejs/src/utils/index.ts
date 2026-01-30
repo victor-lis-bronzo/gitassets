@@ -1,1 +1,0 @@
-export * from './functions/is-json'
