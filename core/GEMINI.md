@@ -1,84 +1,69 @@
-# Gemini Project Context: GitCards Backend
+# Gemini Project Context: GitCards Core (@gitcards/core)
 
-This document provides a comprehensive overview of the GitCards backend project, intended to be used as a context for AI-powered development assistance.
+This directory contains the **Core Business Logic and Shared Infrastructure** for the GitCards platform. It is a shared library workspace (`@gitcards/core`) used by the API and potential future backend services.
 
 ## Project Overview
 
-This is a Fastify-based backend for the "GitCards" application. It uses a modern TypeScript stack and follows a standard Node.js project structure.
+The `core` package centralizes the domain logic, ensuring that business rules are consistent and reusable. It abstracts external services (like payment gateways and email providers) and database interactions.
 
 ### Main Technologies
 
-- **Framework**: Fastify
-- **Language**: TypeScript
-- **Database ORM**: Prisma
-- **Database**: PostgreSQL (managed via Docker)
-- **API Documentation**: Swagger (OpenAPI)
+- **Runtime:** Node.js
+- **Language:** TypeScript
+- **Build Tool:** tsup (for bundling)
+- **Validation:** Zod
+- **Database Access:** Prisma (via `@gitcards/database`)
+- **Authentication:** `jsonwebtoken` (JWT), `bcrypt`
+- **External Services:**
+    - **Mercado Pago:** Payment processing (`src/services/mercado-pago.ts`, `src/lib/mercado-pago`)
+    - **Resend:** Email delivery (`src/services/resend.ts`)
+- **Framework Utils:** Fastify types/utilities (specifically for error handling)
 
-### Architecture
+## Architecture
 
-The project is structured as a typical Node.js application with a strong focus on **Services and Routes**. This architecture promotes clear separation of concerns, with routes handling request parsing and response formatting, and services encapsulating business logic and data manipulation.
-- All types must be strictly created and manipulated within `src/schemas`. This includes zod schemas for request validation and response shaping. Global types that are not module-specific must be placed in `src/schemas/_global`.
-- All database interactions must be handled through services located in `src/services`.
-- Schemas should be structured around mutations (CREATE, UPDATE, DELETE, etc.). Crucially, these schemas must be highly reusable, primarily defined as extensions of the main entity schema. 
-- Schemas should be organized by "mutatons files", like `CreateUserSchema`, `UpdateUserSchema`, needs to be in their own files within the `src/schemas/user/create` and `src/schemas/user/update` directory.
+This package is designed as a library, not a standalone server. It exports services, configurations, and utilities to be consumed by the `@gitcards/api` workspace.
 
-- It uses `Prisma` for database access, with the schema defined in `prisma/models`.
-- The application is divided into feature-based routes like `AuthRoutes` and `GuestRoutes`.
-- It uses `zod` for validating request payloads.
-- The application is containerized using Docker, with a `docker-compose.yaml` file for setting up the PostgreSQL database (assumed, as there is a docker-compose script in `package.json`).
+### Key Components
+
+1.  **Services (`src/services/`)**:
+    - Contains the bulk of the business logic.
+    - Implemented typically as static classes (e.g., `AuthService`, `PaymentService`).
+    - Handles interactions with the database and external APIs.
+    - **Example:** `AuthService` handles `signIn`, `signInWithCode`, and `generateToken`.
+
+2.  **Configuration (`src/config/env.ts`)**:
+    - Centralized environment variable validation using **Zod**.
+    - Loads `.env` variables and ensures all required keys (Database URL, API Keys, Secrets) are present.
+    - **Note:** This configuration is used by the consumer applications to ensure the runtime environment is valid.
+
+3.  **Error Handling (`src/errors/`)**:
+    - Defines custom error classes (e.g., `InvalidCredentials`, `InsufficientCreditsError`).
+    - Exports a centralized **Fastify Error Handler** (`error-handler.ts`) that standardizes API error responses (formatting Zod errors, handling custom exceptions).
+
+4.  **Utilities (`src/utils/`)**:
+    - Shared helper functions (e.g., `get-html.ts`, `is-json.ts`).
 
 ## Building and Running
 
-### Prerequisites
+Since this is a library, "running" typically means building it or watching for changes during development.
 
-- Node.js and pnpm
-- Docker
+### Scripts
 
-<!-- ### Setup
-
-1.  Install dependencies for the Node.js application:
-
+- **Build:**
     ```bash
-    pnpm install
+    pnpm build
     ```
+    Uses `tsup` to bundle the code into the `dist/` directory.
 
-2.  Create a `.env` file in the root directory with the following variables for the database connection:
-    ```
-    DATABASE_URL="postgresql://<user>:<password>@localhost:5432/<database>"
-    ```
-    Replace `<user>`, `<password>`, and `<database>` with your own values.
-
-### Running the Application
-
-1.  Start the PostgreSQL database using Docker:
-
+- **Development (Watch Mode):**
     ```bash
-    pnpm run docker-compose
+    pnpm dev
     ```
-
-2.  Run the Node.js application in development mode:
-    ```bash
-    pnpm run dev
-    ``` -->
-
-The application will be available at `http://localhost:3000`.
-Swagger API documentation is available at `http://localhost:3000/`.
-
-### Key Scripts
-
-- `pnpm run dev`: Start the application in development mode with watch.
-- `pnpm run build`: Build the application for production. 
-- `pnpm run start`: Start the application in production mode.
-- `pnpm run docker-compose`: Start the PostgreSQL database using Docker.
-- `pnpm run generate`: Generate the Prisma client.
-- `pnpm run migrate`: Create and apply a new database migration.
-- `pnpm run studio`: Open the Prisma Studio to view and edit data.
-- `pnpm run seed`: Seed the database with initial data.
-Obs: Only the developer should run these commands; the AI does not need to execute them.
+    Runs `tsup --watch` to automatically rebuild on changes.
 
 ## Development Conventions
 
-- **Coding Style**: The project uses Prettier for code formatting, but there is no explicit linting configuration found.
-- **Commits**: No formal convention is established, but it is recommended to follow conventional commit standards.
-- **API**: The API is documented using Swagger. DTOs are defined with `zod` and are used for request validation.
-- **Database**: The database schema is managed with Prisma. It's important to note that the `UserCard` model is missing a relation to the `User` and `CardTemplate` models. This should be addressed to ensure data integrity.
+- **Services:** All business logic should reside in `src/services`. Do not put business rules in the API routes.
+- **Environment Variables:** If you add a new environment variable, you **must** update `src/config/env.ts` to validate it.
+- **Error Handling:** Throw custom errors from `src/errors` within services. Do not send HTTP responses directly from services. Let the `error-handler` in the API layer manage the response.
+- **Imports:** Use the defined aliases (e.g., `@config/*`, `@errors/*`) as configured in `tsconfig.json` and `package.json`.

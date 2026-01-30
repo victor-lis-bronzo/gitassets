@@ -1,93 +1,119 @@
 # Gemini Project Context: GitCards
 
-## Keybindings
-- **CTRL + F**: Search within this document.
-- **CTRL + ENTER**: Break line creating a new paragraph (without submitting).
+This document provides a comprehensive overview of the GitCards project, a platform for selling and displaying dynamic SVG assets for GitHub profiles. It is structured as a monorepo using TurboRepo.
 
-This document provides a comprehensive overview of the GitCards monorepo project, intended to be used as a context for AI-powered development assistance. The project is a full-stack application with a Next.js frontend and a Node.js (Fastify) backend.
+## Project Overview
 
-## Global Conventions
+**GitCards** transforms GitHub profiles with premium, dynamic SVG cards.
+- **Goal:** Provide developers with high-quality, lightweight, and customizable assets to professionalize their `README.md`.
+- **Monorepo Strategy:** The project uses **TurboRepo** to manage multiple packages and applications in a single repository.
 
-- **Typings RULE**: The `nextjs` and `nodejs` packages **MUST NOT** contain individual or "local" TypeScript typings. **ALL** type definitions **MUST** be centralized in the `packages/schemas` directory to ensure consistency and a single source of truth across the monorepo. Any new typings must be added there, and existing local typings must be migrated.
+### Architecture & Modules
 
-## Frontend (Next.js)
+The project is divided into the following workspaces:
 
-This is a [Next.js](https://nextjs.org/) project bootstrapped with `create-next-app`. It serves as the frontend for the Git Cards application. The project uses the App Router paradigm introduced in Next.js 13.
-
-### Main Technologies
-
-- **Framework**: Next.js
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **UI Framework**: React
-- **UI Components**: Shadcn/ui (Radix UI Primitives), Lucide React, Phosphor Icons
-- **State Management & Data Fetching**:
-    - **TanStack Query**: Asynchronous state management and API caching.
-- **Forms & Validation**: React Hook Form, Zod
-- **Authentication**: NextAuth.js
-- **Networking**: React Query (Axios)
-
-### Architecture
-
-The project follows a modular structure using the Next.js App Router, emphasizing separation of concerns through specialized directories.
-
-- **`src/app`**: Contains the main application routes, layouts, and providers.
-    - **`(authenticated)`**: Route group for pages requiring authentication.
-    - **`api/auth`**: NextAuth.js route handlers.
-    - **`guest`**: Public routes for guests.
-    - **`login`**: Authentication pages.
-    - **`ui`**: This directory contains visual reference components and pages (`/ui/marketplace`, `/ui/customize`, `/ui/profile`, `/ui/sign`). **These files should not be altered, as they serve purely as visual examples and will not be integrated into the final application logic.**
-- **`src/modules`**: Encapsulates feature-specific logic and UI components.
-- **`src/components`**: Reusable UI components.
-- **`src/hooks`**: Custom React hooks, especially for API calls using TanStack Query.
-- **`src/lib`**: Utility libraries and configurations (e.g., Axios clients).
-- **`src/config`**: Configuration files (e.g., environment variable validation).
-
-### Building and Running (in `./nextjs`)
-
-- **Install dependencies**: `pnpm install`
-- **Run development server**: `pnpm run dev` (http://localhost:3000)
-- **Build for production**: `pnpm run build`
-- **Start production server**: `pnpm run start`
-
-### Development Conventions
-
-- **Styling**: Utility-first CSS with Tailwind CSS.
-- **Data Fetching**: API calls are abstracted into custom hooks in `src/hooks/api`.
-- **Path Aliases**: `@/*` maps to `src/*`.
-
-## Backend (Node.js)
-
-This is a Fastify-based backend for the "GitCards" application.
+- **`web`** (`@gitcards/web`): The frontend application built with **Next.js 16 (App Router)** and **React 19**. It handles the marketplace, user dashboard, and checkout flows. Styled with Tailwind CSS.
+- **`api`** (`@gitcards/api`): The RESTful API built with **Fastify**. It handles user management, payment processing (Mercado Pago), and asset delivery.
+    - Follows a **Service/Route** pattern.
+    - Uses **Zod** for validation.
+- **`core`** (`@gitcards/core`): Contains the core business logic, services, and shared utilities. This separates the logic from the HTTP layer (API).
+    - Database interactions happen here via Prisma services.
+- **`database`** (`@gitcards/database`): Manages the **PostgreSQL** database schema, migrations, and the **Prisma Client**.
+- **`packages`** (`@gitcards/packages`): Shared libraries, primarily **Zod schemas** and TypeScript types used by both frontend and backend to ensure type safety across the network boundary.
 
 ### Main Technologies
 
-- **Framework**: Fastify
-- **Language**: TypeScript
-- **Database ORM**: Prisma
-- **Database**: PostgreSQL (managed via Docker)
-- **API Documentation**: Swagger (OpenAPI)
+- **Runtime:** Node.js
+- **Package Manager:** pnpm
+- **Monorepo Tool:** TurboRepo
+- **Frontend:** Next.js 16, React 19, Tailwind CSS, Lucide React
+- **Backend:** Fastify
+- **Database:** PostgreSQL, Prisma ORM
+- **Infrastructure:** Docker, Nginx (for proxy/production)
 
-### Architecture
+## Building and Running
 
-- **`src/services`**: Encapsulates business logic and database interactions.
-- **`src/routes`**: Handles request parsing and response formatting.
-- **`src/schemas`**: Contains Zod schemas for request validation and response shaping.
-- **`prisma/models`**: Defines the database schema.
-- The application is containerized using Docker.
+### Prerequisites
+- Node.js (>= 18)
+- pnpm (`npm install -g pnpm`)
+- Docker & Docker Compose
 
-### Building and Running (in `./nodejs`)
+### Setup
 
-- **Prerequisites**: Node.js, pnpm, Docker
-- **Run development server**: `pnpm run dev` (http://localhost:3001 - assuming different port from frontend)
-- **Start database**: `pnpm run docker-compose`
-- **Build for production**: `pnpm run build`
-- **Run migrations**: `pnpm run migrate`
-- **Seed database**: `pnpm run seed`
+1.  **Environment Variables:**
+    Copy the `.env.example` to `.env` in the root directory and populate it.
+    ```bash
+    cp .env.example .env
+    ```
+    The root `pnpm run setup:env` script copies this root `.env` to the respective sub-packages (`web`, `api`, `database`).
 
-### Development Conventions
+2.  **Install Dependencies:**
+    ```bash
+    pnpm install
+    ```
 
-- **API**: The API is documented using Swagger, with DTOs defined via Zod.
-- **Database**: The database schema is managed with Prisma.
+3.  **Start Infrastructure (Database):**
+    ```bash
+    pnpm run docker:up
+    ```
+    This starts PostgreSQL and any other required services defined in `docker-compose.yaml`.
 
-*This document was generated by an AI assistant by combining information from `nextjs/GEMINI.md` and `nodejs/GEMINI.md`.*
+4.  **Database Setup:**
+    Initialize the database using the scripts in the `database` workspace.
+    ```bash
+    # Run migrations
+    pnpm --filter @gitcards/database migrate
+    # Seed data (if available)
+    pnpm --filter @gitcards/database seed
+    ```
+
+### Running Development Server
+
+To start all applications (frontend, backend, etc.) in development mode:
+
+```bash
+pnpm run turbo:dev
+```
+- **Web:** http://localhost:3000
+- **API:** http://localhost:3001 (or as configured)
+
+### Build
+
+To build the entire project for production:
+
+```bash
+pnpm run turbo:build
+```
+
+## Development Conventions
+
+### Backend & Core (`api` / `core`)
+- **Service-Route Pattern:** Routes (`api/src/routes`) handle HTTP request/response, validation, and authorization. Services (`core/src/services`) contain the actual business rules and database calls.
+- **Schemas:**
+    - Use **Zod** for all validation.
+    - Schemas should be strictly organized. Global/Shared schemas reside in `@gitcards/packages` or `src/schemas/_global`.
+    - Mutation schemas (Create/Update) should be in dedicated files (e.g., `src/schemas/user/create/index.ts`).
+- **Database:**
+    - All DB access is through **Prisma**.
+    - Do not write raw SQL unless absolutely necessary.
+    - Update `database/prisma/models/*.prisma` for schema changes, then run `pnpm --filter @gitcards/database generate` (or `migrate` dev).
+
+### Frontend (`web`)
+- **Next.js App Router:** Use the `app/` directory structure.
+- **Styling:** Tailwind CSS.
+- **State Management:** React Query (`@tanstack/react-query`) for server state.
+- **Forms:** `react-hook-form` integrated with `zod` resolvers.
+
+### Commits
+- Follow conventional commit messages (e.g., `feat: add user login`, `fix: resolve payment bug`).
+
+## Key File Locations
+
+- **Root:**
+    - `docker-compose.yaml`: Infrastructure definition.
+    - `turbo.json`: TurboRepo configuration.
+- **`web/`**: Frontend source.
+- **`api/`**: API source.
+- **`core/`**: Shared logic.
+- **`database/`**: Prisma schema and migrations.
+- **`packages/`**: Shared schemas/types.

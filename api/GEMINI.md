@@ -1,84 +1,88 @@
-# Gemini Project Context: GitCards Backend
+# Gemini Project Context: GitCards API
 
-This document provides a comprehensive overview of the GitCards backend project, intended to be used as a context for AI-powered development assistance.
+This document provides a comprehensive overview of the `@gitcards/api` package, the backend RESTful API service for the GitCards platform.
 
 ## Project Overview
 
-This is a Fastify-based backend for the "GitCards" application. It uses a modern TypeScript stack and follows a standard Node.js project structure.
+**@gitcards/api** is a **Fastify**-based application that serves as the HTTP interface for GitCards. It is responsible for handling client requests, validation, authentication, and routing, while delegating core business logic and database interactions to the `@gitcards/core` workspace.
 
-### Main Technologies
+### Key Characteristics
 
-- **Framework**: Fastify
-- **Language**: TypeScript
-- **Database ORM**: Prisma
-- **Database**: PostgreSQL (managed via Docker)
-- **API Documentation**: Swagger (OpenAPI)
+-   **Framework:** Fastify (v5)
+-   **Language:** TypeScript
+-   **Architecture:** Monorepo package (`api` depends on `core`, `database`, `packages`).
+-   **Validation:** Zod (via `fastify-type-provider-zod`).
+-   **Documentation:** Swagger/OpenAPI auto-generated (available at `/` in development).
 
-### Architecture
+## Architecture & Data Flow
 
-The project is structured as a typical Node.js application with a strong focus on **Services and Routes**. This architecture promotes clear separation of concerns, with routes handling request parsing and response formatting, and services encapsulating business logic and data manipulation.
-- All types must be strictly created and manipulated within `src/schemas`. This includes zod schemas for request validation and response shaping. Global types that are not module-specific must be placed in `src/schemas/_global`.
-- All database interactions must be handled through services located in `src/services`.
-- Schemas should be structured around mutations (CREATE, UPDATE, DELETE, etc.). Crucially, these schemas must be highly reusable, primarily defined as extensions of the main entity schema. 
-- Schemas should be organized by "mutatons files", like `CreateUserSchema`, `UpdateUserSchema`, needs to be in their own files within the `src/schemas/user/create` and `src/schemas/user/update` directory.
+1.  **Request Handling:**
+    -   Requests enter via `src/app.ts`.
+    -   Global middlewares (CORS, Request Logging) are applied.
+    -   Routes are registered from `src/routes`.
 
-- It uses `Prisma` for database access, with the schema defined in `prisma/models`.
-- The application is divided into feature-based routes like `AuthRoutes` and `GuestRoutes`.
-- It uses `zod` for validating request payloads.
-- The application is containerized using Docker, with a `docker-compose.yaml` file for setting up the PostgreSQL database (assumed, as there is a docker-compose script in `package.json`).
+2.  **Routing & Validation:**
+    -   Routes are defined in `src/routes` (e.g., `_guest`, `credit-packages`).
+    -   **Validation:** Request params, querystrings, and bodies are validated using **Zod** schemas. Shared schemas are imported from `@gitcards/packages`.
+    -   **Authentication:** Protected routes use the `authenticate` middleware (`src/middlewares/authenticate.ts`) which populates `request.user`.
 
-## Building and Running
+3.  **Business Logic:**
+    -   **Strict Separation:** This package primarily orchestrates HTTP flow. It **does not** contain direct database logic.
+    -   **Services:** Routes import and call services from `@gitcards/core` (e.g., `CreditPackageService`, `PaymentService`).
+    -   **Integrations:** External integrations (like Mercado Pago) are also abstracted in `core` or `lib` (though `src/lib/mercado-pago` exists here, usage patterns favor `core` services).
+
+## Directory Structure
+
+```text
+src/
+├── app.ts              # Application entry point, plugin registration
+├── @types/             # TypeScript type augmentations (Fastify, etc.)
+├── config/             # Environment variable validation (env.ts)
+├── errors/             # Custom error classes (BadRequest, NotFound, etc.)
+├── lib/                # Local utilities/integrations
+├── middlewares/        # HTTP Middlewares (authenticate, print-request-data)
+└── routes/             # Route controllers
+    ├── _guest/         # Public routes (Auth, Webhooks)
+    └── credit-packages/# Protected routes
+```
+
+## Environment Variables
+
+The application is configured via environment variables, validated in `src/config/env.ts`.
+
+| Variable | Description |
+| :--- | :--- |
+| `DATABASE_URL` | PostgreSQL connection string |
+| `JWT_SECRET` | Secret for signing JWTs |
+| `NODEJS_PORT` | Port to listen on (default: 3435) |
+| `NODE_ENV` | `development`, `production`, or `test` |
+| `CORS_ORIGIN` | Allowed CORS origin |
+| `MERCADO_PAGO_*` | Mercado Pago credentials and webhook config |
+| `RESEND_*` | Resend API key and email settings |
+
+## Development & Usage
 
 ### Prerequisites
+-   Node.js & pnpm
+-   Running infrastructure (PostgreSQL) via Docker.
+-   Dependencies installed in the monorepo root.
 
-- Node.js and pnpm
-- Docker
+### Commands
 
-<!-- ### Setup
+| Command | Description |
+| :--- | :--- |
+| `pnpm dev` | Starts the development server with watch mode (`tsx watch`). |
+| `pnpm build` | Builds the project using `tsup` to `dist/`. |
+| `pnpm start` | Runs the production build (`node dist/app.js`). |
+| `pnpm docker-compose` | Starts required infrastructure (e.g., PostgreSQL). |
 
-1.  Install dependencies for the Node.js application:
+### Development Flow
+1.  **Add Route:** Create a new file in `src/routes/<feature>/<action>.ts`.
+2.  **Define Schema:** Use Zod to define input/output schemas (prefer importing shared schemas from `@gitcards/packages`).
+3.  **Implement Logic:** Call services from `@gitcards/core`. Do not write raw Prisma/SQL queries in this package.
+4.  **Register:** Register the new route in the feature's index file and ensure the feature is registered in `app.ts`.
 
-    ```bash
-    pnpm install
-    ```
-
-2.  Create a `.env` file in the root directory with the following variables for the database connection:
-    ```
-    DATABASE_URL="postgresql://<user>:<password>@localhost:5432/<database>"
-    ```
-    Replace `<user>`, `<password>`, and `<database>` with your own values.
-
-### Running the Application
-
-1.  Start the PostgreSQL database using Docker:
-
-    ```bash
-    pnpm run docker-compose
-    ```
-
-2.  Run the Node.js application in development mode:
-    ```bash
-    pnpm run dev
-    ``` -->
-
-The application will be available at `http://localhost:3000`.
-Swagger API documentation is available at `http://localhost:3000/`.
-
-### Key Scripts
-
-- `pnpm run dev`: Start the application in development mode with watch.
-- `pnpm run build`: Build the application for production. 
-- `pnpm run start`: Start the application in production mode.
-- `pnpm run docker-compose`: Start the PostgreSQL database using Docker.
-- `pnpm run generate`: Generate the Prisma client.
-- `pnpm run migrate`: Create and apply a new database migration.
-- `pnpm run studio`: Open the Prisma Studio to view and edit data.
-- `pnpm run seed`: Seed the database with initial data.
-Obs: Only the developer should run these commands; the AI does not need to execute them.
-
-## Development Conventions
-
-- **Coding Style**: The project uses Prettier for code formatting, but there is no explicit linting configuration found.
-- **Commits**: No formal convention is established, but it is recommended to follow conventional commit standards.
-- **API**: The API is documented using Swagger. DTOs are defined with `zod` and are used for request validation.
-- **Database**: The database schema is managed with Prisma. It's important to note that the `UserCard` model is missing a relation to the `User` and `CardTemplate` models. This should be addressed to ensure data integrity.
+## Key Files
+-   **`src/app.ts`**: The "main" file. Check here to see how the app is wired together.
+-   **`package.json`**: Dependencies and scripts. Note workspace dependencies (`workspace:*`).
+-   **`src/config/env.ts`**: The single source of truth for configuration.
