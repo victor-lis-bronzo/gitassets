@@ -1,38 +1,59 @@
-# Use uma imagem base do Node.js
-FROM node:20-slim
+FROM node:20-alpine AS base
 
-# Enable corepack for pnpm support
-RUN corepack enable && corepack prepare pnpm@latest --activate
+# 1. Prune: Separa apenas o necessário para a 'api'
+FROM base AS pruner
+RUN apk add --no-cache libc6-compat
+WORKDIR /app
+RUN npm install -g turbo
+COPY . .
+# O scope aqui deve ser o nome exato que está no package.json da API
+RUN turbo prune @gitcards/api --docker
 
-# Install OpenSSL (required for Prisma)
-RUN apt-get update -y && apt-get install -y openssl ca-certificates && rm -rf /var/lib/apt/lists/*
-
-# Defina o diretório de trabalho raiz
+# 2. Install & Build: Instala e compila
+FROM base AS installer
+RUN apk add --no-cache libc6-compat openssl
 WORKDIR /app
 
-# Copie os arquivos de dependência do workspace
-COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
+# Copia os arquivos de definição
+COPY --from=pruner /app/out/json/ .
+COPY --from=pruner /app/out/pnpm-lock.yaml ./pnpm-lock.yaml
 
-# Copie os pacotes compartilhados
-COPY packages ./packages
+# Instala todas as dependências (incluindo devDeps para o build)
+RUN corepack enable && corepack prepare pnpm@latest --activate
+RUN pnpm install --frozen-lockfile
 
-# Copie o pacote de banco de dados
-COPY database ./database
+# Copia o código fonte
+COPY --from=pruner /app/out/full/ .
+COPY turbo.json turbo.json
 
-# Copie a aplicação nodejs
-COPY nodejs ./nodejs
+# Gera o Prisma Client (importante garantir que isso rode antes do build se não estiver no postinstall)
+RUN pnpm turbo build --filter=@gitcards/api...
 
-# Instale as dependências no nível do workspace
-RUN pnpm install
+# Limpa dependências de desenvolvimento para deixar a imagem menor
+RUN pnpm prune --prod
 
-# Mude para o diretório da aplicação para buildar
-WORKDIR /app/nodejs
+# 3. Runner: Imagem final de produção
+FROM base AS runner
+WORKDIR /app
 
-# Build da aplicação
-RUN pnpm run build
+# Cria usuário para segurança (não rodar como root)
+RUN addgroup --system --gid 1001 nodejs
+RUN adduser --system --uid 1001 fastify
 
-# Exponha a porta da aplicação
+# Instala OpenSSL (Obrigatório para o Prisma Client no Alpine)
+RUN apk add --no-cache openssl
+
+# Copia tudo do installer já limpo e compilado
+# Diferente do Next.js, aqui precisamos da estrutura do workspace para os symlinks funcionarem
+COPY --from=installer --chown=fastify:nodejs /app .
+
+USER fastify
+
+# Define o diretório de trabalho para dentro do pacote da API
+WORKDIR /app/api
+
 EXPOSE 3435
+ENV PORT 3435
 
-# Comando para iniciar a aplicação
-CMD ["/bin/sh", "-c", "pnpm start"]
+# O comando deve apontar para o arquivo compilado pelo tsup
+CMD ["node", "dist/app.js"]

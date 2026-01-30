@@ -7,7 +7,7 @@ WORKDIR /app
 RUN npm install -g turbo
 COPY . .
 # A flag --docker gera uma pasta 'out' com os package.jsons isolados
-RUN turbo prune web --docker
+RUN turbo prune @gitcards/web --docker
 
 # 2. Install: Instala dependências usando os arquivos podados
 FROM base AS installer

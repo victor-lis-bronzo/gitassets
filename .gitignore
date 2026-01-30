@@ -65,7 +65,7 @@ log.txt
 *.swo
 *.dump
 
-pnpm-lock.yaml
+# pnpm-lock.yaml
 
 # .turbo
 .turbo/*
