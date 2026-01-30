@@ -56,7 +56,7 @@ pids
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
 # Specific project files to ignore
-nginx/domains.env
+config/nginx/domains.env
 log.txt
 
 # Backup files
@@ -64,7 +64,6 @@ log.txt
 *.swp
 *.swo
 *.dump
-nginx/domains.env
 
 pnpm-lock.yaml
 
