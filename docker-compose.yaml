@@ -92,7 +92,7 @@ services:
     networks:
       - gitcards-network
     depends_on:
-      - nodejs
+      - api
       - web
     command: >
       /bin/sh -c "envsubst '$$GITCARDS_API_DOMAIN $$GITCARDS_WEB_DOMAIN' < /etc/nginx/templates/nginx.conf.template > /etc/nginx/conf.d/default.conf
