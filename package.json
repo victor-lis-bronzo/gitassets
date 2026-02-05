@@ -6,9 +6,8 @@
     "turbo:build": "turbo build",
     "turbo:dev": "turbo dev",
     "turbo:lint": "turbo lint",
-    "setup:env": "copy /Y .env nextjs\\.env && copy /Y .env nodejs\\.env && copy /Y .env database\\.env",
-    "docker:up": "docker compose -f docker-compose.yaml up -d --build --force-recreate",
-    "docker:cp": "docker cp backup_gitcards.dump gitcards_postgres_db:/tmp/backup.dump"
+    "setup:env": "copy /Y .env web\\.env && copy /Y .env api\\.env && copy /Y .env core\\.env && copy /Y .env database\\.env && copy /Y .env packages\\.env",
+    "docker:up": "pnpm setup:env && docker compose -f docker-compose.yaml up -d --build --force-recreate"
   },
   "devDependencies": {
     "dotenv-cli": "^11.0.0",
