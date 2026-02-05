@@ -48,7 +48,7 @@ export default async function Home() {
         <Hero.Visuals>
           <Hero.Card>
             <div
-              className="px-6 py-8 w-full h-full flex items-center justify-center overflow-hidden rounded-lg [&>svg]:max-w-full [&>svg]:max-h-full"
+              className="px-6 py-10 w-full h-full flex items-center justify-center overflow-hidden rounded-lg [&>svg]:max-w-full [&>svg]:max-h-full"
               dangerouslySetInnerHTML={{ __html: responsiveSvg }}
             />
             {/* <Image src={processedSvg} alt="Profile Card" width={400} height={250} /> */}

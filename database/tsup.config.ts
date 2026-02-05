@@ -2,7 +2,7 @@ import { defineConfig } from "tsup";
 
 export default defineConfig({
   entry: ["index.ts"],
-  format: ["cjs", "esm"],
+  format: ["esm"],
   target: "node20",
   sourcemap: true,
   dts: true,

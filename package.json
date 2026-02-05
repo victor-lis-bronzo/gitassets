@@ -2,10 +2,10 @@
   "name": "gitcards",
   "private": true,
   "scripts": {
-    "turbo:clean": "turbo clean",
-    "turbo:build": "turbo build",
-    "turbo:dev": "turbo dev",
-    "turbo:lint": "turbo lint",
+    "clean": "turbo clean",
+    "build": "turbo build",
+    "dev": "turbo dev",
+    "lint": "turbo lint",
     "setup:env": "copy /Y .env web\\.env && copy /Y .env api\\.env && copy /Y .env core\\.env && copy /Y .env database\\.env && copy /Y .env packages\\.env",
     "docker:up": "pnpm setup:env && docker compose -f docker-compose.yaml up -d --build --force-recreate"
   },
