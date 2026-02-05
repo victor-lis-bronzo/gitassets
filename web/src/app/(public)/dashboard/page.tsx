@@ -1,6 +1,7 @@
 import { Hero } from "@/modules/hero";
 import { Button } from "@/components/ui/button";
 import { Github } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export default async function Home() {
   const processedSvg = await fetch(
@@ -8,10 +9,12 @@ export default async function Home() {
   ).then((res) => res.text());
 
   const responsiveSvg = processedSvg
-    .replace(/width="[^"]*"/, 'width="100%"')
-    .replace(/height="[^"]*"/, 'height="100%"')
-    .replace("<svg", '<svg preserveAspectRatio="xMidYMid meet"');
-  
+    .replace(/width="[^"]*"/, 'width="90%"')
+    .replace(/height="[^"]*"/, 'height="90%"')
+    .replace(
+      "<svg",
+      '<svg preserveAspectRatio="xMidYMid meet" style="margin: auto;"',
+    );
   return (
     <main>
       <Hero.Root>
@@ -45,13 +48,18 @@ export default async function Home() {
           </Hero.Actions>
         </Hero.Content>
 
-        <Hero.Visuals>
+        <Hero.Visuals className="max-[400px]:hidden">
           <Hero.Card>
             <div
-              className="px-6 py-10 w-full h-full flex items-center justify-center overflow-hidden rounded-lg [&>svg]:max-w-full [&>svg]:max-h-full"
-              dangerouslySetInnerHTML={{ __html: responsiveSvg }}
-            />
-            {/* <Image src={processedSvg} alt="Profile Card" width={400} height={250} /> */}
+              className={cn(
+                "w-full h-full flex items-center justify-center pt-6",
+              )}
+            >
+              <div
+                className="w-full h-full"
+                dangerouslySetInnerHTML={{ __html: responsiveSvg }}
+              />
+            </div>
           </Hero.Card>
         </Hero.Visuals>
       </Hero.Root>
