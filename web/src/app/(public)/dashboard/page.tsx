@@ -82,6 +82,7 @@ export default async function Home() {
             icon={ShoppingBag}
             title="Marketplace Global"
             description="Acesse uma loja de templates repleta de opções. Encontre o design perfeito para o seu stack ou README."
+            href="/marketplace"
           />
 
           <Features.Card

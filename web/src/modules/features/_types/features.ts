@@ -10,4 +10,5 @@ export type FeatureCardProps = {
   title: string;
   description: string;
   className?: string;
+  href?: string;
 };
