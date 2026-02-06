@@ -29,7 +29,7 @@ export function SignInForm() {
     signIn("credentials", {
       email: data.email,
       password: data.password,
-      callbackUrl: "/dashboard",
+      callbackUrl: "/",
     })
   }
 
@@ -84,7 +84,6 @@ export function SignInForm() {
           )}
         />
 
-        {/* Botão de Submit com "Glow" e Identidade */}
         <Button
           type="submit"
           className="w-full h-11 mt-4 text-base font-bold shadow-[0_0_10px_rgba(52,223,139,0.2)] hover:shadow-[0_0_20px_rgba(52,223,139,0.4)] transition-all duration-300"

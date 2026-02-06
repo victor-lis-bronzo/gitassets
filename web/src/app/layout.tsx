@@ -88,7 +88,7 @@ export default async function RootLayout({
 
                   <Header.Menu.Separator />
 
-                  <Header.Action.Signed href="/dashboard">
+                  <Header.Action.Signed href="/">
                     <UserCircle2 className="mr-2 size-4.5" />
                     <span>Perfil</span>
                   </Header.Action.Signed>
