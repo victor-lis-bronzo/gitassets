@@ -1,7 +1,8 @@
 import { Hero } from "@/modules/hero";
 import { Button } from "@/components/ui/button";
-import { Github } from "lucide-react";
+import { Coins, Github, Palette, ShoppingBag } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Features } from "@/modules/features";
 
 export default async function Home() {
   const processedSvg = await fetch(
@@ -48,7 +49,7 @@ export default async function Home() {
           </Hero.Actions>
         </Hero.Content>
 
-        <Hero.Visuals className="max-[400px]:hidden">
+        <Hero.Visuals className="max-[500px]:hidden">
           <Hero.Card>
             <div
               className={cn(
@@ -63,6 +64,33 @@ export default async function Home() {
           </Hero.Card>
         </Hero.Visuals>
       </Hero.Root>
+
+      <Features.Root className="bg-gradient-to-b from-transparent to-black/10">
+        <Features.Header
+          title="Ecossistema Completo"
+          subtitle="Tudo o que você precisa para destacar seu perfil profissional e projetos."
+        />
+
+        <Features.Grid>
+          <Features.Card
+            icon={Palette}
+            title="Editor WYSIWYG"
+            description="Personalize cores, fontes e dados em tempo real. Fácil integração com seu GitHub e preview instantâneo."
+          />
+
+          <Features.Card
+            icon={ShoppingBag}
+            title="Marketplace Global"
+            description="Acesse uma loja de templates repleta de opções. Encontre o design perfeito para o seu stack ou README."
+          />
+
+          <Features.Card
+            icon={Coins}
+            title="Preços Acessíveis"
+            description="Sistema de créditos flexível e de baixo custo pensado para devs. Compre seus assets com facilidade e sem surpresas."
+          />
+        </Features.Grid>
+      </Features.Root>
     </main>
   );
 }
