@@ -7,7 +7,7 @@ export function Card({ children, className }: HeroCardProps) {
     <div
       className={cn(
         "relative w-full max-w-2xl aspect-[16/10] bg-gray-900/40 border border-white/10 rounded-xl p-4",
-        "backdrop-blur-sm shadow-2xl shadow-[#2DDC84]/20",
+        "backdrop-blur-sm shadow-2xl shadow-foreground/20",
 
         "transform transition-all duration-700 ease-out hover:scale-[1.02]",
 

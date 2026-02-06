@@ -37,18 +37,18 @@ export default async function RootLayout({
 
             <Header.Logo>
               <span className="text-white font-bold text-xl">Git</span>
-              <span className="text-[#2DDC84] font-bold text-xl">Cards</span>
+              <span className="text-foreground font-bold text-xl">Cards</span>
             </Header.Logo>
 
             <div className="hidden md:flex flex-1 items-center gap-6 justify-end lg:justify-between lg:gap-0">
               <Header.Nav className="lg:mx-auto">
-                <Link href="#" className="hover:text-[#2DDC84] transition-colors text-sm font-medium text-muted-foreground">
+                <Link href="#" className="hover:text-foreground transition-colors text-sm font-medium text-muted-foreground">
                   Marketplace
                 </Link>
-                <Link href="#" className="hover:text-[#2DDC84] transition-colors text-sm font-medium text-muted-foreground">
+                <Link href="#" className="hover:text-foreground transition-colors text-sm font-medium text-muted-foreground">
                   Como Funciona
                 </Link>
-                <Link href="#" className="hover:text-[#2DDC84] transition-colors text-sm font-medium text-muted-foreground">
+                <Link href="#" className="hover:text-foreground transition-colors text-sm font-medium text-muted-foreground">
                   Preços
                 </Link>
               </Header.Nav>
@@ -70,19 +70,19 @@ export default async function RootLayout({
               <Header.Menu.Root>
                 <Header.Menu.Trigger/>
 
-                <Header.Menu.Content className="bg-background border border-[#2DDC84]/20 text-white min-w-[200px]">
+                <Header.Menu.Content className="bg-background border border-foregrounddd/20 text-white min-w-[200px]">
                   <Header.Menu.Label className="text-white font-semibold">Navegação</Header.Menu.Label>
 
                   <Header.Menu.Item href="#">
-                    <LayoutGrid className="mr-2 size-4 text-[#2DDC84]" />
+                    <LayoutGrid className="mr-2 size-4 text-foreground" />
                     <span>Marketplace</span>
                   </Header.Menu.Item>
                   <Header.Menu.Item href="#">
-                    <Info className="mr-2 size-4 text-[#2DDC84]" />
+                    <Info className="mr-2 size-4 text-foreground" />
                     <span>Como Funciona</span>
                   </Header.Menu.Item>
                   <Header.Menu.Item href="#">
-                    <Tags className="mr-2 size-4 text-[#2DDC84]" />
+                    <Tags className="mr-2 size-4 text-foreground" />
                     <span>Preços</span>
                   </Header.Menu.Item>
 
@@ -102,7 +102,6 @@ export default async function RootLayout({
               </Header.Menu.Root>
             </div>
           </Header.Root>
-
           {children}
         </Providers>
         <Toaster />

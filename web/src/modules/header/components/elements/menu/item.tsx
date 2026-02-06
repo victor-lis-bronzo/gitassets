@@ -7,5 +7,5 @@ import { ComponentProps } from "react";
 export function MenuItem({ className, ...props }: ComponentProps<typeof DropdownMenuItem> & { className?: string, children: React.ReactNode, href?: string }) {
   const router = useRouter()
   // @ts-ignore
-  return <DropdownMenuItem onClick={() => props.href && router.push(props.href)} className={cn("focus:bg-[#2DDC84] focus:text-black cursor-pointer transition-colors", className)} {...props} />;
+  return <DropdownMenuItem onClick={() => props.href && router.push(props.href)} className={cn("focus:bg-foreground focus:text-black cursor-pointer transition-colors", className)} {...props} />;
 }
