@@ -13,6 +13,7 @@ export const CardTemplateSchema = z.object({
   updatedAt: z.date(),
   userId: userId,
   creditCost: z.number(),
+  categoryId: z.string().cuid().optional().nullable(),
 });
 
 export type CardTemplateType = z.infer<typeof CardTemplateSchema>;

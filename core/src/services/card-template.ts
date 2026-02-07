@@ -41,21 +41,30 @@ export class CardTemplateService {
     return CardTemplateSchema.parse(cardTemplate);
   }
 
-  static async findById(id: CardTemplateIdType): Promise<CardTemplateType> {
+  static async findById(id: CardTemplateIdType): Promise<CardTemplateWithUserType> {
     const cardTemplate = await prisma.cardTemplate.findUnique({
       where: { id },
+      include: {
+        category: true,
+        user: {
+          select: {
+            name: true,
+          },
+        },
+      },
     });
 
     if (!cardTemplate) {
       throw new NotFoundError("Card template not found");
     }
 
-    return CardTemplateSchema.parse(cardTemplate);
+    return CardTemplateWithUserSchema.parse(cardTemplate);
   }
 
   static async findMany(options?: {
     query?: string;
     creditCost?: number;
+    categoryId?: string;
   }): Promise<CardTemplateWithUserType[]> {
     const where: Prisma.CardTemplateWhereInput = {};
 
@@ -76,6 +85,10 @@ export class CardTemplateService {
       }
     }
 
+    if (options?.categoryId) {
+      where.categoryId = options.categoryId;
+    }
+
     const cardTemplates = await prisma.cardTemplate.findMany({
       where,
       include: {
@@ -84,6 +97,7 @@ export class CardTemplateService {
             name: true,
           },
         },
+        category: true,
       },
     });
     return cardTemplates.map((cardTemplate: any) => CardTemplateWithUserSchema.parse(cardTemplate))
