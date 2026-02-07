@@ -12,7 +12,6 @@
   },
   "scripts": {
     "build": "tsup",
-    "dev": "tsup --watch",
     "generate": "dotenv -e ../../.env -- prisma generate",
     "migrate": "dotenv -e ../../.env -- prisma migrate",
     "studio": "dotenv -e ../../.env -- prisma studio",

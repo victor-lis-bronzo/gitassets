@@ -19,8 +19,7 @@
     }
   },
   "scripts": {
-    "build": "tsup",
-    "dev": "tsup --watch"
+    "build": "tsup"
   },
   "dependencies": {
     "zod": "^4.1.13"
