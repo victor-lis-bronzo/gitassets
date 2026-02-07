@@ -16,6 +16,7 @@ export default async function Home() {
       "<svg",
       '<svg preserveAspectRatio="xMidYMid meet" style="margin: auto;"',
     );
+    
   return (
     <main>
       <Hero.Root>

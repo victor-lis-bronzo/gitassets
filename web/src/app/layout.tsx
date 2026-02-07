@@ -42,7 +42,7 @@ export default async function RootLayout({
 
             <div className="hidden md:flex flex-1 items-center gap-6 justify-end lg:justify-between lg:gap-0">
               <Header.Nav className="lg:mx-auto">
-                <Link href="#" className="hover:text-foreground transition-colors text-sm font-medium text-muted-foreground">
+                <Link href="/marketplace" className="hover:text-foreground transition-colors text-sm font-medium text-muted-foreground">
                   Marketplace
                 </Link>
                 <Link href="#" className="hover:text-foreground transition-colors text-sm font-medium text-muted-foreground">
