@@ -100,7 +100,8 @@ export class CardTemplateService {
         category: true,
       },
     });
-    return cardTemplates.map((cardTemplate: any) => CardTemplateWithUserSchema.parse(cardTemplate))
+    
+    return cardTemplates as CardTemplateWithUserType[];
   }
 
   static async update(
