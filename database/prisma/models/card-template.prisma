@@ -1,6 +1,7 @@
 model CardTemplate {
   id   String @id @default(cuid())
   name String
+  description String?
 
   categoryId String?
   category   CardTemplateCategory? @relation(fields: [categoryId], references: [id])

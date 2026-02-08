@@ -6,6 +6,7 @@ import { CardVisibilitySchema } from "./visibility";
 export const CardTemplateSchema = z.object({
   id: cardTemplateId,
   name: z.string(),
+  description: z.string().nullable().optional(),
   visibility: CardVisibilitySchema,
   svgContent: z.string(),
   fields: z.any().optional(),

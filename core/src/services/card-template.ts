@@ -69,10 +69,10 @@ export class CardTemplateService {
     const where: Prisma.CardTemplateWhereInput = {};
 
     if (options?.query) {
-      where.name = {
-        contains: options.query,
-        mode: "insensitive",
-      };
+      where.OR = [
+        { name: { contains: options.query, mode: "insensitive" } },
+        { description: { contains: options.query, mode: "insensitive" } },
+      ];
     }
 
     if (options?.creditCost !== undefined) {

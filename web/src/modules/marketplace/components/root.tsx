@@ -8,7 +8,7 @@ const MarketplaceRoot = forwardRef<
   return (
     <section
       ref={ref}
-      className={cn("w-full py-12 md:py-24 lg:py-32 bg-background", className)}
+      className={cn("w-full py-3 md:py-6 lg:py-12 bg-background", className)}
       {...props}
     />
   );

@@ -16,6 +16,7 @@ export default async function MarketplacePage({
   searchParams,
 }: MarketplacePageProps) {
   const params = await searchParams;
+  
   const categoryFilter =
     typeof params.category === "string" ? params.category : undefined;
 

@@ -1,16 +1,14 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
-
-interface Category {
-  id: string;
-  name: string;
-  // slug?: string; // Assumindo que pode ter slug, ou usa o ID/Name
-}
+import {
+  CardTemplateCategoryType,
+  CardTemplateCategoryIdType,
+} from "@gitcards/packages";
 
 interface MarketplaceFilterProps {
-  categories: Category[];
-  activeCategory?: string; // ID ou Slug da categoria ativa
+  categories: CardTemplateCategoryType[];
+  activeCategory?: CardTemplateCategoryIdType;
   className?: string;
 }
 
@@ -25,19 +23,20 @@ export function MarketplaceFilter({
         <Link href="/marketplace">
           <Badge
             variant={!activeCategory ? "default" : "outline"}
-            className="cursor-pointer hover:bg-primary/90 text-sm py-1 px-3"
+            className="cursor-pointer hover:bg-primary/90 hover:text-background text-sm py-1 px-3"
           >
             Todos
           </Badge>
         </Link>
         {categories.map((category) => (
-          <Link
-            key={category.id}
-            href={`/marketplace?category=${category.id}`} // Filtro via URL
-          >
+          <Link key={category.id} href={`/marketplace?category=${category.id}`}>
             <Badge
               variant={activeCategory === category.id ? "default" : "outline"}
-              className="cursor-pointer hover:bg-primary/90 text-sm py-1 px-3"
+              className={cn(
+                "cursor-pointer text-sm py-1 px-3",
+                activeCategory !== category.id &&
+                  "hover:bg-primary/90 hover:text-background",
+              )}
             >
               {category.name}
             </Badge>

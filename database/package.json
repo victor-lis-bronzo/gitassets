@@ -11,7 +11,7 @@
     "./*": "./dist/*.js"
   },
   "scripts": {
-    "build": "tsup",
+    "build": "pnpm generate && tsup",
     "generate": "dotenv -e ../../.env -- prisma generate",
     "migrate": "dotenv -e ../../.env -- prisma migrate",
     "studio": "dotenv -e ../../.env -- prisma studio",

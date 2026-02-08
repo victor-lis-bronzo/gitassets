@@ -17,9 +17,6 @@ interface MarketplaceCardProps {
 }
 
 export function MarketplaceCard({ data, className }: MarketplaceCardProps) {
-  // Fallback para imagem caso não tenha previewUrl
-  // const imageUrl = data.svgContent || "/images/placeholder-template.jpg";
-
   let svgContent = data.svgContent
     .replace(/width="[^"]*"/, 'width="90%"')
     .replace(/height="[^"]*"/, 'height="90%"')
@@ -48,7 +45,7 @@ export function MarketplaceCard({ data, className }: MarketplaceCardProps) {
         {svgContent ? (
           <div
             dangerouslySetInnerHTML={{ __html: svgContent }}
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            className="object-cover transition-transform py-4 duration-500 group-hover:scale-105"
             style={{ width: "100%", height: "100%" }}
           />
         ) : (
@@ -71,20 +68,23 @@ export function MarketplaceCard({ data, className }: MarketplaceCardProps) {
       </div>
 
       {/* Conteúdo */}
-      <CardHeader className="p-5 pb-2">
-        <h3 className="font-bold text-lg leading-tight group-hover:text-primary transition-colors">
-          {data.name}
-        </h3>
-      </CardHeader>
+      <div className="mb-auto">
+        <CardHeader className="px-5">
+          <h3 className="font-bold text-lg leading-tight group-hover:text-primary transition-colors">
+            {data.name}
+          </h3>
+        </CardHeader>
 
-      <CardContent className="p-5 pt-1 flex-grow">
-        <p className="text-sm text-muted-foreground line-clamp-3">
-          {data.name || "Sem descrição disponível para este modelo."}
-        </p>
-      </CardContent>
+        <CardContent className="px-5 flex-grow">
+          <p className="text-sm text-muted-foreground line-clamp-3">
+            {data.description || "Sem descrição disponível para este modelo."}
+          </p>
+        </CardContent>
+      </div>
 
       {/* Ação */}
-      <CardFooter className="p-5 pt-0 mt-auto">
+      <CardFooter className="p-5 py-0 mt-auto">
+        
         <Button
           asChild
           className="w-full font-semibold shadow-sm"
