@@ -1,6 +1,9 @@
 import { Metadata } from "next";
 import { Marketplace } from "@/modules/marketplace";
-import { CardTemplateService, CardTemplateCategoryService } from "@gitcards/core";
+import {
+  CardTemplateService,
+  CardTemplateCategoryService,
+} from "@gitcards/core";
 import { CardTemplateType } from "@gitcards/packages";
 
 export const metadata: Metadata = {
@@ -16,18 +19,16 @@ export default async function MarketplacePage({
   searchParams,
 }: MarketplacePageProps) {
   const params = await searchParams;
-  
+
   const categoryFilter =
     typeof params.category === "string" ? params.category : undefined;
 
   const [categories, cardTemplates] = await Promise.all([
     CardTemplateCategoryService.findMany(),
-    CardTemplateService.findMany(),
+    CardTemplateService.findMany({
+      categoryId: categoryFilter,
+    }),
   ]);
-
-  const filteredCards = categoryFilter
-    ? cardTemplates.filter((card: CardTemplateType) => card.categoryId === categoryFilter)
-    : cardTemplates;
 
   return (
     <Marketplace.Root>
@@ -45,12 +46,9 @@ export default async function MarketplacePage({
       />
 
       <Marketplace.Grid>
-        {filteredCards.length > 0 ? (
-          filteredCards.map((card: CardTemplateType) => (
-            <Marketplace.Card
-              key={card.id}
-              data={card}
-            />
+        {cardTemplates.length > 0 ? (
+          cardTemplates.map((card: CardTemplateType) => (
+            <Marketplace.Card key={card.id} data={card} />
           ))
         ) : (
           <div className="col-span-full text-center py-12 text-muted-foreground">

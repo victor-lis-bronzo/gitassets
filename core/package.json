@@ -15,6 +15,11 @@
       "types": "./dist/services/index.d.ts",
       "import": "./dist/services/index.js",
       "require": "./dist/services/index.js"
+    },
+    "./utils/*": {
+      "types": "./dist/utils/index.d.ts",
+      "import": "./dist/utils/index.js",
+      "require": "./dist/utils/index.js"
     }
   },
   "description": "",

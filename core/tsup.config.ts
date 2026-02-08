@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 export default defineConfig({
-  entry: ["src/index.ts", "src/services/index.ts"],
+  entry: ["src/index.ts", "src/services/index.ts", "src/utils/index.ts"],
   format: ["esm"],
   target: "node20",
   sourcemap: true,
@@ -18,7 +18,6 @@ export default defineConfig({
       const srcDir = path.resolve(__dirname, "src/templates");
       const destDir = path.resolve(__dirname, "dist/templates");
 
-      // Check if srcDir exists
       try {
         await fs.access(srcDir);
       } catch {
