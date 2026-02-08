@@ -88,6 +88,16 @@ export const errorHandler: FastifyErrorHandler = (error, request, reply) => {
     });
   }
 
+  // if (error?.statusCode === 429) {
+  // return reply.status(429).send({
+  //   message: "Muitas requisições, tente novamente mais tarde.",
+  //   details: {
+  //     method: request.method,
+  //     url: request.url,
+  //   },
+  // });
+  // }
+
   console.log("Unhandled error:", error);
   return reply.status(500).send({
     message: "Unknown error, try again please!",

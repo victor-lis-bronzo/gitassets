@@ -4,6 +4,7 @@ import cors from "@fastify/cors";
 import fastify from "fastify";
 import fastifySwagger from "@fastify/swagger";
 import fastifySwaggerUI from "@fastify/swagger-ui";
+import rateLimit from "@fastify/rate-limit";
 
 import {
   jsonSchemaTransform,
@@ -24,6 +25,11 @@ export const app = fastify();
 app.register(cors, {
   origin: env.CORS_ORIGIN,
   methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+});
+
+app.register(rateLimit, {
+  max: env.RATE_LIMIT_MAX,
+  timeWindow: env.RATE_LIMIT_WINDOW,
 });
 
 if (env.NODE_ENV !== "production") {

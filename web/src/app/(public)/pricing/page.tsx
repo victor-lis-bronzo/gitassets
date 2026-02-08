@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { Pricing } from "@/modules/pricing";
 import { CreditPackageService } from "@gitcards/core";
+import { CreditPackageType } from "@gitcards/packages";
 
 export const metadata: Metadata = {
   title: "Planos e Preços | GitCards",
@@ -22,7 +23,7 @@ export default async function PricingPage() {
       </Pricing.Header>
 
       <Pricing.Grid>
-        {sortedPackages.map((pkg, index) => {
+        {sortedPackages.map((pkg: CreditPackageType, index) => {
           const isFeatured =
             index === sortedPackages.length - 1 || pkg.name.toLowerCase().includes("pro");
 
@@ -55,7 +56,7 @@ export default async function PricingPage() {
               </Pricing.Content>
 
               <Pricing.Footer>
-                <Pricing.Action featured={isFeatured}>
+                <Pricing.Action featured={isFeatured} packageId={pkg.id}>
                   Comprar Agora
                 </Pricing.Action>
               </Pricing.Footer>

@@ -23,6 +23,8 @@ export const envSchema = z.object({
   RESEND_EMAIL_FROM: z
     .string()
     .min(1, { message: "RESEND_EMAIL_FROM is required" }),
+  RATE_LIMIT_MAX: z.coerce.number().default(100),
+  RATE_LIMIT_WINDOW: z.string().default("1 minute"),
 });
 
 export const env = envSchema.parse(process.env);
