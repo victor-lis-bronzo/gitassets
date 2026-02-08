@@ -1,15 +1,20 @@
-import { ActionVariantProps } from "@/modules/header/_types/action";
-import { buttonClass } from "./utils/buttonClass";
-import { cn } from "@/lib/utils";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { getServerSession } from "next-auth";
 import { nextAuthOptions } from "@/app/api/auth/[...nextauth]/auth";
 
+interface HeaderActionUnsignedProps {
+  href?: string;
+  className?: string;
+  children: React.ReactNode;
+}
+
 export async function Unsigned({
-  children,
+  href = "/login",
   className,
-  href,
-}: ActionVariantProps) {
+  children,
+}: HeaderActionUnsignedProps) {
   const session = await getServerSession(nextAuthOptions);
 
   if (session) {
@@ -17,8 +22,16 @@ export async function Unsigned({
   }
 
   return (
-    <Link href={href} className={cn(buttonClass, className)}>
-      {children}
-    </Link>
+    <Button
+      variant="secondary"
+      size="sm"
+      asChild
+      className={cn(
+        "gap-2 font-medium border border-primary/10 hover:bg-secondary/80",
+        className,
+      )}
+    >
+      <Link href={href}>{children}</Link>
+    </Button>
   );
 }

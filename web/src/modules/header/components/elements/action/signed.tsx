@@ -1,11 +1,20 @@
-import { ActionVariantProps } from "@/modules/header/_types/action";
-import { cn } from "@/lib/utils";
 import Link from "next/link";
-import { getServerSession } from "next-auth";
-import { buttonClass } from "./utils/buttonClass";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { nextAuthOptions } from "@/app/api/auth/[...nextauth]/auth";
+import { getServerSession } from "next-auth";
 
-export async function Signed({ children, className, href }: ActionVariantProps) {
+interface HeaderActionSignedProps {
+  href?: string;
+  className?: string;
+  children: React.ReactNode;
+}
+
+export async function Signed({  
+  href = "/",
+  className,
+  children,
+}: HeaderActionSignedProps) {
   const session = await getServerSession(nextAuthOptions);
 
   if (!session) {
@@ -13,8 +22,16 @@ export async function Signed({ children, className, href }: ActionVariantProps) 
   }
 
   return (
-    <Link href={href} className={cn(buttonClass, className)}>
-      {children}
-    </Link>
+    <Button
+      variant="ghost"
+      size="sm"
+      asChild
+      className={cn(
+        "gap-2 text-muted-foreground hover:text-foreground transition-colors",
+        className,
+      )}
+    >
+      <Link href={href}>{children}</Link>
+    </Button>
   );
 }

@@ -54,15 +54,17 @@ export default async function RootLayout({
               </Header.Nav>
 
               <div className="flex items-center gap-2">
-                <Header.Action.Signed href="/dashboard">
-                  <UserCircle2 className="mr-2 size-4.5" />
+                <Header.Action.Signed href="/profile">
+                  <UserCircle2 className="size-4.5" />
                   <span>Perfil</span>
                 </Header.Action.Signed>
 
                 <Header.Action.Unsigned href="/login">
-                  <LogIn className="mr-2 size-4.5" />
+                  <LogIn className="size-4.5" />
                   <span>Entrar</span>
                 </Header.Action.Unsigned>
+
+                <Header.Credits />
               </div>
             </div>
 
