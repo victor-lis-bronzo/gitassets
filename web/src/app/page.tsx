@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Coins, Github, Palette, ShoppingBag } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Features } from "@/modules/features";
+import Link from "next/link";
 
 export default async function Home() {
   const processedSvg = await fetch(
@@ -16,7 +17,7 @@ export default async function Home() {
       "<svg",
       '<svg preserveAspectRatio="xMidYMid meet" style="margin: auto;"',
     );
-    
+
   return (
     <main>
       <Hero.Root>
@@ -38,14 +39,21 @@ export default async function Home() {
 
           <Hero.Actions>
             <Button className="bg-primary text-black text-lg h-12 px-8">
-              Explorar Assets
+              <Link href="/marketplace">Explorar Assets</Link>
             </Button>
             <Button
               variant="outline"
-              className="border-gray-700 text-gray-300 hover:bg-white/5 hover:text-white text-lg h-12 px-8"
+              className="border-gray-700 text-gray-300 hover:bg-white/5 hover:text-white text-lg h-12 w-fit"
             >
-              <Github className="ml-2 h-5 w-5" />
-              <span className="mr-2">Ver no GitHub</span>
+              <Link
+                href="https://github.com/victor-lis/victor-lis"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-1 w-fit"
+              >
+                <Github className="h-5 w-5" />
+                <span>Ver no GitHub</span>
+              </Link>
             </Button>
           </Hero.Actions>
         </Hero.Content>
