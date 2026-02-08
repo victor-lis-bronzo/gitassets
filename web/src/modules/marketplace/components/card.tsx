@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { CardTemplateType } from "@gitcards/packages";
+import { Coins, ShoppingCart } from "lucide-react";
 
 interface MarketplaceCardProps {
   data: CardTemplateType & { category?: { name: string } };
@@ -83,15 +84,27 @@ export function MarketplaceCard({ data, className }: MarketplaceCardProps) {
       </div>
 
       {/* Ação */}
-      <CardFooter className="p-5 py-0 mt-auto">
-        
+      <CardFooter className="p-5 py-0 mt-auto flex justify-between items-center gap-3">
+        <Badge
+          variant="secondary"
+          className={cn(
+            "gap-1.5 px-3 py-1.5 text-sm font-medium border-primary/20",
+            className,
+          )}
+          title={`O template custa ${data.creditCost} créditos`}
+        >
+          <Coins className="size-4 text-primary fill-primary/10" />
+          <span>{data.creditCost}</span>
+        </Badge>
+
         <Button
           asChild
-          className="w-full font-semibold shadow-sm"
+          className="font-semibold shadow-sm"
           size="default"
         >
           <Link href={`/editor/new?templateId=${data.id}`}>
-            Usar este modelo
+            <ShoppingCart className="size-4 text-background fill-background/10" />
+            <span>Adquirir modelo</span>
           </Link>
         </Button>
       </CardFooter>
