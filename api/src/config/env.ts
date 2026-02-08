@@ -1,6 +1,8 @@
+import { resolve } from "node:path";
+import dotenv from "dotenv";
 import { z } from "zod";
-import { config } from "dotenv";
-config();
+
+dotenv.config({ path: resolve(process.cwd(), "../../../.env") });
 
 export const envSchema = z.object({
   DATABASE_URL: z.string().min(1, { message: "DATABASE_URL is required" }),
@@ -27,4 +29,10 @@ export const envSchema = z.object({
   RATE_LIMIT_WINDOW: z.string().default("1 minute"),
 });
 
-export const env = envSchema.parse(process.env);
+const isBuild = process.env.npm_lifecycle_event === 'build' || process.env.TSUP_BUILD;
+
+export const env = isBuild 
+  ? ({} as z.infer<typeof envSchema>)
+  : envSchema.parse(process.env);
+  
+console.log("Parsed environment variables:", env);
