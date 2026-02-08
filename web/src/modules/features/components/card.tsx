@@ -11,7 +11,7 @@ export function Card({
 }: FeatureCardProps) {
   const containerClasses = cn(
     "group relative flex flex-col gap-4 p-8 rounded-2xl",
-    "bg-[#151525] border border-white/5",
+    "bg-[#151525]/60 border border-white/5",
     "hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/5",
     href && "cursor-pointer",
     className,

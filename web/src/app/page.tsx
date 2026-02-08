@@ -66,7 +66,7 @@ export default async function Home() {
         </Hero.Visuals>
       </Hero.Root>
 
-      <Features.Root className="bg-gradient-to-b from-transparent to-black/10">
+      <Features.Root>
         <Features.Header
           title="Ecossistema Completo"
           subtitle="Tudo o que você precisa para destacar seu perfil profissional e projetos."
