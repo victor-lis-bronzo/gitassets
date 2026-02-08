@@ -14,9 +14,9 @@ export default async function PricingPage() {
   return (
     <Pricing.Root>
       <Pricing.Header>
-        <Pricing.Title>Escolha seu Plano</Pricing.Title>
+        <Pricing.Title>Escolha seu Pacote</Pricing.Title>
         <Pricing.Description>
-          Adquira créditos e desbloqueie templates exclusivos para seus
+          Adquira créditos e desbloqueie templates para seus
           repositórios. Sem assinaturas mensais, pague apenas pelo que usar.
         </Pricing.Description>
       </Pricing.Header>
@@ -24,7 +24,7 @@ export default async function PricingPage() {
       <Pricing.Grid>
         {sortedPackages.map((pkg, index) => {
           const isFeatured =
-            index === 1 || pkg.name.toLowerCase().includes("pro");
+            index === sortedPackages.length - 1 || pkg.name.toLowerCase().includes("pro");
 
           return (
             <Pricing.Card key={pkg.id} featured={isFeatured}>
@@ -40,7 +40,7 @@ export default async function PricingPage() {
                   value={new Intl.NumberFormat("pt-BR", {
                     style: "currency",
                     currency: "BRL",
-                  }).format(pkg.price / 100)}
+                  }).format(pkg.price)}
                 />
 
                 <Pricing.Features>

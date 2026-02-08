@@ -7,7 +7,7 @@ const PricingRoot = forwardRef<HTMLElement, HTMLAttributes<HTMLElement>>(
       <section
         ref={ref}
         className={cn(
-          "w-full py-12 md:py-24 lg:py-32 bg-slate-50 dark:bg-background",
+          "w-full py-8 md:py-18 lg:py-24 bg-slate-50 dark:bg-background",
           className,
         )}
         {...props}
