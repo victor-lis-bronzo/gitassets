@@ -29,11 +29,9 @@ export default function AcquireCardTemplateButton({
         await update();
         router.refresh();
       } else {
+        toast.error(response.message);
         if (response.path) {
-          toast.error("Você precisa estar logado para continuar.");
           router.push(response.path);
-        } else {
-          toast.error(response.message);
         }
       }
     });

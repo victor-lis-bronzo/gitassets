@@ -1,6 +1,6 @@
 "use server";
 import { nextAuthOptions } from "@/app/api/auth/[...nextauth]/auth";
-import { CardTemplateService } from "@gitcards/core";
+import { CardTemplateService, InsufficientCreditsError } from "@gitcards/core";
 import { CardTemplateIdType } from "@gitcards/packages";
 import { getServerSession } from "next-auth";
 
@@ -38,7 +38,16 @@ export async function buyCardTemplate({
       message: "Modelo comprado com sucesso!",
     };
   } catch (error) {
+    if (error instanceof InsufficientCreditsError) {
+      return {
+        success: false,
+        message: "Créditos insuficientes para comprar o modelo.",
+        path: "/pricing",
+      };
+    }
+
     console.error("Error buying card template:", error);
+
     return {
       success: false,
       message:

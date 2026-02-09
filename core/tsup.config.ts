@@ -3,7 +3,12 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 export default defineConfig({
-  entry: ["src/index.ts", "src/services/index.ts", "src/utils/index.ts"],
+  entry: [
+    "src/index.ts",
+    "src/services/index.ts",
+    "src/utils/index.ts",
+    "src/errors/index.ts",
+  ],
   format: ["esm"],
   target: "node20",
   sourcemap: true,
