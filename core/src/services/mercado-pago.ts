@@ -1,13 +1,11 @@
 import { env } from "@config/env";
 import { NotFoundError } from "@errors/not-found";
-import {
-  mpPayment,
-  mpPreference
-} from "@lib/mercado-pago/mercado-pago";
+import { mpPayment, mpPreference } from "@lib/mercado-pago/mercado-pago";
 import { GetPaymentType } from "@gitcards/packages";
 import { GetPreferenceType } from "@gitcards/packages";
 import { UserWithoutPasswordType } from "@gitcards/packages";
 import { CreditPackageType } from "@gitcards/packages";
+import { PaymentCreateData } from "mercadopago/dist/clients/payment/create/types";
 
 export class MercadoPagoService {
   // static async createPayment({
@@ -68,7 +66,7 @@ export class MercadoPagoService {
         email: payer_email,
       },
       notification_url: `${env.MERCADO_PAGO_WEBHOOK_URL}`,
-    };
+    } satisfies PaymentCreateData["body"];
 
     const order = await mpPayment.create({ body });
 
@@ -104,7 +102,7 @@ export class MercadoPagoService {
     try {
       const payment = await mpPayment.get({ id: payment_id });
       console.log(
-        `[Webhook] [Payment ID: ${payment.id}] [Status: ${payment.status}]`
+        `[Webhook] [Payment ID: ${payment.id}] [Status: ${payment.status}]`,
       );
       return payment;
     } catch {

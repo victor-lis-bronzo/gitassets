@@ -1,6 +1,8 @@
+import { resolve } from "node:path";
 import { z } from "zod";
-import { config } from "dotenv";
-config();
+import dotenv from "dotenv";
+
+dotenv.config({ path: resolve(process.cwd(), "../../../.env") });
 
 export const envSchema = z.object({
   DATABASE_URL: z.string().min(1, { message: "DATABASE_URL is required" }),
