@@ -7,6 +7,7 @@ import { buyCardTemplate } from "../actions/buy-card-template";
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { useSession } from "next-auth/react";
 
 export default function AcquireCardTemplateButton({
   cardTemplate,
@@ -14,6 +15,7 @@ export default function AcquireCardTemplateButton({
   cardTemplate: CardTemplateType;
 }) {
   const [isPending, startTransition] = useTransition();
+  const { update } = useSession();
   const router = useRouter();
 
   const handleAcquire = () => {
@@ -24,6 +26,8 @@ export default function AcquireCardTemplateButton({
 
       if (response.success) {
         toast.success(response.message);
+        await update();
+        router.refresh();
       } else {
         if (response.path) {
           toast.error("Você precisa estar logado para continuar.");

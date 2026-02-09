@@ -1,42 +1,40 @@
 import { CallbacksOptions } from "next-auth";
+import { UserService } from "@gitcards/core";
 
 export const jwtCallback: CallbacksOptions["jwt"] = async ({
   token,
   user,
   trigger,
-  session,
 }) => {
+  console.log("[NextAuth] JWT callback triggered with trigger:", trigger);
+
   if (user) {
-    token.accessToken = (user as any).token;
+    const { password: _, ...userWithoutPassword } = user as any;
+
+    token.accessToken = userWithoutPassword.token;
     token.user = {
-      id: user.id,
-      name: user.name,
-      email: user.email,
-      credits: (user as any).credits,
-      role: (user as any).role,
+      id: userWithoutPassword.id,
+      name: userWithoutPassword.name,
+      email: userWithoutPassword.email,
+      credits: userWithoutPassword.credits,
+      role: userWithoutPassword.role,
     };
   }
 
   if (trigger === "update") {
     try {
-      const response = await fetch(`${process.env.API_URL}/users/profile`, {
-        headers: {
-          Authorization: `Bearer ${token.accessToken}`,
-        },
-        cache: "no-store",
-      });
+      const userData = await UserService.findById((token.user as any).id);
 
-      if (response.ok) {
-        const data = await response.json();
-        if (data?.user) {
-          token.user = {
-            ...(token.user as any),
-            credits: data.user.credits,
-            role: data.user.role,
-            name: data.user.name,
-            email: data.user.email,
-          };
-        }
+      if (userData) {
+        console.log("[NextAuth] Token before update:", token.user);
+        token.user = {
+          ...(token.user as any),
+          credits: userData.credits,
+          role: userData.role,
+          name: userData.name,
+          email: userData.email,
+        };
+        console.log("[NextAuth] Token updated with latest user data:", token.user);
       }
     } catch (error) {
       console.error("[NextAuth] Error refreshing user data:", error);
