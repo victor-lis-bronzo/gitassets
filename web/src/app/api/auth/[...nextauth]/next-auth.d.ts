@@ -1,9 +1,9 @@
-import { UserWithoutPasswordType } from "@gitcards/packages/user";
+import { UserWithoutPasswordType } from "@gitcards/packages";
 import { DefaultSession } from "next-auth";
 
 declare module "next-auth" {
   interface Session {
-    user: UserWithoutPasswordType & DefaultSession["user"];
+    user: UserWithoutPasswordType;
     accessToken?: string;
   }
 }

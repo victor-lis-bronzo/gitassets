@@ -97,10 +97,12 @@ export function LayoutWrapper({ children }: LayoutWrapperProps) {
         <Footer.Content>
           <Footer.Logo>
             <div className="flex items-center gap-2 font-bold text-xl">
-              <div className="h-8 w-8 rounded-lg bg-primary" /> GitCards
+              {/* <div className="h-8 w-8 rounded-lg bg-primary" /> */}
+              <span className="text-white font-bold text-xl">Git</span>
+              <span className="text-foreground font-bold text-xl">Cards</span>
             </div>
             <p className="text-sm text-muted-foreground max-w-xs">
-              Crie cards incríveis para seus repositórios e melhore sua presença
+              Compre cards incríveis para seus repositórios e melhore sua presença
               no GitHub.
             </p>
           </Footer.Logo>

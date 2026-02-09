@@ -9,12 +9,13 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import { CardTemplateType } from "@gitcards/packages";
 import { Coins, ShoppingCart } from "lucide-react";
 import { processSvg } from "@gitcards/core";
+import { CardTemplateCategoryType, CardTemplateType } from "@gitcards/packages";
+import AcquireCardTemplateButton from "./acquire-card-template-button";
 
 interface MarketplaceCardProps {
-  data: CardTemplateType & { category?: { name: string } };
+  data: CardTemplateType & { category: Pick<CardTemplateCategoryType, "name"> };
   className?: string;
 }
 
@@ -83,12 +84,7 @@ export function MarketplaceCard({ data, className }: MarketplaceCardProps) {
           <span>{data.creditCost}</span>
         </Badge>
 
-        <Button asChild className="font-semibold shadow-sm" size="default">
-          <Link href={`/editor/new?templateId=${data.id}`}>
-            <ShoppingCart className="size-4 text-background fill-background/10" />
-            <span>Adquirir modelo</span>
-          </Link>
-        </Button>
+        <AcquireCardTemplateButton cardTemplate={data} />
       </CardFooter>
     </Card>
   );

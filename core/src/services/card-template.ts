@@ -16,7 +16,7 @@ import { UserCardService } from "./user-card";
 
 export class CardTemplateService {
   static async create(
-    data: CreateCardTemplateType & { userId: UserIdType }
+    data: CreateCardTemplateType & { userId: UserIdType },
   ): Promise<CardTemplateType> {
     let fields: any = {};
     if (typeof data.fields === "object") {
@@ -41,7 +41,9 @@ export class CardTemplateService {
     return CardTemplateSchema.parse(cardTemplate);
   }
 
-  static async findById(id: CardTemplateIdType): Promise<CardTemplateWithUserType> {
+  static async findById(
+    id: CardTemplateIdType,
+  ): Promise<CardTemplateWithUserType> {
     const cardTemplate = await prisma.cardTemplate.findUnique({
       where: { id },
       include: {
@@ -100,13 +102,13 @@ export class CardTemplateService {
         category: true,
       },
     });
-    
+
     return cardTemplates as CardTemplateWithUserType[];
   }
 
   static async update(
     id: string,
-    data: UpdateCardTemplateType
+    data: UpdateCardTemplateType,
   ): Promise<CardTemplateType> {
     await CardTemplateService.findById(id);
 
@@ -165,7 +167,7 @@ export class CardTemplateService {
   //   });
   // }
 
-  static async delete(id: string): Promise<void> {
+  static async delete({ id }: { id: CardTemplateIdType }): Promise<void> {
     await CardTemplateService.findById(id);
 
     await prisma.cardTemplate.delete({
@@ -173,10 +175,13 @@ export class CardTemplateService {
     });
   }
 
-  static async acquireWithCredits(
-    cardTemplateId: CardTemplateIdType,
-    userId: UserIdType
-  ): Promise<UserCardType> {
+  static async acquireWithCredits({
+    cardTemplateId,
+    userId,
+  }: {
+    cardTemplateId: CardTemplateIdType;
+    userId: UserIdType;
+  }): Promise<UserCardType> {
     const cardTemplate = await CardTemplateService.findById(cardTemplateId);
     await UserService.deductCredits(userId, cardTemplate.creditCost);
 

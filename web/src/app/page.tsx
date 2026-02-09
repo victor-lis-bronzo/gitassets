@@ -98,6 +98,7 @@ export default async function Home() {
             icon={Coins}
             title="Preços Acessíveis"
             description="Sistema de créditos flexível e de baixo custo pensado para devs. Compre seus assets com facilidade e sem surpresas."
+            href="/pricing"
           />
         </Features.Grid>
       </Features.Root>
