@@ -4,7 +4,11 @@ import {
   CardTemplateService,
   CardTemplateCategoryService,
 } from "@gitcards/core";
-import { CardTemplateType } from "@gitcards/packages";
+import {
+  CardTemplateType,
+  CardTemplateCategoryType,
+  CardTemplateCategoryIdType,
+} from "@gitcards/packages";
 
 export const metadata: Metadata = {
   title: "Marketplace | GitCards",
@@ -22,11 +26,13 @@ export default async function MarketplacePage({
 
   const categoryFilter =
     typeof params.category === "string" ? params.category : undefined;
+  const searchFilter = typeof params.q === "string" ? params.q : undefined;
 
   const [categories, cardTemplates] = await Promise.all([
     CardTemplateCategoryService.findMany(),
     CardTemplateService.findMany({
       categoryId: categoryFilter,
+      query: searchFilter,
     }),
   ]);
 
@@ -40,16 +46,26 @@ export default async function MarketplacePage({
         </Marketplace.Description>
       </Marketplace.Header>
 
+      <Marketplace.Search />
+
       <Marketplace.Filter
         categories={categories}
         activeCategory={categoryFilter}
+        searchQuery={searchFilter}
       />
 
       <Marketplace.Grid>
         {cardTemplates.length > 0 ? (
-          cardTemplates.map((card: CardTemplateType) => (
-            <Marketplace.Card key={card.id} data={card} />
-          ))
+          cardTemplates.map(
+            (
+              card: Omit<CardTemplateType, "category"> & {
+                category: {
+                  id: CardTemplateCategoryIdType;
+                  name: CardTemplateCategoryType["name"];
+                };
+              },
+            ) => <Marketplace.Card key={card.id} data={card} />,
+          )
         ) : (
           <div className="col-span-full text-center py-12 text-muted-foreground">
             Nenhum card encontrado nesta categoria.
