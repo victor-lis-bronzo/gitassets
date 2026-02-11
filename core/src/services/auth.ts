@@ -57,9 +57,7 @@ export class AuthService {
     const token = jwt.sign(
       {
         user: {
-          id: user.id,
-          name: user.name,
-          email: user.email,
+          ...user,
         },
       },
       env.JWT_SECRET,
