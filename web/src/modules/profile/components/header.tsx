@@ -14,6 +14,7 @@ interface ProfileHeaderProps extends HTMLAttributes<HTMLDivElement> {
 
 const ProfileHeader = forwardRef<HTMLDivElement, ProfileHeaderProps>(
   ({ className, user, ...props }, ref) => {
+    console.log("User data in ProfileHeader:", user);
     const formattedDate = new Date(user.createdAt)
 
     const initials =
@@ -28,7 +29,7 @@ const ProfileHeader = forwardRef<HTMLDivElement, ProfileHeaderProps>(
       <div
         ref={ref}
         className={cn(
-          "flex flex-col md:flex-row gap-8 items-center md:items-start mb-16 border-b border-border pb-12",
+          "flex flex-col md:flex-row gap-8 items-center mb-16 border-b border-border pb-12",
           className,
         )}
         {...props}
@@ -74,7 +75,7 @@ const ProfileHeader = forwardRef<HTMLDivElement, ProfileHeaderProps>(
         </div>
 
         {/* Actions Section */}
-        <div className="flex gap-3">
+        <div className="flex gap-3 items-center">
           <Button variant="outline" className="gap-2">
             <PencilSimpleIcon size={16} />
             Editar Perfil

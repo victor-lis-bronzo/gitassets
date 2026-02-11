@@ -23,7 +23,7 @@ export const config = {
     "/((?!.*\\.|_next/static|_next/image|favicon.ico|api|guest|locker).*)",
 };
 
-export const publicRoutes = ["/", "/login", "/home"];
+export const publicRoutes = ["/", "/login", "/marketplace", "/pricing"];
 export const adminRoutes = ["/admin", "/admin/:path*"];
 
 export default async function proxy(req: NextRequest) {
