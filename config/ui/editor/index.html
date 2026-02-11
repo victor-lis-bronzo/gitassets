@@ -1,353 +1,246 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Editor de Card | GitCards</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
+    <title>GitCards | Editor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#0B0A15',
+                        card: '#12121A',
+                        border: '#27272A',
+                        primary: { DEFAULT: '#10B981', foreground: '#FFFFFF' },
+                        muted: { DEFAULT: '#27272A', foreground: '#A1A1AA' },
+                        secondary: { DEFAULT: '#27272A', foreground: '#FFFFFF' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
     <style>
-        :root {
-            /* SUAS VARIÁVEIS EXATAS */
-            --bg-color: #1a1a2e; 
-            --accent-color: #34df8b;
-            --text-white: #f0f0f5;
-            --text-gray: #a0a0b0;
-            --card-bg: rgba(255, 255, 255, 0.03);
-            --card-border: rgba(52, 223, 139, 0.2);
-            --transition: all 0.3s ease;
-            --glow: 0 0 25px rgba(52, 223, 139, 0.2);
-
-            /* Variáveis auxiliares para o editor */
-            --header-height: 70px;
-            --sidebar-width: 340px;
-            --input-bg: rgba(0, 0, 0, 0.2);
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
         
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-white);
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        /* --- HEADER --- */
-        .editor-header {
-            height: var(--header-height);
-            border-bottom: 1px solid var(--card-border);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 30px;
-            background-color: rgba(26, 26, 46, 0.8); /* Leve transparência */
-            backdrop-filter: blur(10px);
-            z-index: 10;
-        }
-
-        .brand {
-            font-size: 1.2rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            color: var(--text-white);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+        body { font-family: 'Inter', sans-serif; background-color: theme('colors.background'); color: #fff; overflow: hidden; }
         
-        .brand span { color: var(--accent-color); }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #444; }
 
-        .actions { display: flex; gap: 15px; }
-
-        button {
-            cursor: pointer;
-            font-family: inherit;
-            font-weight: 500;
-            border-radius: 8px;
-            padding: 10px 20px;
-            transition: var(--transition);
-            font-size: 0.9rem;
-        }
-
-        .btn-secondary {
-            background: transparent;
-            border: 1px solid var(--card-border);
-            color: var(--text-gray);
-        }
-        .btn-secondary:hover {
-            color: var(--text-white);
-            border-color: var(--accent-color);
-            box-shadow: var(--glow);
-        }
-
-        .btn-primary {
-            background: var(--accent-color);
-            border: 1px solid var(--accent-color);
-            color: #0f1c15; /* Texto escuro para contraste no verde */
-            font-weight: 600;
-        }
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--glow);
-        }
-
-        /* --- LAYOUT --- */
-        .editor-container {
-            display: flex;
-            height: calc(100vh - var(--header-height));
-        }
-
-        /* --- PREVIEW AREA (Esquerda) --- */
-        .preview-area {
-            flex: 1;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            /* Padrão de fundo sutil para dar profundidade */
-            background-image: radial-gradient(var(--card-border) 1px, transparent 1px);
-            background-size: 30px 30px;
-            overflow: hidden;
-        }
-
-        /* O CARD (Elemento sendo editado) */
-        .git-card {
-            width: 420px;
-            padding: 30px;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            backdrop-filter: blur(12px);
-            box-shadow: 0 10px 40px rgba(0,0,0,0.5); /* Sombra forte para destacar do fundo */
-            transition: var(--transition);
-        }
-
-        .git-card:hover {
-            box-shadow: var(--glow);
-            border-color: var(--accent-color);
-        }
-
-        /* Elementos fictícios dentro do card */
-        .card-header { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
-        .card-avatar { 
-            width: 60px; height: 60px; border-radius: 50%; 
-            background: #2a2a40; border: 2px solid var(--accent-color); 
-        }
-        .card-lines { flex: 1; display: flex; flex-direction: column; gap: 8px; }
-        .line { height: 10px; background: rgba(255,255,255,0.1); border-radius: 4px; }
-        .line.short { width: 60%; }
-
-        /* --- SIDEBAR (Direita) --- */
-        .sidebar {
-            width: var(--sidebar-width);
-            background: rgba(26, 26, 46, 0.5);
-            border-left: 1px solid var(--card-border);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .sidebar-tabs {
-            display: flex;
-            border-bottom: 1px solid var(--card-border);
-        }
-
-        .tab {
-            flex: 1;
-            padding: 15px;
-            text-align: center;
-            color: var(--text-gray);
-            cursor: pointer;
-            font-size: 0.9rem;
-            border-bottom: 2px solid transparent;
-            transition: var(--transition);
-        }
-
-        .tab:hover { color: var(--text-white); }
-        .tab.active { 
-            color: var(--accent-color); 
-            border-bottom-color: var(--accent-color); 
-            background: linear-gradient(to top, rgba(52, 223, 139, 0.05), transparent);
-        }
-
-        .sidebar-content {
-            padding: 25px;
-            overflow-y: auto;
-            flex: 1;
-        }
-
-        .control-group { margin-bottom: 25px; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
         
-        .label {
-            display: block;
-            color: var(--text-gray);
-            font-size: 0.85rem;
-            margin-bottom: 8px;
-            font-weight: 500;
+        /* Background Pattern */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
         }
-
-        /* Inputs estilizados com sua paleta */
-        input[type="text"], 
-        input[type="number"], 
-        select, 
-        textarea {
-            width: 100%;
-            background: var(--input-bg);
-            border: 1px solid var(--card-border);
-            color: var(--text-white);
-            padding: 12px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            transition: var(--transition);
-        }
-
-        input:focus, select:focus, textarea:focus {
-            border-color: var(--accent-color);
-            box-shadow: 0 0 10px rgba(52, 223, 139, 0.1);
-        }
-
-        /* Custom Range Slider */
-        input[type=range] {
-            width: 100%;
-            -webkit-appearance: none;
-            background: transparent;
-        }
-        input[type=range]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            height: 16px; width: 16px;
-            border-radius: 50%;
-            background: var(--accent-color);
-            cursor: pointer;
-            margin-top: -6px;
-            box-shadow: 0 0 10px rgba(52, 223, 139, 0.5);
-        }
-        input[type=range]::-webkit-slider-runnable-track {
-            width: 100%; height: 4px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 2px;
-        }
-
-        /* Color Picker Custom */
-        .color-row { display: flex; gap: 10px; align-items: center; }
-        input[type="color"] {
-            -webkit-appearance: none;
-            border: none;
-            width: 40px; height: 40px;
-            border-radius: 8px;
-            background: none;
-            cursor: pointer;
-        }
-        input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
-        input[type="color"]::-webkit-color-swatch {
-            border: 1px solid var(--card-border);
-            border-radius: 8px;
-        }
-
-        .divider {
-            height: 1px;
-            background: var(--card-border);
-            margin: 20px 0;
-            opacity: 0.5;
-        }
-
     </style>
 </head>
-<body>
+<body class="h-screen flex flex-col">
 
-    <header class="editor-header">
-        <div class="brand">
-            <i class="fa-solid fa-code"></i>
-            GitCards <span>Editor</span>
+    <header class="h-14 border-b border-white/5 bg-[#0B0A15] flex items-center justify-between px-4 z-50 shrink-0">
+        <div class="flex items-center gap-4">
+            <a href="profile.html" class="p-2 hover:bg-white/5 rounded-md text-muted-foreground hover:text-white transition-colors">
+                <i class="ph ph-arrow-left text-lg"></i>
+            </a>
+            <div class="h-6 w-[1px] bg-white/10"></div>
+            <div class="flex items-center gap-2">
+                <span class="text-sm font-medium text-muted-foreground">Editando:</span>
+                <input type="text" value="my-awesome-project" class="bg-transparent border-none p-0 text-sm font-bold text-white focus:ring-0 focus:outline-none w-48 hover:text-primary transition-colors">
+            </div>
         </div>
-        <div class="actions">
-            <button class="btn-secondary">Cancelar</button>
-            <button class="btn-primary">Salvar Card</button>
+
+        <div class="flex items-center gap-3">
+            <span class="text-xs text-muted-foreground hidden md:inline-block">Última alteração salva agora mesmo</span>
+            <button class="px-4 py-1.5 bg-secondary hover:bg-white/10 rounded-md text-sm font-medium transition-colors border border-white/5">
+                <i class="ph ph-eye"></i> Preview
+            </button>
+            <button class="px-4 py-1.5 bg-primary hover:bg-primary/90 text-black rounded-md text-sm font-bold transition-colors shadow-lg shadow-primary/20 flex items-center gap-2">
+                <i class="ph ph-floppy-disk"></i> Salvar
+            </button>
         </div>
     </header>
 
-    <div class="editor-container">
+    <main class="flex-1 flex overflow-hidden">
         
-        <main class="preview-area">
-            <div id="card-preview" class="git-card">
-                <div class="card-header">
-                    <div class="card-avatar"></div>
-                    <div class="card-lines">
-                        <h3 id="preview-title" style="margin:0; font-size: 1.2rem; color: var(--accent-color);">Victor Lis</h3>
-                        <p id="preview-subtitle" style="margin:0; font-size: 0.9rem; color: var(--text-gray);">Full-Stack Developer</p>
+        <div class="flex-1 bg-[#050508] bg-grid relative flex flex-col">
+            <div class="absolute top-4 left-1/2 -translate-x-1/2 bg-card border border-white/10 rounded-full px-4 py-2 flex items-center gap-4 shadow-xl z-10">
+                <button class="text-muted-foreground hover:text-white transition-colors" title="Zoom Out"><i class="ph ph-minus"></i></button>
+                <span class="text-xs font-medium text-white min-w-[3rem] text-center">100%</span>
+                <button class="text-muted-foreground hover:text-white transition-colors" title="Zoom In"><i class="ph ph-plus"></i></button>
+                <div class="h-4 w-[1px] bg-white/10"></div>
+                <button class="text-muted-foreground hover:text-primary transition-colors" title="Desktop"><i class="ph ph-desktop"></i></button>
+                <button class="text-muted-foreground hover:text-primary transition-colors" title="Mobile"><i class="ph ph-device-mobile"></i></button>
+            </div>
+
+            <div class="flex-1 flex items-center justify-center p-8 overflow-auto">
+                <div class="w-[600px] h-[350px] bg-[#0D1117] rounded-xl border border-gray-700 shadow-2xl relative overflow-hidden group transition-all duration-300 transform hover:scale-[1.01]">
+                    <div class="p-6 border-b border-gray-800 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
+                            <i class="ph ph-cube text-2xl text-blue-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-blue-400 font-mono">victorbronzo/gitcards</h3>
+                            <p class="text-gray-400 text-sm mt-1">Gerador de cards para repositórios GitHub</p>
+                        </div>
                     </div>
+                    <div class="p-6 grid grid-cols-2 gap-4">
+                        <div class="bg-black/20 p-3 rounded-lg border border-white/5">
+                            <span class="text-xs text-gray-500 uppercase tracking-wider">Stars</span>
+                            <div class="text-2xl font-bold text-white mt-1 flex items-center gap-2">
+                                <i class="ph ph-star-fill text-yellow-500"></i> 1,204
+                            </div>
+                        </div>
+                        <div class="bg-black/20 p-3 rounded-lg border border-white/5">
+                            <span class="text-xs text-gray-500 uppercase tracking-wider">Forks</span>
+                            <div class="text-2xl font-bold text-white mt-1 flex items-center gap-2">
+                                <i class="ph ph-git-fork text-gray-400"></i> 142
+                            </div>
+                        </div>
+                        <div class="bg-black/20 p-3 rounded-lg border border-white/5 col-span-2">
+                            <span class="text-xs text-gray-500 uppercase tracking-wider">Language</span>
+                            <div class="flex items-center gap-2 mt-2">
+                                <span class="w-3 h-3 rounded-full bg-blue-500"></span>
+                                <span class="text-sm font-medium text-white">TypeScript</span>
+                                <span class="text-xs text-gray-500 ml-auto">98.4%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 w-full p-3 bg-black/30 text-center border-t border-white/5">
+                        <span class="text-[10px] text-gray-600 font-mono">Generated by GitCards</span>
+                    </div>
+                    
+                    </div>
+            </div>
+            
+            <div class="h-16 border-t border-white/5 bg-[#0B0A15] px-6 flex items-center justify-between">
+                <div class="text-xs text-muted-foreground">
+                    <i class="ph ph-info mr-1"></i> Tamanho: 600x350px • Formato: SVG
                 </div>
+                <div class="flex gap-2">
+                    <button class="flex items-center gap-2 px-3 py-1.5 rounded bg-white/5 hover:bg-white/10 text-xs font-medium transition-colors border border-white/5">
+                        <i class="ph ph-code"></i> Copiar Markdown
+                    </button>
+                    <button class="flex items-center gap-2 px-3 py-1.5 rounded bg-white/5 hover:bg-white/10 text-xs font-medium transition-colors border border-white/5">
+                        <i class="ph ph-download-simple"></i> Download PNG
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <aside class="w-80 md:w-96 bg-card border-l border-white/5 flex flex-col z-20">
+            <div class="flex border-b border-white/5">
+                <button class="flex-1 py-3 text-sm font-medium text-primary border-b-2 border-primary bg-white/5">Geral</button>
+                <button class="flex-1 py-3 text-sm font-medium text-muted-foreground hover:text-white hover:bg-white/2 transition-colors">Estilo</button>
+                <button class="flex-1 py-3 text-sm font-medium text-muted-foreground hover:text-white hover:bg-white/2 transition-colors">Dados</button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-6 space-y-8">
                 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px;">
-                    <div style="background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px; text-align: center;">
-                        <span style="font-size: 1.2rem; font-weight: bold; display: block;">42</span>
-                        <span style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-gray);">Repos</span>
+                <div class="space-y-4">
+                    <h3 class="text-xs font-bold text-muted-foreground uppercase tracking-wider flex items-center gap-2">
+                        <i class="ph ph-git-repository"></i> Repositório
+                    </h3>
+                    
+                    <div class="space-y-2">
+                        <label class="text-xs font-medium text-gray-300">URL ou Caminho</label>
+                        <div class="relative">
+                            <input type="text" value="victorbronzo/gitcards" class="w-full bg-[#050508] border border-white/10 rounded-md px-3 py-2 text-sm text-white focus:outline-none focus:border-primary/50 font-mono">
+                            <button class="absolute right-2 top-1/2 -translate-y-1/2 text-primary hover:text-primary/80" title="Validar">
+                                <i class="ph ph-check-circle"></i>
+                            </button>
+                        </div>
                     </div>
-                    <div style="background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px; text-align: center;">
-                        <span style="font-size: 1.2rem; font-weight: bold; display: block;">12k</span>
-                        <span style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-gray);">Commits</span>
+                    
+                    <div class="space-y-2">
+                         <label class="text-xs font-medium text-gray-300">Branch (Opcional)</label>
+                         <select class="w-full bg-[#050508] border border-white/10 rounded-md px-3 py-2 text-sm text-white focus:outline-none focus:border-primary/50">
+                             <option>main</option>
+                             <option>develop</option>
+                             <option>v1.0.0</option>
+                         </select>
                     </div>
                 </div>
+
+                <div class="h-[1px] bg-white/5"></div>
+
+                <div class="space-y-4">
+                    <h3 class="text-xs font-bold text-muted-foreground uppercase tracking-wider flex items-center gap-2">
+                        <i class="ph ph-sliders-horizontal"></i> Personalização
+                    </h3>
+
+                    <div class="space-y-3">
+                        <label class="flex items-center justify-between cursor-pointer group">
+                            <span class="text-sm text-gray-300 group-hover:text-white">Mostrar Descrição</span>
+                            <div class="relative inline-block w-10 h-5 align-middle select-none transition duration-200 ease-in">
+                                <input type="checkbox" checked class="toggle-checkbox absolute block w-3 h-3 rounded-full bg-white border-4 appearance-none cursor-pointer left-1 top-1 checked:left-6 transition-all duration-300"/>
+                                <div class="toggle-label block overflow-hidden h-5 rounded-full bg-zinc-800 cursor-pointer border border-white/10 checked:bg-primary/20 checked:border-primary"></div>
+                            </div>
+                        </label>
+                        
+                        <label class="flex items-center justify-between cursor-pointer group">
+                            <span class="text-sm text-gray-300 group-hover:text-white">Mostrar Linguagem</span>
+                            <div class="relative inline-block w-10 h-5 align-middle select-none transition duration-200 ease-in">
+                                <input type="checkbox" checked class="toggle-checkbox absolute block w-3 h-3 rounded-full bg-white border-4 appearance-none cursor-pointer left-1 top-1 checked:left-6 transition-all duration-300"/>
+                                <div class="toggle-label block overflow-hidden h-5 rounded-full bg-zinc-800 cursor-pointer border border-white/10 checked:bg-primary/20 checked:border-primary"></div>
+                            </div>
+                        </label>
+
+                        <label class="flex items-center justify-between cursor-pointer group">
+                            <span class="text-sm text-gray-300 group-hover:text-white">Borda Arredondada</span>
+                            <div class="relative inline-block w-10 h-5 align-middle select-none transition duration-200 ease-in">
+                                <input type="checkbox" checked class="toggle-checkbox absolute block w-3 h-3 rounded-full bg-white border-4 appearance-none cursor-pointer left-1 top-1 checked:left-6 transition-all duration-300"/>
+                                <div class="toggle-label block overflow-hidden h-5 rounded-full bg-zinc-800 cursor-pointer border border-white/10 checked:bg-primary/20 checked:border-primary"></div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="h-[1px] bg-white/5"></div>
+
+                <div class="space-y-4">
+                    <h3 class="text-xs font-bold text-muted-foreground uppercase tracking-wider flex items-center gap-2">
+                        <i class="ph ph-paint-bucket"></i> Cores
+                    </h3>
+
+                    <div class="grid grid-cols-5 gap-2">
+                        <button class="w-10 h-10 rounded-full bg-blue-500 border-2 border-white shadow-sm ring-2 ring-blue-500/50"></button>
+                        <button class="w-10 h-10 rounded-full bg-green-500 border border-white/10 hover:border-white transition-colors"></button>
+                        <button class="w-10 h-10 rounded-full bg-purple-500 border border-white/10 hover:border-white transition-colors"></button>
+                        <button class="w-10 h-10 rounded-full bg-orange-500 border border-white/10 hover:border-white transition-colors"></button>
+                        <button class="w-10 h-10 rounded-full bg-zinc-500 border border-white/10 hover:border-white transition-colors flex items-center justify-center">
+                            <i class="ph ph-plus text-white"></i>
+                        </button>
+                    </div>
+                </div>
+
             </div>
-        </main>
-
-        <aside class="sidebar">
-            <div class="sidebar-tabs">
-                <div class="tab active">Conteúdo</div>
-                <div class="tab">Estilo</div>
-                <div class="tab">Exportar</div>
-            </div>
-
-            <div class="sidebar-content">
-                <div class="control-group">
-                    <label class="label">Nome de Exibição</label>
-                    <input type="text" id="input-name" value="Victor Lis" placeholder="Seu nome...">
-                </div>
-
-                <div class="control-group">
-                    <label class="label">Cargo / Subtítulo</label>
-                    <input type="text" id="input-role" value="Full-Stack Developer" placeholder="Ex: Engenheiro de Software">
-                </div>
-
-                <div class="divider"></div>
-
-                <div class="control-group">
-                    <label class="label">Tema do Card</label>
-                    <div class="color-row">
-                        <input type="color" value="#34df8b">
-                        <input type="text" value="#34df8b" style="flex:1; text-transform: uppercase;">
-                    </div>
-                </div>
-
-                <div class="control-group">
-                    <label class="label" style="display: flex; justify-content: space-between;">
-                        Arredondamento <span>16px</span>
-                    </label>
-                    <input type="range" min="0" max="30" value="16">
-                </div>
-
-                <div class="control-group">
-                    <label class="label" style="display: flex; justify-content: space-between;">
-                        Opacidade do Fundo <span>30%</span>
-                    </label>
-                    <input type="range" min="0" max="100" value="30">
-                </div>
+            
+            <div class="p-4 bg-muted/20 border-t border-white/5 text-xs text-center text-muted-foreground">
+                Dica: Você pode usar <span class="text-primary font-mono">Ctrl+S</span> para salvar.
             </div>
         </aside>
-
-    </div>
-
-    <script>
-        const inputName = document.getElementById('input-name');
-        const inputRole = document.getElementById('input-role');
-        const previewTitle = document.getElementById('preview-title');
-        const previewSubtitle = document.getElementById('preview-subtitle');
-
-        inputName.addEventListener('input', (e) => previewTitle.textContent = e.target.value);
-        inputRole.addEventListener('input', (e) => previewSubtitle.textContent = e.target.value);
-    </script>
-
+    </main>
+    
+    <style>
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #10B981;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: rgba(16, 185, 129, 0.2);
+            border-color: rgba(16, 185, 129, 0.5);
+        }
+    </style>
 </body>
 </html>
