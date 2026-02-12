@@ -1,0 +1,25 @@
+"use client";
+
+import { UserCardType } from '@gitcards/packages';
+import { EmptyState } from './empty';
+import { CardItem } from './item';
+
+type UserCardData = UserCardType;
+
+interface ProfileCardsListProps {
+  cards: UserCardData[];
+}
+
+export function ProfileCardsList({ cards }: ProfileCardsListProps) {
+  if (cards.length === 0) {
+    return <EmptyState />;
+  }
+
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {cards.map((card) => (
+        <CardItem key={card.id} card={card} />
+      ))}
+    </div>
+  );
+}

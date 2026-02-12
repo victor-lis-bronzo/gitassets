@@ -7,7 +7,7 @@ import { ProfileHistoryList } from "./components/history-list";
 export const Profile = {
   Root: ProfileRoot,
   Header: ProfileHeader,
-  Tabs: ProfileTabs, 
-  CardsList: ProfileCardsList, 
+  Tabs: ProfileTabs,
+  CardsList: ProfileCardsList,
   HistoryList: ProfileHistoryList,
 };

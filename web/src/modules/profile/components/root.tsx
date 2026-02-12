@@ -1,7 +1,7 @@
-import { cn } from "@/lib/utils";
 import { HTMLAttributes, forwardRef } from "react";
+import { cn } from "@/lib/utils";
 
-const ProfileRoot = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
+export const ProfileRoot = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => {
     return (
       <section
@@ -15,7 +15,4 @@ const ProfileRoot = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
     );
   },
 );
-
 ProfileRoot.displayName = "ProfileRoot";
-
-export { ProfileRoot };
