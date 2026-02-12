@@ -1,91 +1,132 @@
+// src/modules/profile/components/header.tsx
 "use client";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { HTMLAttributes, forwardRef } from "react";
-import { CalendarIcon, CheckCircleIcon, PencilSimpleIcon } from "@phosphor-icons/react";
-import { UserType } from '@gitcards/packages'
 
-interface ProfileHeaderProps extends HTMLAttributes<HTMLDivElement> {
-  user: Omit<UserType, "password">;
-}
+// --- Components ---
 
-const ProfileHeader = forwardRef<HTMLDivElement, ProfileHeaderProps>(
-  ({ className, user, ...props }, ref) => {
-    console.log("User data in ProfileHeader:", user);
-    const formattedDate = new Date(user.createdAt)
-
-    const initials =
-      user.name
-        ?.split(" ")
-        .map((n) => n[0])
-        .slice(0, 2)
-        .join("")
-        .toUpperCase() || "US";
-
+// 1. Root: O container principal do Header
+const ProfileHeaderRoot = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => {
     return (
       <div
         ref={ref}
         className={cn(
-          "flex flex-col md:flex-row gap-8 items-center mb-16 border-b border-border pb-12",
-          className,
+          "flex flex-col md:flex-row gap-6 md:gap-8 items-center md:items-start mb-10 border-b border-border pb-8",
+          className
         )}
         {...props}
-      >
-        <div className="relative group">
+      />
+    );
+  }
+);
+ProfileHeaderRoot.displayName = "ProfileHeader.Root";
+
+// 2. Avatar: Gerencia a imagem e o fallback
+interface ProfileAvatarProps extends HTMLAttributes<HTMLDivElement> {
+  src?: string | null;
+  alt?: string | null;
+  fallback?: string;
+}
+
+const ProfileAvatar = forwardRef<HTMLDivElement, ProfileAvatarProps>(
+  ({ className, src, alt, fallback, ...props }, ref) => {
+    return (
+      <div ref={ref} className={cn("relative group shrink-0", className)} {...props}>
+        {/* @ts-ignore */}
+        <Avatar className="w-24 h-24 md:w-32 md:h-32 border-4 border-card shadow-xl">
           {/* @ts-ignore */}
-          <Avatar className="w-32 h-32 border-4 border-card shadow-2xl">
-            {/* @ts-ignore */}
-            <AvatarImage src={user.image || ""} alt={user.name || "User"} />
-            {/* @ts-ignore */}
-            <AvatarFallback className="text-2xl font-bold bg-muted text-muted-foreground">
-              {initials}
-            </AvatarFallback>
-          </Avatar>
-
-          {user.isVerified && (
-            <div
-              className="absolute bottom-0 right-0 bg-primary text-primary-foreground p-1.5 rounded-full border-4 border-background"
-              title="Verificado"
-            >
-              <CheckCircleIcon size={20} weight="fill" />
-            </div>
-          )}
-        </div>
-
-        <div className="text-center md:text-left flex-1 space-y-3">
-          <div>
-            <h1 className="text-3xl font-bold text-foreground">
-              {user.name || "Usuário sem nome"}
-            </h1>
-            <p className="text-muted-foreground">{user.email}</p>
-          </div>
-
-          <div className="flex items-center justify-center md:justify-start gap-3 flex-wrap">
-            <Badge
-              variant="secondary"
-              className="px-3 py-1 gap-1.5 font-normal"
-            >
-              <CalendarIcon size={14} />
-              Membro desde {formattedDate.toLocaleDateString("pt-BR", { month: "short", year: "numeric" })}
-            </Badge>
-          </div>
-        </div>
-
-        {/* Actions Section */}
-        <div className="flex gap-3 items-center">
-          <Button variant="outline" className="gap-2">
-            <PencilSimpleIcon size={16} />
-            Editar Perfil
-          </Button>
-        </div>
+          <AvatarImage src={src || ""} alt={alt || "User"} />
+          {/* @ts-ignore */}
+          <AvatarFallback className="text-xl md:text-2xl font-bold bg-muted text-muted-foreground">
+            {fallback || "US"}
+          </AvatarFallback>
+        </Avatar>
       </div>
     );
-  },
+  }
 );
+ProfileAvatar.displayName = "ProfileHeader.Avatar";
 
-ProfileHeader.displayName = "ProfileHeader";
+// 3. Content: Agrupador de texto (Nome, Email, etc)
+const ProfileContent = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => {
+    return (
+      <div
+        ref={ref}
+        className={cn("text-center md:text-left flex-1 space-y-2 min-w-0", className)}
+        {...props}
+      />
+    );
+  }
+);
+ProfileContent.displayName = "ProfileHeader.Content";
 
-export { ProfileHeader };
+// 4. Title: O nome do usuário
+const ProfileTitle = forwardRef<HTMLHeadingElement, HTMLAttributes<HTMLHeadingElement>>(
+  ({ className, ...props }, ref) => {
+    return (
+      <h1
+        ref={ref}
+        className={cn("text-2xl md:text-3xl font-bold text-foreground truncate", className)}
+        {...props}
+      />
+    );
+  }
+);
+ProfileTitle.displayName = "ProfileHeader.Title";
+
+// 5. Description: Email ou Bio
+const ProfileDescription = forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLParagraphElement>>(
+  ({ className, ...props }, ref) => {
+    return (
+      <p
+        ref={ref}
+        className={cn("text-muted-foreground text-sm md:text-base", className)}
+        {...props}
+      />
+    );
+  }
+);
+ProfileDescription.displayName = "ProfileHeader.Description";
+
+// 6. Meta: Container para Badges (Data, Plano, etc)
+const ProfileMeta = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => {
+    return (
+      <div
+        ref={ref}
+        className={cn("flex items-center justify-center md:justify-start gap-3 flex-wrap pt-2", className)}
+        {...props}
+      />
+    );
+  }
+);
+ProfileMeta.displayName = "ProfileHeader.Meta";
+
+// 7. Actions: Onde você injeta os botões (Editar, Compartilhar)
+const ProfileActions = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => {
+    return (
+      <div
+        ref={ref}
+        className={cn("flex items-center gap-3 shrink-0", className)}
+        {...props}
+      />
+    );
+  }
+);
+ProfileActions.displayName = "ProfileHeader.Actions";
+
+// Exportando tudo junto
+export const ProfileHeader = {
+  Root: ProfileHeaderRoot,
+  Avatar: ProfileAvatar,
+  Content: ProfileContent,
+  Title: ProfileTitle,
+  Description: ProfileDescription,
+  Meta: ProfileMeta,
+  Actions: ProfileActions,
+};

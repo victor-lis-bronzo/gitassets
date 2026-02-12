@@ -1,7 +1,13 @@
 import { ProfileRoot } from "./components/root";
 import { ProfileHeader } from "./components/header";
+import { ProfileTabs } from "./components/tabs";
+import { ProfileCardsList } from "./components/cards-list";
+import { ProfileHistoryList } from "./components/history-list";
 
 export const Profile = {
   Root: ProfileRoot,
   Header: ProfileHeader,
+  Tabs: ProfileTabs, 
+  CardsList: ProfileCardsList, 
+  HistoryList: ProfileHistoryList,
 };
