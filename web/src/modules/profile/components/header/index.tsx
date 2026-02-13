@@ -1,4 +1,3 @@
-"use client";
 
 import { ProfileHeaderRoot } from "./root";
 import { ProfileAvatar } from "./avatar";
