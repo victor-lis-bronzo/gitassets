@@ -80,7 +80,9 @@ export default async function ProfilePage() {
 
       <Profile.Tabs.Root defaultValue="cards">
         <Profile.Tabs.List>
-          <Profile.Tabs.Trigger value="cards">Meus Cards</Profile.Tabs.Trigger>
+          <Profile.Tabs.Trigger value="cards">
+            Meus Cards
+          </Profile.Tabs.Trigger>
           <Profile.Tabs.Trigger value="history">
             Histórico de Compras
           </Profile.Tabs.Trigger>

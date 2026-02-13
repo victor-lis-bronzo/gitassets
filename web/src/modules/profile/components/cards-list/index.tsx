@@ -78,7 +78,7 @@ export function ProfileCardsList({ cards }: ProfileCardsListProps) {
           </div>
 
           <div className="p-4">
-            <div className="flex items-start justify-between mb-2"></div>
+            {/* <div className="flex items-start justify-between mb-2">{card}</div> */}
 
             <div className="flex items-center justify-between mt-4">
               <div className="flex items-center gap-2">

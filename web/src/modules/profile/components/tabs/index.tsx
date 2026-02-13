@@ -20,7 +20,7 @@ const ProfileTabsRoot = ({ defaultValue = "cards", className, children }: Profil
 
 const ProfileTabsList = ({ className, children }: { className?: string; children: ReactNode }) => {
   return (
-    <div className="flex items-center mb-8">
+    <div className="flex items-center mb-2">
       <TabsList className={cn(
         "h-11 items-center justify-start rounded-lg bg-muted p-1 text-muted-foreground w-auto",
         className

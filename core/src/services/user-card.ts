@@ -59,6 +59,12 @@ export class UserCardService {
             svgContent: true,
             name: true,
             fields: true,
+            category: {
+              select: {
+                id: true,
+                name: true,
+              }
+            }
           },
         },
       },

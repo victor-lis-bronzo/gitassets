@@ -1,15 +1,33 @@
 import { z } from "zod";
 import { userId } from "../user";
-import { cardTemplateId } from "../card-template";
+import { CardTemplateCategorySchema } from "../card-template-category";
+import { cardTemplateId, CardTemplateSchema } from "../card-template";
 import { userCardId } from "./user-card-id";
 
 export const UserCardSchema = z.object({
   id: userCardId,
   userId: userId,
-  templateId: cardTemplateId, // New field, replaces cardId
   data: z.record(z.string(), z.any()).or(z.string()), // New field for JSONB
   createdAt: z.date(),
   updatedAt: z.date(),
+  templateId: cardTemplateId, // New field, replaces cardId
+  template: z.object({
+    id: cardTemplateId,
+    name: CardTemplateSchema.shape.name,
+    description: CardTemplateSchema.shape.description,
+    visibility: CardTemplateSchema.shape.visibility,
+    svgContent: CardTemplateSchema.shape.svgContent,
+    fields: CardTemplateSchema.shape.fields,
+    createdAt: CardTemplateSchema.shape.createdAt,
+    updatedAt: CardTemplateSchema.shape.updatedAt,
+    userId: CardTemplateSchema.shape.userId,
+    creditCost: CardTemplateSchema.shape.creditCost,
+    categoryId: CardTemplateSchema.shape.categoryId,
+    category: z.object({
+      id: CardTemplateCategorySchema.shape.id,
+      name: CardTemplateCategorySchema.shape.name,
+     }).optional().nullable(),
+  })
 });
 
 export type UserCardType = z.infer<typeof UserCardSchema>;
