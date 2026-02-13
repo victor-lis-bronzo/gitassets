@@ -55,17 +55,9 @@ export class UserCardService {
       where: { userId },
       include: {
         template: {
-          select: {
-            svgContent: true,
-            name: true,
-            fields: true,
-            category: {
-              select: {
-                id: true,
-                name: true,
-              }
-            }
-          },
+          include: {
+            category: true,
+          }
         },
       },
     });

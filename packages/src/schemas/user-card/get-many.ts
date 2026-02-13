@@ -1,13 +1,13 @@
 import { z } from "zod";
 import { UserCardSchema } from "./base";
+import { CardTemplateSchema } from "../card-template/base";
+import { CardTemplateCategorySchema } from "../card-template-category";
 
 export const GetUserCardsResponseSchema = z.object({
   userCards: z.array(
     UserCardSchema.extend({
-      template: z.object({
-        svgContent: z.string(),
-        name: z.string(),
-        fields: z.any(),
+      template: CardTemplateSchema.extend({
+        category: CardTemplateCategorySchema.nullable(),
       }),
     })
   ),
