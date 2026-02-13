@@ -10,10 +10,10 @@ import {
   GetUserCardsResponseType,
   GetUserCardResponseSchema,
   GetUserCardResponseType,
+  CardTemplateIdType,
 } from "@gitcards/packages";
 
 import { UserIdType } from "@gitcards/packages";
-import { CardTemplateType } from "@gitcards/packages";
 
 export class UserCardService {
   static async create(
@@ -73,12 +73,12 @@ export class UserCardService {
   }
 
   static async updateUserCardsDataByTemplateFields({
-    templateId,
-  }: {
-    templateId: Pick<CardTemplateType, "id">;
-  }): Promise<void> {
+  templateId,
+}: {
+  templateId: CardTemplateIdType;
+}): Promise<void> {
     const template = await prisma.cardTemplate.findUnique({
-      where: { id: templateId.id },
+      where: { id: templateId },
     });
 
     if (!template) {
@@ -110,7 +110,7 @@ export class UserCardService {
     }
 
     const userCards = await prisma.userCard.findMany({
-      where: { templateId: templateId.id },
+      where: { templateId: templateId },
     });
 
     for (const userCard of userCards) {
@@ -160,7 +160,7 @@ export class UserCardService {
   }
 
   static async findManyByTemplateId(
-    templateId: string
+    templateId: CardTemplateIdType
   ): Promise<UserCardType[]> {
     const userCards = await prisma.userCard.findMany({
       where: { templateId },

@@ -133,7 +133,7 @@ export class CardTemplateService {
     });
 
     await UserCardService.updateUserCardsDataByTemplateFields({
-      templateId: { id },
+      templateId: id,
     });
 
     return CardTemplateSchema.parse(cardTemplate);
