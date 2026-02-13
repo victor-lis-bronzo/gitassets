@@ -8,98 +8,141 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import {
+  CheckCircleIcon,
+  ClockIcon,
+  XCircleIcon,
+  PackageIcon,
+} from "@phosphor-icons/react/dist/ssr";
 import { PaymentType, PaymentStatusType } from "@gitcards/packages";
 
 type PaymentData = PaymentType;
-
-interface ProfileHistoryListProps {
+type ProfileHistoryListProps = {
   payments: PaymentData[];
-}
+};
 
-const statusMap: Record<
+const statusConfig: Record<
   PaymentStatusType,
-  { label: string; className: string }
+  { label: string; icon: React.ElementType; color: string }
 > = {
   APPROVED: {
-    label: "Pago",
-    className:
-      "bg-emerald-500/10 text-emerald-500 border-emerald-500/20 hover:bg-emerald-500/20",
+    label: "Aprovado",
+    icon: CheckCircleIcon,
+    color: "text-emerald-500",
   },
   PENDING: {
     label: "Pendente",
-    className:
-      "bg-yellow-500/10 text-yellow-500 border-yellow-500/20 hover:bg-yellow-500/20",
+    icon: ClockIcon,
+    color: "text-amber-500",
   },
   CANCELLED: {
     label: "Falhou",
-    className:
-      "bg-red-500/10 text-red-500 border-red-500/20 hover:bg-red-500/20",
+    icon: XCircleIcon,
+    color: "text-red-500",
   },
   REJECTED: {
     label: "Rejeitado",
-    className:
-      "bg-red-500/10 text-red-500 border-red-500/20 hover:bg-red-500/20",
+    icon: XCircleIcon,
+    color: "text-red-500",
   },
 };
 
 export function ProfileHistoryList({ payments }: ProfileHistoryListProps) {
   if (payments.length === 0) {
     return (
-      <div className="text-center py-12 text-muted-foreground border border-dashed rounded-lg bg-card/30">
-        <p>Nenhuma transação encontrada no histórico.</p>
+      <div className="flex flex-col items-center justify-center py-16 border border-dashed border-border/50 rounded-xl bg-muted/5">
+        <div className="h-12 w-12 bg-muted rounded-full flex items-center justify-center mb-4">
+          <PackageIcon className="h-6 w-6 text-muted-foreground" />
+        </div>
+        <p className="text-muted-foreground text-sm">
+          Nenhuma compra realizada ainda.
+        </p>
       </div>
     );
   }
 
   return (
-    <div className="border border-border rounded-lg overflow-hidden bg-card">
+    <div className="rounded-xl border border-border/40 bg-card overflow-hidden">
       <Table>
-        <TableHeader className="bg-muted/50">
-          <TableRow className="hover:bg-transparent">
-            <TableHead>ID da Compra</TableHead>
-            <TableHead>Data</TableHead>
-            <TableHead>ID do Pacote</TableHead>
-            <TableHead>Status</TableHead>
-            <TableHead className="text-right">Valor</TableHead>
+        <TableHeader>
+          <TableRow className="hover:bg-transparent border-border/40 bg-muted/30">
+            <TableHead className="pl-6 font-medium text-xs uppercase tracking-wider text-muted-foreground">
+              Pacote
+            </TableHead>
+            <TableHead className="hidden md:table-cell font-medium text-xs uppercase tracking-wider text-muted-foreground">
+              Data
+            </TableHead>
+            <TableHead className="font-medium text-xs uppercase tracking-wider text-muted-foreground">
+              Status
+            </TableHead>
+            <TableHead className="text-right pr-6 font-medium text-xs uppercase tracking-wider text-muted-foreground">
+              Preço
+            </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
-          {payments.map((payment) => (
-            <TableRow key={payment.id}>
-              <TableCell>
-                <span className="font-bold text-foreground">{payment.id}</span>
-              </TableCell>
-              <TableCell className="font-medium text-muted-foreground">
-                {new Intl.DateTimeFormat("pt-BR", {
-                  day: "2-digit",
-                  month: "short",
-                  year: "numeric",
-                }).format(new Date(payment.createdAt))}
-              </TableCell>
-              <TableCell className="font-medium text-muted-foreground">
-                  {payment.creditPackageId}
-              </TableCell>
-              <TableCell>
-                <Badge
-                  variant="outline"
-                  className={cn(
-                    "font-normal",
-                    statusMap[payment.status]?.className,
-                  )}
-                >
-                  {statusMap[payment.status]?.label || payment.status}
-                </Badge>
-              </TableCell>
-              <TableCell className="text-right font-medium">
-                {new Intl.NumberFormat("pt-BR", {
-                  style: "currency",
-                  currency: "BRL",
-                }).format(payment.amount)}
-              </TableCell>
-            </TableRow>
-          ))}
+          {payments.map((payment) => {
+            const StatusIcon = statusConfig[payment.status].icon;
+            return (
+              <TableRow
+                key={payment.id}
+                className="group hover:bg-muted/30 border-border/40 transition-colors"
+              >
+                <TableCell className="pl-6">
+                  <span className="font-semibold text-foreground text-base">
+                    {payment.id
+                      .slice(0, 6)
+                      .concat("-")
+                      .concat(payment.id.slice(-6))
+                      .toUpperCase()}
+                  </span>
+                </TableCell>
+
+                <TableCell className="md:hidden">
+                  <div className="flex flex-col">
+                    <span className="text-xs text-muted-foreground mt-0.5">
+                      {new Intl.DateTimeFormat("pt-BR", {
+                        day: "2-digit",
+                        month: "short",
+                      }).format(new Date(payment.createdAt))}
+                    </span>
+                  </div>
+                </TableCell>
+
+                <TableCell className="hidden md:table-cell text-muted-foreground text-sm">
+                  {new Intl.DateTimeFormat("pt-BR", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  }).format(new Date(payment.createdAt))}
+                </TableCell>
+
+                <TableCell>
+                  <div
+                    className={cn(
+                      "flex items-center gap-2 text-sm font-medium",
+                      statusConfig[payment.status].color,
+                    )}
+                  >
+                    <StatusIcon size={16} weight="fill" />
+                    <span>{statusConfig[payment.status].label}</span>
+                  </div>
+                </TableCell>
+
+                <TableCell className="text-right pr-6">
+                  <span className="font-mono font-medium text-foreground">
+                    {new Intl.NumberFormat("pt-BR", {
+                      style: "currency",
+                      currency: "BRL",
+                    }).format(payment.amount)}
+                  </span>
+                </TableCell>
+              </TableRow>
+            );
+          })}
         </TableBody>
       </Table>
     </div>
