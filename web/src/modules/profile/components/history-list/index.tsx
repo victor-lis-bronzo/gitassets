@@ -1,5 +1,3 @@
-"use client";
-
 import {
   Table,
   TableBody,
@@ -16,6 +14,8 @@ import {
   PackageIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import { PaymentType, PaymentStatusType } from "@gitcards/packages";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 type PaymentData = PaymentType;
 type ProfileHistoryListProps = {
@@ -51,13 +51,17 @@ const statusConfig: Record<
 export function ProfileHistoryList({ payments }: ProfileHistoryListProps) {
   if (payments.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-16 border border-dashed border-border/50 rounded-xl bg-muted/5">
-        <div className="h-12 w-12 bg-muted rounded-full flex items-center justify-center mb-4">
-          <PackageIcon className="h-6 w-6 text-muted-foreground" />
+      <div className="flex flex-col items-center justify-center py-16 border border-dashed border-border rounded-lg bg-card/50">
+        <div className="bg-muted p-4 rounded-full mb-4">
+          <PackageIcon className="w-8 h-8 text-muted-foreground" />
         </div>
-        <p className="text-muted-foreground text-sm">
-          Nenhuma compra realizada ainda.
+        <h3 className="text-lg font-semibold mb-2">Nenhuma compra realizada ainda.</h3>
+        <p className="text-muted-foreground text-center max-w-sm mb-6">
+          Você ainda não comprou nenhum pacote de créditos. 
         </p>
+        <Link href="/pricing">
+          <Button>Comprar créditos</Button>
+        </Link>
       </div>
     );
   }
