@@ -16,10 +16,12 @@
   },
   "pnpm": {
     "onlyBuiltDependencies": [
-      "core-js",
-      "sharp",
       "@prisma/engines",
-      "prisma"
+      "bcrypt",
+      "core-js",
+      "esbuild",
+      "prisma",
+      "sharp"
     ]
   },
   "packageManager": "pnpm@10.28.2",
