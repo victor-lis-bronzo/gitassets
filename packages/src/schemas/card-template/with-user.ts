@@ -9,7 +9,7 @@ export const CardTemplateWithUserSchema = CardTemplateSchema.extend({
   category: z.object({
     id: CardTemplateCategorySchema.shape.id,
     name: CardTemplateCategorySchema.shape.name,
-  })
+  }).optional().nullable(),
 });
 
 export type CardTemplateWithUserType = z.infer<

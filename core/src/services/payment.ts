@@ -82,6 +82,7 @@ export class PaymentService {
   static async findManyByUserId(userId: UserIdType): Promise<PaymentType[]> {
     const payments = await prisma.payment.findMany({
       where: { userId },
+      orderBy: { createdAt: "desc" },
     });
     return payments.map((payment: any) => PaymentSchema.parse(payment));
   }
