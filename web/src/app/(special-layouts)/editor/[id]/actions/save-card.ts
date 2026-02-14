@@ -39,7 +39,16 @@ export default async function SaveCardAction({
   }
 
   try {
-    await UserCardService.update(id, session.user.id, result.data);
+    console.log({
+      id,
+      userId: session.user.id,
+      data: result.data,
+    });
+    await UserCardService.update({
+      id,
+      userId: session.user.id,
+      data: result.data,
+    });
     return {
       success: true,
       message: "Cartão salvo com sucesso!",
