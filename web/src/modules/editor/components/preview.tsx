@@ -3,12 +3,25 @@
 import { cn } from "@/lib/utils";
 import { useEditor } from "../providers/editor-provider";
 import { EditorPreviewProps } from "../_types/editor";
+import { Button } from "@/components/ui/button";
+import { CopyIcon } from "@phosphor-icons/react/dist/ssr";
+import { toast } from "sonner";
+import { useParams } from "next/navigation";
 
-export function EditorPreview({
-  className,
-  children,
-}: EditorPreviewProps) {
+export function EditorPreview({ className, children }: EditorPreviewProps) {
+  const { id: cardId } = useParams<{ id: string }>();
   const { fields } = useEditor();
+
+  const copyToClipboard = (text: string) => {
+    navigator.clipboard.writeText(text);
+    toast.success("Link copiado!", {
+      description: "A URL do card foi copiada para sua área de transferência.",
+    });
+  };
+
+  const userCardSvgURL = process.env.NEXT_PUBLIC_BASE_URL
+    ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/card/${cardId}`
+    : `https://gitcards.victorlisbronzo.me/api/card/${cardId}`;
 
   return (
     <div
@@ -17,6 +30,16 @@ export function EditorPreview({
         className,
       )}
     >
+      <Button
+        size="icon"
+        variant="outline"
+        className="absolute right-4 bottom-8 h-10 w-10 rounded-full border-primary/20 bg-background text-foreground hover:bg-muted hover:text-primary shadow-lg translate-y-4 group-hover:translate-y-0 transition-transform duration-200 delay-100"
+        onClick={() => copyToClipboard(userCardSvgURL)}
+        title="Copiar Link"
+      >
+        <CopyIcon size={20} />
+      </Button>
+
       <div
         className="absolute inset-0 z-0 opacity-20 pointer-events-none"
         style={{

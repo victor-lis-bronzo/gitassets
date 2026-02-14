@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { toast } from "sonner";
-import { Copy, PencilSimple } from "@phosphor-icons/react/dist/ssr";
+import { CopyIcon, PencilSimpleIcon } from "@phosphor-icons/react/dist/ssr";
 import { Button } from "@/components/ui/button";
 import { UserCardType } from "@gitcards/packages";
 import SvgCard from "@/components/svg-card";
@@ -37,7 +37,7 @@ export function CardPreview({ card }: CardPreviewProps) {
             className="h-10 w-10 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg translate-y-4 group-hover:translate-y-0 transition-transform duration-200 delay-75"
             title="Editar Card"
           >
-            <PencilSimple size={20} weight="bold" />
+            <PencilSimpleIcon size={20} weight="bold" />
           </Button>
         </Link>
 
@@ -48,7 +48,7 @@ export function CardPreview({ card }: CardPreviewProps) {
           onClick={() => copyToClipboard(userCardSvgURL)}
           title="Copiar Link"
         >
-          <Copy size={20} />
+          <CopyIcon size={20} />
         </Button>
       </div>
     </div>
