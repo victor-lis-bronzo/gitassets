@@ -91,7 +91,7 @@ export function LayoutWrapper({ children }: LayoutWrapperProps) {
         </div>
       </Header.Root>
 
-      {children}
+      <main className="w-11/12 max-w-7xl mx-auto">{children}</main>
 
       <Footer.Root>
         <Footer.Content>
