@@ -1,6 +1,6 @@
 import { LayoutWrapper } from "@/components/layout-wrapper";
 
-export default function ProfileLayout({
+export default function AuthenticatedLayout({
   children,
 }: {
   children: React.ReactNode;

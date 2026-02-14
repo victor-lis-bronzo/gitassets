@@ -7,7 +7,7 @@ export const config = {
     "/((?!.*\\.|_next/static|_next/image|favicon.ico|api|guest|locker).*)",
 };
 
-export const publicRoutes = ["/", "/login", "/marketplace", "/pricing", "/docs", "/terms", ];
+export const publicRoutes = ["/", "/login", "/marketplace", "/pricing", "/docs", "/terms"];
 export const adminRoutes = ["/admin", "/admin/:path*"];
 
 export default async function proxy(req: NextRequest) {
@@ -21,7 +21,7 @@ export default async function proxy(req: NextRequest) {
     req,
     secret: process.env.NEXTAUTH_SECRET,
   })) as TokenType | null;
-  console.log("Middleware token:", token);
+  // console.log("Middleware token:", token);
 
   if (!token) {
     const url = new URL("/login", req.nextUrl.origin);

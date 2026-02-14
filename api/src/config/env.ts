@@ -35,4 +35,4 @@ export const env = isBuild
   ? ({} as z.infer<typeof envSchema>)
   : envSchema.parse(process.env);
   
-console.log("Parsed environment variables:", env);
+// console.log("Parsed environment variables:", env);
