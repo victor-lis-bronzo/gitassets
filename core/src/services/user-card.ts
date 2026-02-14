@@ -18,7 +18,7 @@ import { UserIdType } from "@gitcards/packages";
 export class UserCardService {
   static async create(
     userId: UserIdType,
-    data: CreateUserCardType
+    data: CreateUserCardType,
   ): Promise<UserCardType> {
     const userCard = await prisma.userCard.create({
       data: {
@@ -32,7 +32,7 @@ export class UserCardService {
 
   static async findById(
     id: UserCardIdType,
-    userId: UserIdType
+    userId: UserIdType,
   ): Promise<GetUserCardResponseType["userCard"]> {
     const userCard = await prisma.userCard.findUnique({
       where: { id, userId },
@@ -49,7 +49,7 @@ export class UserCardService {
   }
 
   static async findMany(
-    userId: UserIdType
+    userId: UserIdType,
   ): Promise<GetUserCardsResponseType["userCards"]> {
     const userCards = await prisma.userCard.findMany({
       where: { userId },
@@ -57,7 +57,7 @@ export class UserCardService {
         template: {
           include: {
             category: true,
-          }
+          },
         },
       },
     });
@@ -65,10 +65,10 @@ export class UserCardService {
   }
 
   static async updateUserCardsDataByTemplateFields({
-  templateId,
-}: {
-  templateId: CardTemplateIdType;
-}): Promise<void> {
+    templateId,
+  }: {
+    templateId: CardTemplateIdType;
+  }): Promise<void> {
     const template = await prisma.cardTemplate.findUnique({
       where: { id: templateId },
     });
@@ -81,7 +81,7 @@ export class UserCardService {
 
     if (template.fields) {
       let parsedFields: any = template.fields;
-      
+
       if (typeof template.fields === "string") {
         try {
           parsedFields = JSON.parse(template.fields);
@@ -92,11 +92,13 @@ export class UserCardService {
 
       if (parsedFields) {
         if (Array.isArray(parsedFields)) {
-           // If it's an array, we expect objects with a "key" property
-           templateFieldKeys = parsedFields.map((f: any) => f.key).filter(Boolean);
+          // If it's an array, we expect objects with a "key" property
+          templateFieldKeys = parsedFields
+            .map((f: any) => f.key)
+            .filter(Boolean);
         } else if (typeof parsedFields === "object") {
-           // If it's an object, we use the keys
-           templateFieldKeys = Object.keys(parsedFields);
+          // If it's an object, we use the keys
+          templateFieldKeys = Object.keys(parsedFields);
         }
       }
     }
@@ -152,7 +154,7 @@ export class UserCardService {
   }
 
   static async findManyByTemplateId(
-    templateId: CardTemplateIdType
+    templateId: CardTemplateIdType,
   ): Promise<UserCardType[]> {
     const userCards = await prisma.userCard.findMany({
       where: { templateId },
@@ -161,19 +163,23 @@ export class UserCardService {
     return userCards.map((userCard: any) => UserCardSchema.parse(userCard));
   }
 
-  static async update(
-    id: string,
-    userId: UserIdType,
-    data: UpdateUserCardType
-  ): Promise<GetUserCardResponseType["userCard"]> {
-    await UserCardService.findById(id, userId);
+  static async update({
+    id,
+    userId,
+    data,
+  }: {
+    id: UserCardType["id"];
+    userId: UserIdType;
+    data: UpdateUserCardType;
+  }): Promise<GetUserCardResponseType["userCard"]> {
+    await UserCardService.findById(id as string, userId);
 
     const userCard = await prisma.userCard.update({
-      where: { id, userId },
-      data,
-      include: {
-        template: true,
+      where: { 
+        id,
+        userId,
       },
+      data,
     });
 
     return GetUserCardResponseSchema.parse({ userCard }).userCard;
@@ -188,7 +194,7 @@ export class UserCardService {
   }
 
   static async getGuestCardSvgData(
-    userCardId: UserCardIdType
+    userCardId: UserCardIdType,
   ): Promise<{ svgContent: string; data: Record<string, any> }> {
     const userCard = await prisma.userCard.findUnique({
       where: { id: userCardId },

@@ -1,10 +1,16 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Editor } from "@/modules/editor";
+
+import { UserCardType } from "@gitcards/packages";
 import { UserCardService } from "@gitcards/core";
+
 import { getServerSession } from "next-auth";
 import { nextAuthOptions } from "@/app/api/auth/[...nextauth]/auth";
+
+import { Editor } from "@/modules/editor";
 import { LivePreviewWrapper } from "@/modules/editor/components/live-preview-wrapper";
+
+import SaveCardAction from "./actions/save-card";
 
 export const metadata: Metadata = {
   title: "Editor | GitCards",
@@ -28,9 +34,15 @@ export default async function EditorPage({ params }: EditorPageProps) {
     return notFound();
   }
 
-  async function saveCard(newFields: any) {
+  async function saveCard(newFields: UserCardType["data"]) {
     "use server";
-    console.log("Salvando no banco:", id, newFields);
+    await SaveCardAction({
+      id,
+      data: {
+        ...userCard,
+        data: newFields,
+      },
+    });
   }
 
   return (

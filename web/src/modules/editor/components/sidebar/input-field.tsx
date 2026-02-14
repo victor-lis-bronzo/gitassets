@@ -33,10 +33,10 @@ export function InputField({ name }: InputFieldProps) {
     }
 
     return (
-      <div className="space-y-1">
+      <div className="space-y-1 px-1">
         <Input
           {...register(name)}
-          className="w-full bg-muted/50 border-border/50 focus:border-primary"
+          className="w-full bg-muted/50 border-border/50 focus:ring-2 focus:ring-primary/50 focus:ring-offset-0 focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-50"
         />
         {error && (
           <span className="text-[10px] text-destructive font-medium">
@@ -48,7 +48,7 @@ export function InputField({ name }: InputFieldProps) {
   };
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-2 py-1">
       {/* @ts-ignore */}
       <Label className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">
         {name.replace(/_/g, " ")}

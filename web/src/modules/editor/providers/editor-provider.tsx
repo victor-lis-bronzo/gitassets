@@ -1,14 +1,23 @@
 "use client";
 
 import React, { createContext, useContext, useTransition } from "react";
-import { EditorContextType, EditorRootProps, CardFields } from "../_types/editor";
+import {
+  EditorContextType,
+  EditorRootProps,
+  CardFields,
+} from "../_types/editor";
 import { useForm, UseFormReturn } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 
-const EditorContext = createContext<(EditorContextType & { form: UseFormReturn<CardFields> }) | undefined>(undefined);
+const EditorContext = createContext<
+  (EditorContextType & { form: UseFormReturn<CardFields> }) | undefined
+>(undefined);
 
-const dynamicFieldsSchema = z.record(z.string(), z.union([z.string(), z.number(), z.boolean()]));
+const dynamicFieldsSchema = z.record(
+  z.string(),
+  z.union([z.string(), z.number(), z.boolean()]),
+);
 
 export function EditorProvider({
   initialFields,
@@ -33,7 +42,7 @@ export function EditorProvider({
       if (!onSave) return;
       startTransition(async () => {
         await onSave(data);
-        form.reset(data); // Mark as pristine after save
+        form.reset(data);
       });
     })();
   };
