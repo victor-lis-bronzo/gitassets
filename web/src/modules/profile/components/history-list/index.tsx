@@ -9,9 +9,8 @@ import { PaymentType } from "@gitcards/packages";
 import { EmptyState } from "./empty-state";
 import { HistoryRow } from "./history-row";
 
-type PaymentData = PaymentType;
 type ProfileHistoryListProps = {
-  payments: PaymentData[];
+  payments: PaymentType[];
 };
 
 export function ProfileHistoryList({ payments }: ProfileHistoryListProps) {
