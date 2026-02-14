@@ -54,13 +54,13 @@ export function ProfileCardsList({ cards }: ProfileCardsListProps) {
       {cards.map((card) => (
         <Card
           key={card.id}
-          className="group relative flex flex-col overflow-hidden border-border/50 bg-card hover:border-primary/50 hover:shadow-lg transition-all duration-300 p-0 pb-4"
+          className="group relative flex flex-col overflow-hidden border-border/50 bg-card hover:border-primary/50 hover:shadow-lg transition-all duration-300 p-0 pb-4 gap-3"
         >
           {/* 1. Preview Area & Hover Actions */}
           <div className="relative aspect-video w-full bg-muted/30 overflow-hidden">
             {/* Placeholder da Imagem (Futuramente a imagem real) */}
             <div className="absolute inset-0 bg-gradient-to-br from-muted/50 to-muted/10 flex items-center justify-center">
-              <span className="font-mono text-xs text-muted-foreground/30 font-bold uppercase tracking-widest">
+              <span className="font-mono text-sm text-muted-foreground/30 font-bold uppercase tracking-widest">
                 {card.template.name || "Padrão"}
               </span>
             </div>
@@ -107,7 +107,7 @@ export function ProfileCardsList({ cards }: ProfileCardsListProps) {
             {/* Título e Descrição */}
             <div className="space-y-1">
               <h3
-                className="font-bold text-lg text-primary truncate leading-tight"
+                className="font-bold text-xl text-primary truncate leading-tight mb-1"
                 title={card.template.name}
               >
                 {card.template.name}
