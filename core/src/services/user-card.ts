@@ -35,7 +35,7 @@ export class UserCardService {
     userId: UserIdType,
   ): Promise<GetUserCardResponseType["userCard"]> {
     const userCard = await prisma.userCard.findUnique({
-      where: { 
+      where: {
         id,
         userId,
       },
@@ -181,10 +181,10 @@ export class UserCardService {
       ...data,
       id: undefined,
       userId: undefined,
-      templateId: undefined, 
+      templateId: undefined,
       template: undefined,
       user: undefined,
-    }
+    };
 
     const userCard = await prisma.userCard.update({
       where: {
@@ -194,7 +194,7 @@ export class UserCardService {
       data: refinedData,
       include: {
         template: true,
-      }
+      },
     });
 
     return GetUserCardResponseSchema.parse({ userCard }).userCard;
@@ -210,7 +210,7 @@ export class UserCardService {
 
   static async getGuestCardSvgData(
     userCardId: UserCardIdType,
-  ): Promise<{ svgContent: string; data: Record<string, any> }> {
+  ): Promise<{ svgContent: string }> {
     const userCard = await prisma.userCard.findUnique({
       where: { id: userCardId },
       include: {
@@ -227,9 +227,15 @@ export class UserCardService {
         ? JSON.parse(userCard.data)
         : userCard.data;
 
+    const refinedSvg = userCard.template.svgContent.replace(
+      /\{\{(.*?)\}\}/g,
+      (_, key) => {
+        return cardData[key.trim()] || "";
+      },
+    );
+
     return {
-      svgContent: userCard.template.svgContent,
-      data: cardData,
+      svgContent: refinedSvg,
     };
   }
 }

@@ -19,6 +19,10 @@ export function CardPreview({ card }: CardPreviewProps) {
     });
   };
 
+  const userCardSvgURL = process.env.NEXT_PUBLIC_BASE_URL
+    ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/card/${card.id}`
+    : `https://gitcards.victorlisbronzo.me/api/card/${card.id}`;
+
   return (
     <div className="relative aspect-video w-full bg-muted/30 overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-muted/50 to-muted/10 flex items-center justify-center p-4">
@@ -41,7 +45,7 @@ export function CardPreview({ card }: CardPreviewProps) {
           size="icon"
           variant="outline"
           className="h-10 w-10 rounded-full border-primary/20 bg-background text-foreground hover:bg-muted hover:text-primary shadow-lg translate-y-4 group-hover:translate-y-0 transition-transform duration-200 delay-100"
-          onClick={() => copyToClipboard(`https://gitcards.io/c/${card.id}`)}
+          onClick={() => copyToClipboard(userCardSvgURL)}
           title="Copiar Link"
         >
           <Copy size={20} />
