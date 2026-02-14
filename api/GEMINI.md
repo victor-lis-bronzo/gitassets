@@ -77,6 +77,12 @@ The application is configured via environment variables, validated in `src/confi
 | `pnpm docker-compose` | Starts required infrastructure (e.g., PostgreSQL). |
 
 ### Development Flow
+
+> [!IMPORTANT]
+> **MANDATORY RULE:** All types involving the database (`@database/**`) MUST be imported from `@packages/**` via the `@gitcards/packages` package.
+> - Database types must ONLY be imported; **NEVER** recreate or redefine them locally.
+> - **NEVER** import types directly from the generated Prisma Client in the `database` package from any other package.
+
 1.  **Add Route:** Create a new file in `src/routes/<feature>/<action>.ts`.
 2.  **Define Schema:** Use Zod to define input/output schemas (prefer importing shared schemas from `@gitcards/packages`).
 3.  **Implement Logic:** Call services from `@gitcards/core`. Do not write raw Prisma/SQL queries in this package.

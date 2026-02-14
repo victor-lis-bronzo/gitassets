@@ -63,6 +63,11 @@ Since this is a library, "running" typically means building it or watching for c
 
 ## Development Conventions
 
+> [!IMPORTANT]
+> **MANDATORY RULE:** All types involving the database (`@database/**`) MUST be imported from `@packages/**` via the `@gitcards/packages` package.
+> - Database types must ONLY be imported; **NEVER** recreate or redefine them locally.
+> - **NEVER** import types directly from the generated Prisma Client in the `database` package from any other package.
+
 - **Services:** All business logic should reside in `src/services`. Do not put business rules in the API routes.
 - **Environment Variables:** If you add a new environment variable, you **must** update `src/config/env.ts` to validate it.
 - **Error Handling:** Throw custom errors from `src/errors` within services. Do not send HTTP responses directly from services. Let the `error-handler` in the API layer manage the response.

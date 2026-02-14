@@ -1,5 +1,10 @@
 # GitCards Configuration & Design Artifacts
 
+> [!IMPORTANT]
+> **MANDATORY RULE:** All types involving the database (`@database/**`) MUST be imported from `@packages/**` via the `@gitcards/packages` package.
+> - Database types must ONLY be imported; **NEVER** recreate or redefine them locally.
+> - **NEVER** import types directly from the generated Prisma Client in the `database` package from any other package.
+
 This directory (`config/`) contains the infrastructure configuration and design prototypes for the GitCards project. It is essential for setting up the production/staging environment and referencing the initial UI designs.
 
 ## Directory Structure

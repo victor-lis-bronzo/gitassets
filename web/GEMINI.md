@@ -57,6 +57,11 @@ Commands are run via `pnpm` (likely from the root via Turbo, or directly in this
 
 ## Development Conventions
 
+> [!IMPORTANT]
+> **MANDATORY RULE:** All types involving the database (`@database/**`) MUST be imported from `@packages/**` via the `@gitcards/packages` package.
+> - Database types must ONLY be imported; **NEVER** recreate or redefine them locally.
+> - **NEVER** import types directly from the generated Prisma Client in the `database` package from any other package.
+
 - **Compound Components:** Used for complex UI modules (e.g., `<Header.Root>`).
 - **Authentication:**
   - Protected routes and API calls use the NextAuth session.

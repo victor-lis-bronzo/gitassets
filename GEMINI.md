@@ -87,6 +87,11 @@ pnpm run turbo:build
 
 ## Development Conventions
 
+> [!IMPORTANT]
+> **MANDATORY RULE:** All types involving the database (`@database/**`) MUST be imported from `@packages/**` via the `@gitcards/packages` package.
+> - Database types must ONLY be imported; **NEVER** recreate or redefine them locally.
+> - **NEVER** import types directly from the generated Prisma Client in the `database` package from any other package (api, web, core, etc).
+
 ### Backend & Core (`api` / `core`)
 - **Service-Route Pattern:** Routes (`api/src/routes`) handle HTTP request/response, validation, and authorization. Services (`core/src/services`) contain the actual business rules and database calls.
 - **Schemas:**

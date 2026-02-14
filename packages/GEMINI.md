@@ -54,6 +54,11 @@ type UserProfile = z.infer<typeof UserProfileResponseSchema>;
 
 ## Conventions
 
+> [!IMPORTANT]
+> **MANDATORY RULE:** All types involving the database (`@database/**`) MUST be imported from `@packages/**` via the `@gitcards/packages` package.
+> - Database types must ONLY be imported; **NEVER** recreate or redefine them locally.
+> - **NEVER** import types directly from the generated Prisma Client in the `database` package from any other package.
+
 1.  **Exports:** All schemas must be exported from `src/index.ts` to be accessible to other packages.
 2.  **Granularity:** Complex domains are split into specific sub-files (e.g., `create.ts`, `update.ts`, `base.ts`) and re-exported via `index.ts`.
 3.  **Zod First:** Define the Zod schema first, then infer the TypeScript type from it.
