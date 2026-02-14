@@ -7,10 +7,10 @@ import { userCardId } from "./user-card-id";
 export const UserCardSchema = z.object({
   id: userCardId,
   userId: userId,
-  data: z.record(z.string(), z.any()).or(z.string()), // New field for JSONB
+  data: z.record(z.string(), z.any()).or(z.string()),
   createdAt: z.date(),
   updatedAt: z.date(),
-  templateId: cardTemplateId, // New field, replaces cardId
+  templateId: cardTemplateId,
   template: z.object({
     id: cardTemplateId,
     name: CardTemplateSchema.shape.name,

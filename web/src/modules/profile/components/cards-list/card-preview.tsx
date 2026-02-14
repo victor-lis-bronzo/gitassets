@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Copy, PencilSimple } from "@phosphor-icons/react/dist/ssr";
 import { Button } from "@/components/ui/button";
 import { UserCardType } from "@gitcards/packages";
+import SvgCard from "@/components/svg-card";
 
 interface CardPreviewProps {
   card: UserCardType;
@@ -20,11 +21,8 @@ export function CardPreview({ card }: CardPreviewProps) {
 
   return (
     <div className="relative aspect-video w-full bg-muted/30 overflow-hidden">
-      {/* Placeholder da Imagem (Futuramente a imagem real) */}
-      <div className="absolute inset-0 bg-gradient-to-br from-muted/50 to-muted/10 flex items-center justify-center">
-        <span className="font-mono text-sm text-muted-foreground/30 font-bold uppercase tracking-widest">
-          {card.template.name || "Padrão"}
-        </span>
+      <div className="absolute inset-0 bg-gradient-to-br from-muted/50 to-muted/10 flex items-center justify-center p-4">
+        <SvgCard svg={card.template.svgContent} fields={card.data} />
       </div>
 
       {/* Overlay Escuro + Botões (Só aparece no Hover) */}

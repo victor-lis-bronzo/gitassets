@@ -1,18 +1,15 @@
-import Image from "next/image";
-import Link from "next/link";
 import {
   Card,
   CardContent,
   CardFooter,
   CardHeader,
 } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import { Coins, ShoppingCart } from "lucide-react";
-import { processSvg } from "@gitcards/core";
+import { Coins } from "lucide-react";
 import { CardTemplateCategoryType, CardTemplateType } from "@gitcards/packages";
 import AcquireCardTemplateButton from "./acquire-card-template-button";
+import SvgCard from "@/components/svg-card";
 
 interface MarketplaceCardProps {
   data: CardTemplateType & { category: Pick<CardTemplateCategoryType, "name"> };
@@ -20,11 +17,6 @@ interface MarketplaceCardProps {
 }
 
 export function MarketplaceCard({ data, className }: MarketplaceCardProps) {
-  const processedSvg = processSvg({
-    svg: data.svgContent,
-    fields: data.fields,
-  });
-
   return (
     <Card
       className={cn(
@@ -33,12 +25,10 @@ export function MarketplaceCard({ data, className }: MarketplaceCardProps) {
       )}
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
-        {processedSvg ? (
-          <div
-            dangerouslySetInnerHTML={{ __html: processedSvg }}
-            className="object-cover transition-transform py-4 duration-500 group-hover:scale-105"
-            style={{ width: "100%", height: "100%" }}
-          />
+        {data?.svgContent ? (
+          <div className="absolute inset-0 bg-gradient-to-br from-muted/50 to-muted/10 flex items-center justify-center p-4">
+            <SvgCard svg={data.svgContent} fields={data.fields} />
+          </div>
         ) : (
           <div className="flex items-center justify-center w-full h-full text-muted-foreground bg-secondary/30">
             <span className="text-sm">Sem prévia</span>
