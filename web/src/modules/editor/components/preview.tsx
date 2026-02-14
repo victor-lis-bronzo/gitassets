@@ -1,17 +1,14 @@
 "use client";
 
+import React from "react";
 import { cn } from "@/lib/utils";
-import { useEditor } from "./root";
-// Assumindo que você já tem este componente ou vamos mockar
-// import { SvgCard } from "@/components/svg-card";
+import { useEditor } from "../providers/editor-provider";
+import { EditorPreviewProps } from "../_types/editor";
 
 export function EditorPreview({
   className,
   children,
-}: {
-  className?: string;
-  children?: React.ReactNode;
-}) {
+}: EditorPreviewProps) {
   const { fields } = useEditor();
 
   return (
@@ -21,7 +18,6 @@ export function EditorPreview({
         className,
       )}
     >
-      {/* Background Grid Pattern para dar um toque "Editor" */}
       <div
         className="absolute inset-0 z-0 opacity-20 pointer-events-none"
         style={{
@@ -31,13 +27,9 @@ export function EditorPreview({
       />
 
       <div className="relative z-10 shadow-2xl shadow-black/50 transition-all duration-300">
-        {/* Renderiza o SvgCard passando os fields do contexto */}
-        {/* Se o componente SvgCard aceitar 'data', usamos fields */}
-        {/* <SvgCard data={fields} /> */}
         {children ? (
           children
         ) : (
-          // Placeholder visual se não tiver SvgCard importado ainda
           <div className="w-[600px] h-[350px] bg-card border border-border rounded-xl flex items-center justify-center">
             <div className="text-center">
               <p className="text-muted-foreground mb-4">Preview do Card</p>

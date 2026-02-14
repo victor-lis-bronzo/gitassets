@@ -1,9 +1,12 @@
 import { EditorRoot } from "./components/root";
 import { EditorPreview } from "./components/preview";
-import { EditorSidebar } from "./components/sidebar";
+import { Sidebar } from "./components/sidebar";
+import { useEditor } from "./providers/editor-provider";
 
 export const Editor = {
   Root: EditorRoot,
   Preview: EditorPreview,
-  Sidebar: EditorSidebar,
+  Sidebar: Sidebar,
 };
+
+export { useEditor };
