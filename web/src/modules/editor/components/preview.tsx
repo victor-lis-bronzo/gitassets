@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { cn } from "@/lib/utils";
 import { useEditor } from "../providers/editor-provider";
 import { EditorPreviewProps } from "../_types/editor";

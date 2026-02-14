@@ -1,3 +1,5 @@
+import { UseFormReturn } from "react-hook-form";
+
 export type CardFields = Record<string, string | number | boolean>;
 
 export interface EditorContextType {
@@ -5,6 +7,7 @@ export interface EditorContextType {
   setField: (key: string, value: string | number | boolean) => void;
   isSaving: boolean;
   save: () => Promise<void>;
+  form: UseFormReturn<CardFields>;
 }
 
 export interface EditorRootProps {

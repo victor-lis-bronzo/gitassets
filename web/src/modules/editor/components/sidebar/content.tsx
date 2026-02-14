@@ -8,10 +8,11 @@ export function SidebarContent() {
   const { fields } = useEditor();
 
   return (
+    // @ts-ignore
     <ScrollArea className="flex-1 p-6">
       <div className="space-y-6">
-        {Object.entries(fields).map(([key, value]) => (
-          <InputField key={key} name={key} value={value} />
+        {Object.entries(fields).map(([key]) => (
+          <InputField key={key} name={key} />
         ))}
       </div>
     </ScrollArea>
