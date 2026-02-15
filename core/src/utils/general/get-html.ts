@@ -1,20 +1,34 @@
-import fs from "node:fs/promises"; // Importando a versão baseada em Promessas
-import path from "node:path";
+import path from "path";
+import { promises as fs } from "fs";
 
-type GetHtmlFileProps = {
-  filePath: string;
-};
+export async function getHtmlFile({ filename }: { filename: string }) {
+  // process.cwd() no Next.js (dev) retorna o caminho da pasta 'web'
+  // Precisamos subir um nível (..) e entrar em 'core'
+  const devMonorepoPath = path.resolve(
+    process.cwd(),
+    "../core/src/templates/emails",
+    filename,
+  );
 
-export async function getHtmlFile({
-  filePath,
-}: GetHtmlFileProps): Promise<string> {
-  const resolvedFilePath = path.resolve(process.cwd(), filePath);
+  // Fallback: Caso o process.cwd() seja a própria pasta 'core' (ex: testes ou scripts isolados)
+  const localCorePath = path.resolve(
+    process.cwd(),
+    "src/templates/emails",
+    filename,
+  );
 
   try {
-    const emailHtml = await fs.readFile(resolvedFilePath, "utf-8");
-    return emailHtml;
+    // Tenta ler do caminho relativo do monorepo (web -> core)
+    return await fs.readFile(devMonorepoPath, "utf-8");
   } catch (error) {
-    console.error(`Erro ao ler o arquivo HTML em: ${resolvedFilePath}`, error);
-    throw error;
+    try {
+      // Se falhar, tenta ler como se estivesse na raiz do core
+      return await fs.readFile(localCorePath, "utf-8");
+    } catch (innerError) {
+      console.error("❌ Erro Crítico: Template de email não encontrado.");
+      console.error(`Tentativa 1 (Monorepo): ${devMonorepoPath}`);
+      console.error(`Tentativa 2 (Local): ${localCorePath}`);
+      throw error;
+    }
   }
 }

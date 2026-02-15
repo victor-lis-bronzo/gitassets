@@ -50,7 +50,7 @@ export class ResendService {
         : "http://localhost:3000";
 
     let html = await getHtmlFile({
-      filePath: "src/templates/emails/welcome.html",
+      filename: "welcome.html",
     });
     html = html.replaceAll("{{name}}", name);
     html = html.replaceAll("{{actionUrl}}", actionUrl);
@@ -83,7 +83,7 @@ export class ResendService {
     code: string;
   }): Promise<void> {
     let html = await getHtmlFile({
-      filePath: "src/templates/emails/verification-code.html",
+      filename: "verification-code.html",
     });
     html = html.replaceAll("{{name}}", name);
     html = html.replaceAll("{{code}}", code);
@@ -116,7 +116,7 @@ export class ResendService {
     code: string;
   }): Promise<void> {
     let html = await getHtmlFile({
-      filePath: "src/templates/emails/profile-update-code.html",
+      filename: "profile-update-code.html",
     });
     html = html.replaceAll("{{name}}", name);
     html = html.replaceAll("{{code}}", code);
@@ -152,7 +152,7 @@ export class ResendService {
     code: string;
   }): Promise<void> {
     let html = await getHtmlFile({
-      filePath: "src/templates/emails/sign-in-code.html",
+      filename: "sign-in-code.html",
     });
     html = html.replaceAll("{{name}}", name);
     html = html.replaceAll("{{code}}", code);

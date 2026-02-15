@@ -22,14 +22,13 @@ const TABS_CONFIG = [
 const AuthTabs = createTabsForm(TABS_CONFIG);
 
 type LoginPageProps = {
-  searchParams?: {
-    callbackUrl?: string;
-    tab: "signup" | "login";
-  };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
 
-export default function LoginPage({ searchParams }: LoginPageProps) {
-  const defaultTab = searchParams?.tab || "signup";
+export default async function LoginPage({ searchParams }: LoginPageProps) {
+  const params = await searchParams;
+  const defaultTab = typeof params.tab === "string" ? params.tab : "login";
+
   return (
     <div className="flex justify-center items-center my-8 bg-primary-foreground">
       <AuthTabs.Root>

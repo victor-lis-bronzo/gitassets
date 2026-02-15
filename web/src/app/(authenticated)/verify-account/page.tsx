@@ -52,7 +52,9 @@ export default async function VerifyAccountPage() {
           <AuthTabs.Header className="flex flex-col justify-center items-center pb-6">
             <h1 className="text-2xl font-bold">Verificar conta</h1>
             <p className="text-sm text-muted-foreground">
-              Verifique sua conta para continuar!
+              Verifique sua conta para continuar! Foi enviado um email para{" "}
+              <span className="font-medium text-primary">{user.email}</span> com
+              o código para verificação.
             </p>
           </AuthTabs.Header>
           <AuthTabs.List />

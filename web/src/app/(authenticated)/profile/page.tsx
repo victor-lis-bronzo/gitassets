@@ -4,14 +4,16 @@ import { Button } from "@/components/ui/button";
 import { Profile } from "@/modules/profile";
 import {
   CalendarIcon,
-  PencilSimpleIcon,
+  CheckSquareOffsetIcon,
   CheckCircleIcon,
   SignOutIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import { nextAuthOptions } from "@/app/api/auth/[...nextauth]/auth";
 import { getServerSession } from "next-auth";
-import { UserCardService, PaymentService } from "@gitcards/core";
+import { cn } from "@/lib/utils";
 import Link from "next/link";
+
+import { UserCardService, PaymentService } from "@gitcards/core";
 
 export const metadata: Metadata = {
   title: "Meu Perfil | Git Cards",
@@ -45,14 +47,25 @@ export default async function ProfilePage() {
         <Profile.Header.Avatar src={user.image} fallback={initials} />
 
         <Profile.Header.Content>
-          <div className="flex items-center gap-2 justify-center md:justify-start">
+          <div className="flex items-center gap-1 justify-center md:justify-start">
             <Profile.Header.Title>{user.name}</Profile.Header.Title>
-            {user.isVerified && (
+            {user.isVerified ? (
               <CheckCircleIcon
                 className="text-primary"
                 weight="fill"
                 size={20}
               />
+            ) : (
+              <Link
+                href="/verify-account"
+                className={cn(
+                  "text-sm text-primary/80 hover:text-primary transition-colors",
+                  "flex justify-center items-center gap-1",
+                )}
+              >
+                <CheckSquareOffsetIcon size={16} />
+                <span>Verificar conta</span>
+              </Link>
             )}
           </div>
 

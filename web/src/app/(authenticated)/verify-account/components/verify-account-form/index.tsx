@@ -34,7 +34,7 @@ export function VerifyAccountForm() {
 
       if (result.success) {
         toast.success(result.message || "Conta verificada com sucesso! Faça login para continuar.")
-        router.push("/login")
+        router.push("/sign-out")
       } else {
         if (result.error) {
           toast.error(result.error)
