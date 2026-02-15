@@ -12,7 +12,7 @@ export function LayoutWrapper({ children }: LayoutWrapperProps) {
     <>
       <Header.Root className="py-4">
         <Header.Logo>
-          <span className="text-white font-bold text-xl">Git</span>
+          <span className="text-white font-bold text-xl">Git</span>{" "}
           <span className="text-foreground font-bold text-xl">Cards</span>
         </Header.Logo>
 
@@ -98,7 +98,7 @@ export function LayoutWrapper({ children }: LayoutWrapperProps) {
           <Footer.Logo>
             <div className="flex items-center gap-2 font-bold text-xl">
               {/* <div className="h-8 w-8 rounded-lg bg-primary" /> */}
-              <span className="text-white font-bold text-xl">Git</span>
+              <span className="text-white font-bold text-xl">Git</span>{" "}
               <span className="text-foreground font-bold text-xl">Cards</span>
             </div>
             <p className="text-sm text-muted-foreground max-w-xs">
@@ -121,7 +121,7 @@ export function LayoutWrapper({ children }: LayoutWrapperProps) {
 
         <Footer.Bottom>
           <p>
-            © {new Date().getFullYear()} GitCards. Todos os direitos reservados.
+            © {new Date().getFullYear()} Git Cards. Todos os direitos reservados.
           </p>
           <div className="flex gap-4">
             <Footer.Link

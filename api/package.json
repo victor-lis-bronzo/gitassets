@@ -21,7 +21,7 @@
   "scripts": {
     "dev": "dotenv -e ../.env -- tsx watch src/app.ts",
     "build": "tsup",
-    "start": "node dist/app.js",
+    "start": "dotenv -e ../.env -- node dist/app.js",
     "docker-compose": "docker compose up -d"
   },
   "keywords": [],

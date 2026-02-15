@@ -7,12 +7,12 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { Coins } from "lucide-react";
-import { CardTemplateCategoryType, CardTemplateType } from "@gitcards/packages";
+import { CardTemplateWithUserType } from "@gitcards/packages";
 import AcquireCardTemplateButton from "./acquire-card-template-button";
 import SvgCard from "@/components/svg-card";
 
 interface MarketplaceCardProps {
-  data: CardTemplateType & { category: Pick<CardTemplateCategoryType, "name"> };
+  data: CardTemplateWithUserType;
   className?: string;
 }
 

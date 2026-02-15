@@ -67,7 +67,7 @@ async function main() {
 
   const officialTemplate = await prisma.cardTemplate.create({
     data: {
-      name: "Official GitCards Template",
+      name: "Official Git Cards Template",
       svgContent: `<svg width="300" height="150" xmlns="http://www.w3.org/2000/svg">
                           <rect width="100%" height="100%" fill="#f0f0f0" />
                           <text x="50%" y="40%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="20" fill="#333">{{card_title}}</text>

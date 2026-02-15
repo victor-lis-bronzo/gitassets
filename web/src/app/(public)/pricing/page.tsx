@@ -4,7 +4,7 @@ import { CreditPackageService } from "@gitcards/core";
 import { CreditPackageType } from "@gitcards/packages";
 
 export const metadata: Metadata = {
-  title: "Planos e Preços | GitCards",
+  title: "Planos e Preços | Git Cards",
   description: "Escolha o pacote de créditos ideal para você.",
 };
 

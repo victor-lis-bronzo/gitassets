@@ -4,14 +4,9 @@ import {
   CardTemplateService,
   CardTemplateCategoryService,
 } from "@gitcards/core";
-import {
-  CardTemplateType,
-  CardTemplateCategoryType,
-  CardTemplateCategoryIdType,
-} from "@gitcards/packages";
 
 export const metadata: Metadata = {
-  title: "Marketplace | GitCards",
+  title: "Marketplace | Git Cards",
   description: "Encontre os melhores templates para seus cards.",
 };
 
@@ -56,16 +51,9 @@ export default async function MarketplacePage({
 
       <Marketplace.Grid>
         {cardTemplates.length > 0 ? (
-          cardTemplates.map(
-            (
-              card: Omit<CardTemplateType, "category"> & {
-                category: {
-                  id: CardTemplateCategoryIdType;
-                  name: CardTemplateCategoryType["name"];
-                };
-              },
-            ) => <Marketplace.Card key={card.id} data={card} />,
-          )
+          cardTemplates.map((card) => (
+            <Marketplace.Card key={card.id} data={card} />
+          ))
         ) : (
           <div className="col-span-full text-center py-12 text-muted-foreground">
             Nenhum card encontrado nesta categoria.

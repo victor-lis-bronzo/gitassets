@@ -13,7 +13,7 @@ import { LivePreviewWrapper } from "@/modules/editor/components/live-preview-wra
 import SaveCardAction from "./actions/save-card";
 
 export const metadata: Metadata = {
-  title: "Editor | GitCards",
+  title: "Editor | Git Cards",
 };
 
 interface EditorPageProps {

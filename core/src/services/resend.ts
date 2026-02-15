@@ -46,7 +46,7 @@ export class ResendService {
   }: Pick<ResendEmailParams, "to"> & { name: string }): Promise<void> {
     const actionUrl =
       env.NODE_ENV !== "production"
-        ? "https://gitcards.victorlisbronzo.me"
+        ? "https://Git Cards.victorlisbronzo.me"
         : "http://localhost:3000";
 
     let html = await getHtmlFile({
@@ -59,7 +59,7 @@ export class ResendService {
     const data = await resend.emails.send({
       from: env.RESEND_EMAIL_FROM,
       to: [to],
-      subject: "Welcome to GitCards! 🎉",
+      subject: "Welcome to Git Cards! 🎉",
       html,
     });
 
@@ -92,7 +92,7 @@ export class ResendService {
     const data = await resend.emails.send({
       from: env.RESEND_EMAIL_FROM,
       to: [to],
-      subject: "Verify your GitCards account",
+      subject: "Verify your Git Cards account",
       html,
     });
 
@@ -125,7 +125,7 @@ export class ResendService {
     const data = await resend.emails.send({
       from: env.RESEND_EMAIL_FROM,
       to: [to],
-      subject: "Update your GitCards profile",
+      subject: "Update your Git Cards profile",
       html,
     });
 
@@ -160,7 +160,7 @@ export class ResendService {
     const data = await resend.emails.send({
       from: env.RESEND_EMAIL_FROM,
       to: [to],
-      subject: "Your GitCards login code",
+      subject: "Your Git Cards login code",
       html,
     });
     if (data.error) {

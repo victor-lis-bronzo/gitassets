@@ -12,7 +12,7 @@ import { getServerSession } from "next-auth";
 import { UserCardService, PaymentService } from "@gitcards/core";
 
 export const metadata: Metadata = {
-  title: "Meu Perfil | GitCards",
+  title: "Meu Perfil | Git Cards",
 };
 
 export default async function ProfilePage() {

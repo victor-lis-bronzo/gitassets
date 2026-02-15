@@ -1,50 +1,46 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Frown } from "lucide-react";
+import { ArrowRight, Ghost } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export default function NotFoundPage() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-[#0B1121] text-gray-100 p-6">
-      <div className="text-center animate-fade-in-up">
-        <Frown className="w-24 h-24 text-blue-500 mx-auto mb-6 drop-shadow-lg" />
-        <h1 className="text-6xl font-extrabold text-white mb-4 tracking-tight">
-          404 - Not Found
+    <div className="flex flex-col items-center justify-center min-h-[80vh] bg-background text-foreground p-6">
+      <div className="text-center animate-in fade-in slide-in-from-bottom-4 duration-700">
+        <div className="relative mb-8">
+          <Ghost className="w-32 h-32 text-primary mx-auto opacity-20" />
+          <span className="absolute inset-0 flex items-center justify-center text-8xl font-black opacity-10 blur-sm select-none">
+            404
+          </span>
+          <span className="absolute inset-0 flex items-center justify-center text-7xl font-black select-none">
+            404
+          </span>
+        </div>
+
+        <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">
+          Página não encontrada
         </h1>
-        <p className="text-xl text-gray-300 mb-8 max-w-md mx-auto">
-          Oops! Looks like you've wandered into uncharted territory.
-          The page you're looking for might be lost in the cosmos.
+
+        <p className="text-lg text-muted-foreground mb-10 max-w-md mx-auto">
+          Parece que você se perdeu no código. A página que você está procurando
+          não existe ou foi movida.
         </p>
-        <Link href="/" passHref>
-          <button className="inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-full shadow-lg text-white bg-blue-600 hover:bg-blue-700 transition-all duration-300 ease-in-out transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-[#0B1121]">
-            Go to Homepage
-            <ArrowRight className="ml-3 h-5 w-5" />
-          </button>
-        </Link>
+
+        <Button asChild size="lg" className="rounded-full px-10 h-14 text-lg">
+          <Link href="/">
+            Voltar para o Início
+            <ArrowRight className="ml-2 h-5 w-5" />
+          </Link>
+        </Button>
       </div>
 
-      <div className="mt-12 text-gray-500 text-sm animate-fade-in-up delay-200">
-        <p>While you're here, why not explore some amazing GitCards?</p>
+      <div className="mt-16 text-muted-foreground/60 text-sm animate-in fade-in duration-1000 delay-500">
+        <p>
+          Enquanto isso, que tal explorar alguns{" "}
+          <span className="text-primary/80 font-medium">Git Cards</span> incríveis?
+        </p>
       </div>
-
-      <style jsx>{`
-        @keyframes fade-in-up {
-          from {
-            opacity: 0;
-            transform: translateY(20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        .animate-fade-in-up {
-          animation: fade-in-up 0.6s ease-out forwards;
-        }
-        .delay-200 {
-          animation-delay: 0.2s;
-        }
-      `}</style>
     </div>
   );
 }
