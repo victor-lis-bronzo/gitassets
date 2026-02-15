@@ -10,7 +10,7 @@ interface DocsVisualsProps {
 
 export function DocsVisuals({ steps, activeStep }: DocsVisualsProps) {
   return (
-    <div className="hidden md:block w-1/2 relative">
+    <div className="hidden lg:block w-1/2 relative">
       <div className="sticky top-32 aspect-video bg-card rounded-2xl border border-border shadow-2xl overflow-hidden">
         {steps.map((step, index) => (
           <motion.div

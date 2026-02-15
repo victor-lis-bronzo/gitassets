@@ -34,14 +34,18 @@ export function DocsRoot() {
         <DocsHeader
           title={
             <>
-              Como funciona o <span className="text-white">Git</span> Cards?
+              Como funciona o{" "}
+              <strong className="text-white">
+                Git <span className="text-primary">Cards</span>
+              </strong>
+              ?
             </>
           }
           description="Transforme seus repositórios em vitrines profissionais em apenas 5 passos simples."
         />
 
         <DocsContent ref={containerRef}>
-          <div className="w-full md:w-1/2 space-y-32 pb-32">
+          <div className="w-full lg:w-1/2 space-y-32 pb-32">
             {STEPS.map((step, index) => (
               <DocsStepItem
                 key={step.id}
