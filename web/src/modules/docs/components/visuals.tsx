@@ -17,35 +17,67 @@ export function DocsVisuals({ steps, activeStep }: DocsVisualsProps) {
             key={step.id}
             // @ts-ignore
             // @ts-nocheck
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{
               opacity: activeStep === index ? 1 : 0,
               scale: activeStep === index ? 1 : 0.95,
+              y: activeStep === index ? 0 : 10,
               zIndex: activeStep === index ? 10 : 0,
             }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.4, ease: "easeOut" }}
             className="absolute inset-0 w-full h-full"
           >
             <div className="w-full h-full relative">
-              <div
+              {/* <div
                 className={cn(
-                  "absolute inset-0 opacity-20",
+                  "absolute inset-0 opacity-10 blur-3xl",
                   step.color.replace("text-", "bg-"),
                 )}
-              />
-              <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
-                <span className="text-muted-foreground mb-4 text-sm font-mono uppercase tracking-widest">
-                  Visualização da Etapa
-                </span>
-                
-                <div className="w-3/4 aspect-video bg-black/40 rounded-lg border border-white/10 flex items-center justify-center shadow-xl">
-                  <step.icon
-                    size={48}
-                    className={cn("opacity-50", step.color.split(" ")[1])}
-                  />
-                </div>
+              /> */}
 
-                {/* <img src={step.image} className="w-3/4 aspect-video object-contain rounded-lg" /> */}
+              <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
+                {/* <span className="absolute top-4 text-muted-foreground mb-8 text-sm font-mono uppercase tracking-widest flex items-center gap-2">
+                  <span
+                    className={cn(
+                      "w-2 h-2 rounded-full",
+                      step.color.split(" ")[0],
+                    )}
+                  />
+                  Preview da Etapa
+                </span> */}
+
+                <div className="flex items-center justify-center gap-2 w-full">
+                  <div
+                    className={cn(
+                      "bg-black/40 rounded-xl border border-white/10 flex items-center justify-center shadow-2xl backdrop-blur-sm relative group",
+                      // "p-10 aspect-square",
+                      "h-full px-3",
+                    )}
+                  >
+                    <div
+                      className={cn(
+                        "absolute inset-0 opacity-10 transition-opacity group-hover:opacity-20",
+                        step.color.split(" ")[0],
+                      )}
+                    />
+                    <step.icon
+                      size={56}
+                      className={cn(
+                        "opacity-60 drop-shadow-2xl",
+                        step.color.split(" ")[1],
+                      )}
+                    />
+                  </div>
+
+                  <div className="flex-1 aspect-video bg-black/40 rounded-xl border border-white/10 overflow-hidden shadow-2xl backdrop-blur-sm relative group">
+                    <img
+                      src={step.image}
+                      alt={step.title}
+                      className="w-full h-full object-contain group-hover:opacity-100 transition-all duration-500 group-hover:scale-105"
+                    />
+                    {/* <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60" /> */}
+                  </div>
+                </div>
               </div>
             </div>
           </motion.div>

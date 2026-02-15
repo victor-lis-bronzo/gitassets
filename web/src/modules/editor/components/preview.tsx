@@ -33,11 +33,11 @@ export function EditorPreview({ className, children }: EditorPreviewProps) {
       <Button
         size="icon"
         variant="outline"
-        className="absolute right-4 bottom-8 h-10 w-10 rounded-full border-primary/20 bg-background text-foreground hover:bg-muted hover:text-primary shadow-lg translate-y-4 group-hover:translate-y-0 transition-transform duration-200 delay-100"
+        className="absolute right-4 bottom-8 h-10 w-10 border-primary/20 bg-background text-foreground hover:bg-muted hover:text-primary shadow-lg translate-y-4 group-hover:translate-y-0 transition-transform duration-200 delay-100"
         onClick={() => copyToClipboard(userCardSvgURL)}
         title="Copiar Link"
       >
-        <CopyIcon size={20} />
+        <CopyIcon className="h-16 w-16" size={32} />
       </Button>
 
       <div
