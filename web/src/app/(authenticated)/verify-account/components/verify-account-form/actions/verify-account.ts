@@ -35,6 +35,13 @@ export default async function verifyAccountAction(
       };
     }
 
+    if (session.user.isVerified) {
+      return {
+        success: false,
+        error: "Usuário já verificado.",
+      };
+    }
+
     const { isValid, user } = await AuthCodeService.validateExistingCode({
       code: data.code,
       email: session.user.email,
@@ -53,6 +60,8 @@ export default async function verifyAccountAction(
       id: user!.id,
       email: user!.email,
     });
+
+    await UserService.addCredits(user!.id, 60);
 
     if (!response) {
       return {

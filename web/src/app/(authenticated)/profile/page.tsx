@@ -60,7 +60,7 @@ export default async function ProfilePage() {
                 href="/verify-account"
                 className={cn(
                   "text-sm text-primary/80 hover:text-primary transition-colors",
-                  "flex justify-center items-center gap-1",
+                  "ml-1 flex justify-center items-center gap-1",
                 )}
               >
                 <CheckSquareOffsetIcon size={16} />
