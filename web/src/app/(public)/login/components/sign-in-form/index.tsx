@@ -67,7 +67,7 @@ export function SignInForm() {
               <div className="flex items-center justify-between">
                 {/* @ts-ignore */}
                 <FormLabel className="text-muted-foreground">Senha</FormLabel>
-                <a href="#" className="text-xs text-primary hover:text-primary/80 hover:underline font-medium transition-colors">
+                <a href="/login?tab=forgot-password" className="text-xs text-primary hover:text-primary/80 hover:underline font-medium transition-colors">
                   Esqueceu a senha?
                 </a>
               </div>

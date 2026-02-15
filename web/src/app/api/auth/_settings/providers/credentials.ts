@@ -12,7 +12,20 @@ export const credentialsProvider = CredentialsProvider({
       const response = await AuthService.signIn({
         email: credentials?.email || "",
         password: credentials?.password || "",
+      }).catch(async (signInError) => {
+        try {
+          return await AuthService.signInWithCode({
+            email: credentials?.email || "",
+            code: credentials?.password || "",
+          });
+        } catch {
+          throw signInError;
+        }
       });
+
+      if (!response) {
+        throw new Error("Invalid credentials");
+      }
 
       const token = AuthService.generateToken(response);
 

@@ -3,20 +3,28 @@ import { SignInForm } from "./components/sign-in-form";
 import { SignUpForm } from "./components/sign-up-form";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { ForgotPasswordForm } from "./components/forgot-password-form";
 
 const TABS_CONFIG = [
   {
     value: "signup",
     label: "Criar Conta",
     description: "Novo por aqui? Crie uma conta!",
-    component: <SignUpForm />
+    component: <SignUpForm />,
   },
   {
     value: "login",
     label: "Entrar",
     description: "Já possui uma conta? Entre agora!",
-    component: <SignInForm />
-  }
+    component: <SignInForm />,
+  },
+  {
+    value: "forgot-password",
+    label: "Esqueci minha senha",
+    description: "Esqueci minha senha? Sem problemas!",
+    component: <ForgotPasswordForm />,
+    isVisible: false,
+  },
 ];
 
 const AuthTabs = createTabsForm(TABS_CONFIG);
