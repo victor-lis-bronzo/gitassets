@@ -7,6 +7,7 @@ import {
   CheckSquareOffsetIcon,
   CheckCircleIcon,
   SignOutIcon,
+  PencilSimpleIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import { nextAuthOptions } from "@/app/api/auth/[...nextauth]/auth";
 import { getServerSession } from "next-auth";
@@ -85,12 +86,14 @@ export default async function ProfilePage() {
           </Profile.Header.Meta>
         </Profile.Header.Content>
 
-        {/* <Profile.Header.Actions>
-          <Button variant="outline" size="sm" className="gap-2">
-            <PencilSimpleIcon size={16} />
-            <span className="hidden sm:inline">Editar Perfil</span>
-          </Button>
-        </Profile.Header.Actions> */}
+        <Profile.Header.Actions>
+          <Link href="/profile/update">
+            <Button variant="outline" size="sm" className="gap-2">
+              <PencilSimpleIcon size={16} />
+              <span className="hidden sm:inline">Editar Perfil</span>
+            </Button>
+          </Link>
+        </Profile.Header.Actions>
       </Profile.Header.Root>
 
       <Profile.Tabs.Root defaultValue="cards">
