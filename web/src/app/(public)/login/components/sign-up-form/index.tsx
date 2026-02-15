@@ -124,7 +124,7 @@ export function SignUpForm() {
         />
 
         <div className="text-xs text-muted-foreground text-center px-4">
-          Ao clicar em continuar, você concorda com nossos <a href="#" className="underline hover:text-primary">Termos de Serviço</a> e <a href="#" className="underline hover:text-primary">Política de Privacidade</a>.
+          Ao clicar em continuar, você concorda com nossos <a href="/terms" className="underline hover:text-primary">Termos de Serviço</a> e <a href="/terms" className="underline hover:text-primary">Política de Privacidade</a>.
         </div>
 
         {/* Botão de Submit */}

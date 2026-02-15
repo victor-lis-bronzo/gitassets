@@ -6,10 +6,12 @@ import {
   CalendarIcon,
   PencilSimpleIcon,
   CheckCircleIcon,
+  SignOutIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import { nextAuthOptions } from "@/app/api/auth/[...nextauth]/auth";
 import { getServerSession } from "next-auth";
 import { UserCardService, PaymentService } from "@gitcards/core";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Meu Perfil | Git Cards",
@@ -80,9 +82,7 @@ export default async function ProfilePage() {
 
       <Profile.Tabs.Root defaultValue="cards">
         <Profile.Tabs.List>
-          <Profile.Tabs.Trigger value="cards">
-            Meus Cards
-          </Profile.Tabs.Trigger>
+          <Profile.Tabs.Trigger value="cards">Meus Cards</Profile.Tabs.Trigger>
           <Profile.Tabs.Trigger value="history">
             Histórico de Compras
           </Profile.Tabs.Trigger>
@@ -96,6 +96,15 @@ export default async function ProfilePage() {
           <Profile.HistoryList payments={payments} />
         </Profile.Tabs.Content>
       </Profile.Tabs.Root>
+
+      <footer className="w-full flex items-center justify-center mt-10 gap-4">
+        <Button variant="outline">
+          <Link href="/sign-out" className="flex items-center justify-center">
+            <SignOutIcon className="mr-2" />
+            <span>Sair</span>
+          </Link>
+        </Button>
+      </footer>
     </Profile.Root>
   );
 }

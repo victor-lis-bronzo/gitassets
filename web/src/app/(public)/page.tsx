@@ -85,6 +85,7 @@ export default async function Home() {
             icon={Palette}
             title="Editor WYSIWYG"
             description="Personalize cores, fontes e dados em tempo real. Fácil integração com seu GitHub e preview instantâneo."
+            href="/profile"
           />
 
           <Features.Card
