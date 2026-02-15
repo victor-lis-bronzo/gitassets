@@ -125,11 +125,11 @@ export function LayoutWrapper({ children }: LayoutWrapperProps) {
           </p>
           <div className="flex gap-4">
             <Footer.Link
-              href="/support"
+              href="mailto:victorlisbronzo1@gmail.com"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Precisa de ajuda? Contate o suporte
+              Precisa de ajuda? Contate o suporte em victorlisbronzo1@gmail.com
             </Footer.Link>
             <Footer.Link
               href="https://linkedin.com/in/victor-lis-bronzo"

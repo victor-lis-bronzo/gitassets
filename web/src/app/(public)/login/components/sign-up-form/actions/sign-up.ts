@@ -1,6 +1,6 @@
 "use server";
 
-import { UserService } from "@gitcards/core";
+import { ResendService, UserService } from "@gitcards/core";
 import { SignUpSchema, SignUpType } from "@gitcards/packages";
 
 export type SignUpResponse = {
@@ -24,7 +24,12 @@ export default async function SignUpAction(
   }
 
   try {
-    await UserService.create(result.data);
+    const user = await UserService.create(result.data);
+    await ResendService.sendWelcomeEmail({
+      to: user.email,
+      name: user.name || "Usuário - Git Cards",
+    });
+
     return {
       success: true,
       message: "Conta criada com sucesso!",

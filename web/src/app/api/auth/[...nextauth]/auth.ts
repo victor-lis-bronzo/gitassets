@@ -10,8 +10,8 @@ export const nextAuthOptions: NextAuthOptions = {
   debug: true,
   pages: {
     signIn: "/login",
-    signOut: "/login",
-    error: "/login",
+    signOut: "/sign-out",
+    error: "/not-found",
   },
   session: {
     strategy: "jwt",
