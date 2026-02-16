@@ -2,7 +2,7 @@ import prisma from "@gitcards/database";
 import { InvalidCodeError } from "@errors/invalid-code";
 import { AuthCodeType } from "@gitcards/packages";
 import { UserType } from "@gitcards/packages";
-  
+
 export class AuthCodeService {
   static async create({
     userId,
@@ -61,6 +61,28 @@ export class AuthCodeService {
     return {
       isValid: true,
       user: authCode.user,
+    };
+  }
+
+  static async findValidCode({
+    email,
+    type,
+  }: {
+    email: UserType["email"];
+    type: AuthCodeType["type"];
+  }): Promise<{ code?: AuthCodeType["code"] | null; expiresAt?: Date | null }> {
+    const authCode = await prisma.authCode.findFirst({
+      where: {
+        type,
+        user: {
+          email,
+        },
+        expiresAt: { gt: new Date() },
+      },
+    });
+    return {
+      code: authCode?.code,
+      expiresAt: authCode?.expiresAt,
     };
   }
 }
