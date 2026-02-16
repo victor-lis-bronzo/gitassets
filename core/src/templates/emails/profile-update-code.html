@@ -1,204 +1,149 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Atualize seu perfil Git Cards</title>
-    <!--[if mso]>
-      <noscript>
-        <xml>
-          <o:OfficeDocumentSettings>
-            <o:PixelsPerInch>96</o:PixelsPerInch>
-          </o:OfficeDocumentSettings>
-        </xml>
-      </noscript>
-    <![endif]-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atualização de Perfil</title>
     <style>
-      body,
-      table,
-      td,
-      a {
-        -webkit-text-size-adjust: 100%;
-        -ms-text-size-adjust: 100%;
-      }
-      table,
-      td {
-        mso-table-lspace: 0pt;
-        mso-table-rspace: 0pt;
-      }
-      img {
-        -ms-interpolation-mode: bicubic;
-        border: 0;
-        height: auto;
-        line-height: 100%;
-        outline: none;
-        text-decoration: none;
-      }
-      table {
-        border-collapse: collapse !important;
-      }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap');
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #1a1a2e;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #1a1a2e;
+        }
+
+        .card {
+            background-color: #232338;
+            border-radius: 16px;
+            border: 1px solid rgba(52, 223, 139, 0.1);
+            overflow: hidden;
+            margin: 40px 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .header {
+            padding: 32px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Suas alterações aplicadas aqui */
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #f0f0f5;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #34df8b;
+        }
+
+        .content {
+            padding: 40px 32px;
+            text-align: center;
+        }
+
+        /* Suas alterações aplicadas aqui */
+        .heading {
+            color: #f0f0f5;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            margin-top: 0;
+        }
+
+        .text {
+            color: #a0a0b0;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .code-container {
+            background-color: rgba(52, 223, 139, 0.05);
+            border: 1px dashed rgba(52, 223, 139, 0.3);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+            text-align: center;
+        }
+
+        .code-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 32px;
+            font-weight: 700;
+            color: #34df8b;
+            letter-spacing: 8px;
+            margin: 0;
+            display: inline-block;
+        }
+
+        .warning-text {
+            font-size: 14px;
+            color: #6c6c80;
+            margin-top: 24px;
+        }
+
+        .footer {
+            padding: 32px;
+            text-align: center;
+            font-size: 12px;
+            color: #6c6c80;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer a {
+            color: #34df8b;
+            text-decoration: none;
+        }
     </style>
-  </head>
-  <body
-    style="
-      margin: 0;
-      padding: 0;
-      background-color: #0b1121;
-      font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
-    "
-  >
-    <table
-      border="0"
-      cellpadding="0"
-      cellspacing="0"
-      width="100%"
-      style="background-color: #0b1121"
-    >
-      <tr>
-        <td align="center" style="padding: 40px 10px">
-          <!-- Logo Header -->
-          <table
-            border="0"
-            cellpadding="0"
-            cellspacing="0"
-            width="100%"
-            style="max-width: 600px"
-          >
-            <tr>
-              <td align="center" style="padding-bottom: 30px">
-                <table border="0" cellpadding="0" cellspacing="0">
-                  <tr>
-                    <td style="vertical-align: middle; padding-right: 10px">
-                      <div
-                        style="
-                          width: 32px;
-                          height: 32px;
-                          border-radius: 8px;
-                          background-color: #2563eb;
-                        "
-                      ></div>
-                    </td>
-                    <td style="vertical-align: middle">
-                      <span
-                        style="
-                          font-size: 24px;
-                          font-weight: 700;
-                          color: #ffffff;
-                          letter-spacing: -0.5px;
-                          font-family: sans-serif;
-                        "
-                        >Git Cards</span
-                      >
-                    </td>
-                  </tr>
-                </table>
-              </td>
-            </tr>
-          </table>
-
-          <!-- Card Principal -->
-          <table
-            border="0"
-            cellpadding="0"
-            cellspacing="0"
-            width="100%"
-            style="
-              max-width: 600px;
-              background-color: #111827;
-              border: 1px solid #1f2937;
-              border-radius: 12px;
-              overflow: hidden;
-              box-shadow: 0 0 20px rgba(59, 130, 246, 0.15);
-            "
-          >
-            <!-- Header Azul -->
-            <tr>
-              <td
-                align="center"
-                valign="middle"
-                style="
-                  background-color: #1e293b;
-                  padding: 40px 20px;
-                  border-bottom: 1px solid #1f2937;
-                "
-              >
-                <p
-                  style="
-                    margin: 0;
-                    font-family: 'Roboto', 'Segoe UI', Helvetica, Arial, sans-serif;
-                    font-size: 24px;
-                    font-weight: 700;
-                    color: #ffffff;
-                    line-height: 1.2;
-                  "
-                >
-                  Atualize seu perfil
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <div class="logo">
+                    Git <span>Cards</span>
+                </div>
+            </div>
+            
+            <div class="content">
+                <h1 class="heading">Confirme a alteração 👤</h1>
+                
+                <p class="text">
+                    Recebemos uma solicitação para atualizar informações sensíveis do seu perfil no GitCards.
                 </p>
-              </td>
-            </tr>
-
-            <!-- Conteúdo -->
-            <tr>
-              <td
-                style="
-                  padding: 40px;
-                  color: #9ca3af;
-                  font-size: 16px;
-                  line-height: 1.6;
-                  text-align: center;
-                "
-              >
-                <p style="margin: 0 0 24px 0">
-                  Olá, {{name}}! Use o código abaixo para confirmar a atualização do seu perfil no Git Cards.
-                </p>
-
-                <!-- Código -->
-                <div
-                  style="
-                    background-color: #1f2937;
-                    border: 1px solid #374151;
-                    border-radius: 8px;
-                    padding: 24px;
-                    margin: 32px 0;
-                  "
-                >
-                  <span
-                    style="
-                      font-family: monospace;
-                      font-size: 32px;
-                      font-weight: 700;
-                      color: #3b82f6;
-                      letter-spacing: 4px;
-                    "
-                    >{{code}}</span
-                  >
+                
+                <div class="code-container">
+                    <span class="code-text">{{code}}</span>
                 </div>
 
-                <p style="margin: 0; font-size: 14px; color: #6b7280">
-                  Este código expira em 15 minutos.
+                <p class="text warning-text">
+                    Este código é válido por 15 minutos. <br>
+                    Por segurança, nunca compartilhe este código.
                 </p>
-              </td>
-            </tr>
-          </table>
+            </div>
 
-          <!-- Footer -->
-          <table
-            border="0"
-            cellpadding="0"
-            cellspacing="0"
-            width="100%"
-            style="max-width: 600px; margin-top: 30px"
-          >
-            <tr>
-              <td align="center" style="color: #6b7280; font-size: 12px">
-                <p style="margin: 0; opacity: 0.6">
-                  © {{year}} Git Cards. Todos os direitos reservados.
+            <div class="footer">
+                <p>© 2026 GitCards. Todos os direitos reservados.</p>
+                <p>
+                    Se você não solicitou esta alteração, pode ignorar este email com segurança.<br>
+                    <a href="https://victorlisbronzo.gitcards.me/terms">Termos de Uso</a>
                 </p>
-              </td>
-            </tr>
-          </table>
-        </td>
-      </tr>
-    </table>
-  </body>
+            </div>
+        </div>
+    </div>
+</body>
 </html>
