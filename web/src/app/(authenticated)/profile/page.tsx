@@ -15,6 +15,8 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 
 import { UserCardService, PaymentService } from "@gitcards/core";
+import { ShieldCheckIcon } from "@phosphor-icons/react/ssr";
+import { isAuthorized } from "@/utils/auth/is-admin";
 
 export const metadata: Metadata = {
   title: "Meu Perfil | Git Cards",
@@ -41,6 +43,8 @@ export default async function ProfilePage() {
 
   const userCards = await UserCardService.findMany(user.id);
   const payments = await PaymentService.findManyByUserId(user.id);
+
+  const isAdmin = isAuthorized(user);
 
   return (
     <Profile.Root>
@@ -93,6 +97,14 @@ export default async function ProfilePage() {
               <span className="hidden sm:inline">Editar Perfil</span>
             </Button>
           </Link>
+          {isAdmin && (
+            <Link href="/admin">
+              <Button variant="outline" size="sm" className="gap-2">
+                <ShieldCheckIcon size={16} />
+                <span className="hidden sm:inline">Admin</span>
+              </Button>
+            </Link>
+          )}
         </Profile.Header.Actions>
       </Profile.Header.Root>
 

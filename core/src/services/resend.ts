@@ -66,7 +66,7 @@ export class ResendService {
     if (data.error) {
       console.error(
         "Erro ao enviar email de boas-vindas pelo Resend:",
-        data.error
+        data.error,
       );
       throw new Error("Falha no envio de email de boas-vindas");
     }
@@ -99,7 +99,7 @@ export class ResendService {
     if (data.error) {
       console.error(
         "Erro ao enviar email de verificação pelo Resend:",
-        data.error
+        data.error,
       );
       throw new Error("Falha no envio de email de verificação");
     }
@@ -122,6 +122,13 @@ export class ResendService {
     html = html.replaceAll("{{code}}", code);
     html = html.replaceAll("{{year}}", new Date().getFullYear().toString());
 
+    console.log("Enviando email de atualização de perfil para:", {
+      from: env.RESEND_EMAIL_FROM,
+      to: [to],
+      subject: "Update your Git Cards profile",
+      html,
+    });
+
     const data = await resend.emails.send({
       from: env.RESEND_EMAIL_FROM,
       to: [to],
@@ -132,14 +139,14 @@ export class ResendService {
     if (data.error) {
       console.error(
         "Erro ao enviar email de atualização de perfil pelo Resend:",
-        data.error
+        data.error,
       );
       throw new Error("Falha no envio de email de atualização de perfil");
     }
 
     console.log(
       "Email de atualização de perfil enviado com sucesso! ID:",
-      data.data?.id
+      data.data?.id,
     );
   }
 
@@ -166,13 +173,13 @@ export class ResendService {
     if (data.error) {
       console.error(
         "Erro ao enviar email de código de login pelo Resend:",
-        data.error
+        data.error,
       );
       throw new Error("Falha no envio de email de código de login");
     }
     console.log(
       "Email de código de login enviado com sucesso! ID:",
-      data.data?.id
+      data.data?.id,
     );
   }
 }

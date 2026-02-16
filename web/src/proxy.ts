@@ -46,7 +46,7 @@ export default async function proxy(req: NextRequest) {
     return NextResponse.redirect(url)
   }
 
-  const isAdminRoute = pathname.startsWith("/admin");
+  const isAdminRoute = pathname.includes("/admin");
 
   if (isAdminRoute && token.user?.role !== "ADMIN") {
     return NextResponse.redirect(new URL("/", req.nextUrl.origin));
