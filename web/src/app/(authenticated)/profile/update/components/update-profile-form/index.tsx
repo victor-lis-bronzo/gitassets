@@ -8,6 +8,7 @@ import {
   TextAa,
   MailboxIcon,
   LockIcon,
+  ShieldCheckIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import { Loader2Icon } from "lucide-react";
 
@@ -24,7 +25,6 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import {
   Card,
   CardContent,
@@ -36,7 +36,7 @@ import {
 
 import { updateProfile } from "./actions/update-profile";
 import { UpdateProfileFormSchema, UpdateProfileFormType } from "./_types/form";
-
+import { signOut } from "next-auth/react";
 
 export function UpdateProfileForm() {
   const router = useRouter();
@@ -50,14 +50,19 @@ export function UpdateProfileForm() {
 
   async function onSubmit(data: UpdateProfileFormType) {
     try {
-      // await updateProfile(data);
+      const response = await updateProfile(data);
 
-      toast.success("Perfil atualizado!", {
-        description: "Suas informações foram salvas com sucesso.",
-      });
+      if (response.success) {
+        toast.success("Perfil atualizado!", {
+          description: "Suas informações foram salvas com sucesso.",
+        });
 
-      // Opcional: Redirecionar de volta para o perfil
-      // router.push("/profile");
+        await signOut({ callbackUrl: "/login" });
+      } else {
+        toast.error("Erro ao atualizar", {
+          description: response.message || "Erro ao atualizar perfil.",
+        });
+      }
     } catch (error) {
       toast.error("Erro ao atualizar", {
         description: "Ocorreu um erro inesperado. Tente novamente.",
@@ -86,7 +91,7 @@ export function UpdateProfileForm() {
                   <FormLabel>Código de Confirmação</FormLabel>
                   <FormControl>
                     <div className="relative">
-                      <LockIcon className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                      <ShieldCheckIcon className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
                       <Input
                         placeholder="Seu código de confirmação"
                         className="pl-9"
@@ -96,7 +101,10 @@ export function UpdateProfileForm() {
                     </div>
                   </FormControl>
                   <FormDescription className="flex justify-between">
-                    <span className="text-orange-400">*Esse código foi enviado para seu email, ele é obrigatório para alterar dados do perfil.</span>
+                    <span className="text-orange-400">
+                      *Esse código foi enviado para seu email, ele é obrigatório
+                      para alterar dados do perfil.
+                    </span>
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
