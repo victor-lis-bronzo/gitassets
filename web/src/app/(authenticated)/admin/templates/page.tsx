@@ -1,6 +1,8 @@
+import Link from 'next/link';
 import { Button } from "@/components/ui/button";
 import { DataTableColumn } from "@/modules/data-table";
 import { createDataTable } from "@/modules/data-table/factory";
+
 import { CardTemplateService } from "@gitcards/core";
 import { CardTemplateCategoryType, CardTemplateType } from "@gitcards/packages";
 
@@ -59,13 +61,17 @@ export default async function MarketplaceAdmin() {
   const DataTable = createDataTable({ columns, data });
 
   return (
-    <div className="p-6">
+    <div className="p-6 min-h-[75svh]">
       <div className="mb-8 flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Templates</h1>
           <p className="text-muted-foreground">Gerencie os templates do marketplace.</p>
         </div>
-        <Button>Novo Template</Button>
+        <Link href="/admin/templates/new">
+          <Button>
+            Novo Template
+          </Button>
+        </Link>
       </div>
 
       <DataTable.Root data={formattedData} columns={columns}>
