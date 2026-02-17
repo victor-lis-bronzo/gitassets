@@ -1,13 +1,11 @@
 import { CardTemplateCategoryType, CardTemplateType } from "@gitcards/packages";
 import { CardTemplateCategoryService, CardTemplateService } from "@gitcards/core";
 
+import { PageHeader } from "@/modules/page-header"; 
+
 import { UpsertTemplateForm } from "../_components/upsert-template-form";
 
-import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
-
 import { redirect } from "next/navigation";
-
 interface UpsertTemplatePageProps {
   params: Promise<{ id?: string }>;
 }
@@ -16,26 +14,24 @@ export default async function UpsertTemplatePage({ params }: UpsertTemplatePageP
   const categories: CardTemplateCategoryType[] = await CardTemplateCategoryService.findMany();
   let initialData: CardTemplateType | null = null;
 
-  const paramsResolved = await params;
-
   try {
-    const template = await CardTemplateService.findById(paramsResolved?.id as string || "");
-    if (template) initialData = template as CardTemplateType;
+    const id = (await params)?.id;
+    const template = await CardTemplateService.findById(id as string || "");
+    initialData = template as CardTemplateType;
   } catch (error) {
+    console.error("Failed to fetch template for editing:", error);
     return redirect("/admin/templates");
   }
 
   return (
     <div className="p-6">
-      <div className="mb-8 flex flex-col items-center justify-center w-full gap-6">
-        <Link href="/admin/templates" className="flex items-center text-sm text-muted-foreground hover:underline">
-          <ArrowLeft className="mr-2" /> Voltar para Gerenciar Templates
-        </Link>
-        <div className="text-center">
-          <h1 className="text-3xl font-bold tracking-tight">Editar Template</h1>
-          <p className="text-muted-foreground text-lg">Editando template: {initialData?.name}</p>
-        </div>
-      </div>
+      <PageHeader.Root>
+        <PageHeader.BackLink href="/admin/templates">Voltar para Gerenciar Templates</PageHeader.BackLink>
+        <PageHeader.Content>
+          <PageHeader.Title>Editar Template</PageHeader.Title>
+          <PageHeader.Description>Editando template: {initialData?.name}</PageHeader.Description>
+        </PageHeader.Content>
+      </PageHeader.Root>
 
       <div className="max-w-2xl mx-auto">
         <UpsertTemplateForm categories={categories} initialData={initialData} />

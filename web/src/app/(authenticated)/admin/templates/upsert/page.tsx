@@ -1,6 +1,8 @@
 import { CardTemplateCategoryType } from "@gitcards/packages";
 import { CardTemplateCategoryService } from "@gitcards/core";
 
+import { PageHeader } from "@/modules/page-header"; 
+
 import { UpsertTemplateForm } from "./_components/upsert-template-form";
 
 import { ArrowLeft } from "lucide-react";
@@ -11,15 +13,13 @@ export default async function UpsertTemplatePage() {
 
   return (
     <div className="p-6">
-      <div className="mb-8 flex flex-col items-center justify-center w-full gap-6">
-        <Link href="/admin/templates" className="flex items-center text-sm text-muted-foreground hover:underline">
-          <ArrowLeft className="mr-2" /> Voltar para Gerenciar Templates
-        </Link>
-        <div className="text-center">
-          <h1 className="text-3xl font-bold tracking-tight">Criar Template</h1>
-          <p className="text-muted-foreground text-lg">Criando um novo template</p>
-        </div>
-      </div>
+      <PageHeader.Root>
+        <PageHeader.BackLink href="/admin/templates">Voltar para Gerenciar Templates</PageHeader.BackLink>
+        <PageHeader.Content>
+          <PageHeader.Title>Criar Template</PageHeader.Title>
+          <PageHeader.Description>Criando novo template</PageHeader.Description>
+        </PageHeader.Content>
+      </PageHeader.Root>
 
       <div className="max-w-2xl mx-auto">
         <UpsertTemplateForm categories={categories} initialData={null} />
