@@ -12,12 +12,14 @@ export const useDataTable = create<DataTableStore>((set) => ({
     set((state) => {
       const lowerQuery = query.toLowerCase();
 
-      const filtered = state.data.filter((row: any) => {
-        return state.columns.some((col) => {
-          const value = row[col.accessorKey];
-          return String(value ?? "").toLowerCase().includes(lowerQuery);
-        });
-      });
+      const filtered = lowerQuery
+        ? state.data.filter((row: any) => {
+            return state.columns.some((col) => {
+              const value = row[col.accessorKey];
+              return String(value ?? "").toLowerCase().includes(lowerQuery);
+            });
+          })
+        : state.data;
 
       return { searchQuery: query, filteredData: filtered };
     });
