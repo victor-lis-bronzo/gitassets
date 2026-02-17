@@ -1,9 +1,6 @@
-import { CardTemplateCategoryType, CardTemplateType } from "@gitcards/packages";
+import { CardTemplateType } from "@gitcards/packages";
 import { CardTemplateService } from "@gitcards/core";
 
-import { ArrowLeft } from "lucide-react";
-
-import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { PageHeader } from "@/modules/page-header";
@@ -109,8 +106,8 @@ export default async function TemplateViewPage({ params }: TemplateViewPageProps
         <div className="bg-card p-4 rounded-lg shadow-sm border">
           <h2 className="text-xl font-semibold mb-3">SVG Renderizado</h2>
           <div
-            className="w-full max-w-sm mx-auto p-4 border border-dashed border-gray-400 rounded-lg flex items-center justify-center bg-gray-50 dark:bg-gray-900"
-            style={{ minHeight: '200px' }}
+            className="w-full flex items-center justify-center"
+            // style={{ minHeight: '200px' }}
           >
             {renderedSvg ? (
               <div dangerouslySetInnerHTML={{ __html: renderedSvg }} />
