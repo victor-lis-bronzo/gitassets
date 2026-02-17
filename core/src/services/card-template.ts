@@ -189,9 +189,23 @@ export class CardTemplateService {
       throw new NotFoundError("Card template not found");
     }
 
+    let userCardData: Record<string, any> = {};
+    if (cardTemplate.fields) {
+      if (typeof cardTemplate.fields === "string") {
+        try {
+          userCardData = JSON.parse(cardTemplate.fields);
+        } catch (error) {
+          console.error("Failed to parse cardTemplate.fields string:", error);
+          userCardData = {};
+        }
+      } else if (typeof cardTemplate.fields === "object") {
+        userCardData = cardTemplate.fields;
+      }
+    }
+
     const userCard = await UserCardService.create(userId, {
       templateId: cardTemplate.id,
-      data: cardTemplate.fields || "{}",
+      data: userCardData,
     });
 
     return userCard;

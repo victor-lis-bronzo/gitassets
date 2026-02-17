@@ -25,6 +25,13 @@ export class UserCardService {
         ...data,
         userId,
       },
+      include: {
+        template: {
+          include: {
+            category: true,
+          }
+        },
+      },
     });
 
     return UserCardSchema.parse(userCard);
@@ -177,21 +184,12 @@ export class UserCardService {
   }): Promise<GetUserCardResponseType["userCard"]> {
     await UserCardService.findById(id as string, userId);
 
-    const refinedData = {
-      ...data,
-      id: undefined,
-      userId: undefined,
-      templateId: undefined,
-      template: undefined,
-      user: undefined,
-    };
-
     const userCard = await prisma.userCard.update({
       where: {
         id,
         userId,
       },
-      data: refinedData,
+      data: data,
       include: {
         template: true,
       },

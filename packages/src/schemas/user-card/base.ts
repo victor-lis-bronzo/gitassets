@@ -7,7 +7,7 @@ import { userCardId } from "./user-card-id";
 export const UserCardSchema = z.object({
   id: userCardId,
   userId: userId,
-  data: z.record(z.string(), z.any()).or(z.string()),
+  data: z.record(z.string(), z.any()),
   createdAt: z.date(),
   updatedAt: z.date(),
   templateId: cardTemplateId,
@@ -23,11 +23,14 @@ export const UserCardSchema = z.object({
     userId: CardTemplateSchema.shape.userId,
     creditCost: CardTemplateSchema.shape.creditCost,
     categoryId: CardTemplateSchema.shape.categoryId,
-    category: z.object({
-      id: CardTemplateCategorySchema.shape.id,
-      name: CardTemplateCategorySchema.shape.name,
-     }).optional().nullable(),
-  })
+    category: z
+      .object({
+        id: CardTemplateCategorySchema.shape.id,
+        name: CardTemplateCategorySchema.shape.name,
+      })
+      .optional()
+      .nullable(),
+  }),
 });
 
 export type UserCardType = z.infer<typeof UserCardSchema>;
