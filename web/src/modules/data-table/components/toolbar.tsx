@@ -2,7 +2,7 @@
 
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { useDataTable } from "../providers/context";
+import { useDataTable } from "../providers/store";
 interface DataTableToolbarProps {
   placeholder?: string;
   children?: React.ReactNode;

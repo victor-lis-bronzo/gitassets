@@ -8,10 +8,10 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { useDataTable } from "../providers/context";
+import { useDataTable } from "../providers/store";
 import { cn } from "@/lib/utils";
+import { DataTableColumn } from "../_types";
 import { Loader2 } from "lucide-react";
-import { DataTableColumn, DataTableContextProps } from "../_types";
 
 export function DataTableContent() {
   const { filteredData, columns, isLoading } = useDataTable();
@@ -41,16 +41,16 @@ export function DataTableContent() {
         </TableHeader>
         <TableBody>
           {filteredData.length > 0 ? (
-            filteredData.map((row: DataTableContextProps<any>, rowIndex: number) => (
+            filteredData.map((row: any, rowIndex: number) => (
               <TableRow
                 key={rowIndex}
                 className="border-border/50 hover:bg-muted/30 transition-colors"
               >
                 {columns.map((col: DataTableColumn<any>, index: number) => (
                   <TableCell key={String(col.accessorKey) + index} className={cn("py-3", col.className)}>
-                    {col.cell
-                      ? col.cell(row)
-                      : (row[col.accessorKey as any] as React.ReactNode)
+                    {col.renderedKey
+                      ? row[col.renderedKey]
+                      : row[col.accessorKey]
                     }
                   </TableCell>
                 ))}

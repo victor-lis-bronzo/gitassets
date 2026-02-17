@@ -1,32 +1,77 @@
 import { Button } from "@/components/ui/button";
-import { DataTable, DataTableColumn } from "@/modules/data-table";
+import { DataTableColumn } from "@/modules/data-table";
+import { createDataTable } from "@/modules/data-table/factory";
 import { CardTemplateService } from "@gitcards/core";
-import { CardTemplateType } from "@gitcards/packages";
+import { CardTemplateCategoryType, CardTemplateType } from "@gitcards/packages";
+
+type CardTemplateWithCategory = (CardTemplateType & {
+  category?: Pick<CardTemplateCategoryType, "id" | "name"> | null;
+  replacedSvg?: string;
+});
 
 export default async function MarketplaceAdmin() {
   const data = await CardTemplateService.findMany();
 
-  const columns: DataTableColumn<CardTemplateType>[] = [
-    { header: "Nome", accessorKey: "name", className: "font-semibold text-foreground" },
-    { header: "Preço", accessorKey: "price" },
-    // {
-    //   header: "Status",
-    //   accessorKey: "status",
-    //   cell: (item) => (
-    //     <span className={item. === 'active' ? 'text-emerald-500' : 'text-yellow-500'}>
-    //       {item.status === 'active' ? 'Ativo' : 'Rascunho'}
-    //     </span>
-    //   )
-    // },
-  ];
+  const formattedData: CardTemplateWithCategory[] = data;
+
+  formattedData.map((item) => {
+    let replacedSvg = item.svgContent;
+
+    Object.entries(item.fields || {}).forEach(([key, value]) => {
+      const regex = new RegExp(`\\{${key}\\}`, "g");
+      replacedSvg = replacedSvg.replaceAll(regex, String(value));
+    });
+
+    item.replacedSvg = replacedSvg || "";
+  });
+
+  const columns: DataTableColumn<
+    CardTemplateWithCategory
+  >[] = [
+      {
+        header: "Nome",
+        accessorKey: "name",
+        className: "font-semibold text-foreground",
+      },
+      { header: "Descrição", accessorKey: "description" },
+      {
+        header: "Categoria",
+        accessorKey: "category",
+        // Removemos o async aqui também, não é necessário
+        cell: (item) => item.category?.name || "-",
+      },
+      {
+        header: "SVG",
+        accessorKey: "replacedSvg",
+        cell: (item) =>
+          <div
+            className="w-16 h-16 overflow-hidden rounded border border-border/50 bg-muted/20"
+            dangerouslySetInnerHTML={{ __html: item!.replacedSvg as string }}
+          />
+      },
+      // {
+      //   header: "Preço",
+      //   accessorKey: "creditCost",
+      //   cell: (item) => `${item.creditCost} Créditos`
+      // },
+    ];
+
+  const DataTable = createDataTable({ columns, data });
 
   return (
-    <DataTable.Root data={data} columns={columns} className="p-6 min-h-[80svh]">
-      <DataTable.Toolbar placeholder="Buscar templates...">
+    <div className="p-6">
+      <div className="mb-8 flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">Templates</h1>
+          <p className="text-muted-foreground">Gerencie os templates do marketplace.</p>
+        </div>
         <Button>Novo Template</Button>
-      </DataTable.Toolbar>
+      </div>
 
-      <DataTable.Content />
-    </DataTable.Root>
+      <DataTable.Root data={formattedData} columns={columns}>
+        <DataTable.Toolbar placeholder="Buscar template..." />
+        <DataTable.Content />
+      </DataTable.Root>
+    </div>
   );
 }

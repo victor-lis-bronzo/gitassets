@@ -1,55 +1,27 @@
 "use client";
 
-import { ReactNode, useState, useMemo } from "react";
-import { DataTableContext } from "../providers/context";
-import { DataTableColumn } from "../_types/index";
-interface DataTableRootProps<T> {
-  data: T[];
-  columns: DataTableColumn<T>[];
-  children: ReactNode;
-  isLoading?: boolean;
-  className?: string;
-}
+import { useEffect } from "react";
+import { useDataTable } from "../providers/store";
+import { DataTableRootProps } from "../_types/index";
 
-export function DataTableRoot<T extends Record<string, any>>({
+export function DataTableRoot<T>({
   data,
   columns,
   children,
   isLoading = false,
   className,
 }: DataTableRootProps<T>) {
-  const [searchQuery, setSearchQuery] = useState("");
+  const { setData, setColumns, setIsLoading } = useDataTable();
 
-  const filteredData = useMemo(() => {
-    if (!searchQuery) return data;
-
-    const lowerQuery = searchQuery.toLowerCase();
-
-    return data.filter((item) => {
-      return columns.some((col) => {
-        const value = item[col.accessorKey as string];
-        if (typeof value === "string" || typeof value === "number") {
-          return String(value).toLowerCase().includes(lowerQuery);
-        }
-        return false;
-      });
-    });
-  }, [data, columns, searchQuery]);
+  useEffect(() => {
+    setData(data);
+    setColumns(columns);
+    setIsLoading(isLoading);
+  }, [data, columns, isLoading, setData, setColumns, setIsLoading]);
 
   return (
-    <DataTableContext.Provider
-      value={{
-        data,
-        filteredData,
-        columns,
-        searchQuery,
-        setSearchQuery,
-        isLoading,
-      }}
-    >
-      <div className={`w-full space-y-4 ${className || ""}`}>
-        {children}
-      </div>
-    </DataTableContext.Provider>
+    <div className={`w-full space-y-4 ${className || ""}`}>
+      {children}
+    </div>
   );
 }
