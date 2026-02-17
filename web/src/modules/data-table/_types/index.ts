@@ -2,7 +2,7 @@ import { ReactNode } from "react";
 
 export type DataTableColumn<T> = {
   header: string;
-  accessorKey: keyof T;
+  accessorKey: keyof T | "actions";
   cell?: (item: T) => ReactNode;
   className?: string;
   renderedKey?: string; // Importante para o Factory

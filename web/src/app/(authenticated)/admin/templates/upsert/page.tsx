@@ -1,10 +1,12 @@
 import { CardTemplateCategoryType } from "@gitcards/packages";
 import { CardTemplateCategoryService } from "@gitcards/core";
-import { NewTemplateForm } from "./components/new-template-form";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 
-export default async function NewTemplatePage() {
+import { UpsertTemplateForm } from "./_components/upsert-template-form";
+
+import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
+
+export default async function UpsertTemplatePage() {
   const categories: CardTemplateCategoryType[] = await CardTemplateCategoryService.findMany();
 
   return (
@@ -15,12 +17,12 @@ export default async function NewTemplatePage() {
         </Link>
         <div className="text-center">
           <h1 className="text-3xl font-bold tracking-tight">Criar Template</h1>
-          <p className="text-muted-foreground text-lg">Adicione um novo template de cartão SVG.</p>
+          <p className="text-muted-foreground text-lg">Criando um novo template</p>
         </div>
       </div>
 
       <div className="max-w-2xl mx-auto">
-        <NewTemplateForm categories={categories} />
+        <UpsertTemplateForm categories={categories} initialData={null} />
       </div>
     </div>
   );

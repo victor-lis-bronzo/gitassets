@@ -5,6 +5,7 @@ import { createDataTable } from "@/modules/data-table/factory";
 
 import { CardTemplateService } from "@gitcards/core";
 import { CardTemplateCategoryType, CardTemplateType } from "@gitcards/packages";
+import { PenIcon } from '@phosphor-icons/react/dist/ssr';
 
 type CardTemplateWithCategory = (CardTemplateType & {
   category?: Pick<CardTemplateCategoryType, "id" | "name"> | null;
@@ -56,6 +57,19 @@ export default async function MarketplaceAdmin() {
       //   accessorKey: "creditCost",
       //   cell: (item) => `${item.creditCost} Créditos`
       // },
+      {
+        header: "Ações",
+        accessorKey: "actions",
+        cell: (item) => {
+          return (
+            <Link href={`/admin/templates/upsert/${item.id}`}>
+              <Button variant="outline" size="icon">
+                <PenIcon size={16} />
+              </Button>
+            </Link>
+          );
+        },
+      },
     ];
 
   const DataTable = createDataTable({ columns, data });
@@ -67,7 +81,7 @@ export default async function MarketplaceAdmin() {
           <h1 className="text-2xl font-bold tracking-tight">Templates</h1>
           <p className="text-muted-foreground">Gerencie os templates do marketplace.</p>
         </div>
-        <Link href="/admin/templates/new">
+        <Link href="/admin/templates/upsert">
           <Button>
             Novo Template
           </Button>

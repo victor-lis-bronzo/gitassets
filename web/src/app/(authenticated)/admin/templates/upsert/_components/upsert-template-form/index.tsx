@@ -15,39 +15,54 @@ import {
 } from "@/components/ui/form";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
-import { NewTemplateSchema, NewTemplateType } from "../../_types/form";
-import createTemplateAction from "../../_actions/create-template";
+import { UpsertTemplateSchema, UpsertTemplateType } from "../../_types/form";
+import upsertTemplateAction from "../../_actions/upsert-template";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { CardTemplateCategoryType } from "@gitcards/packages";
+import { CardTemplateCategoryType, CardTemplateType } from "@gitcards/packages";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
-interface NewTemplateFormProps {
+interface UpsertTemplateFormProps {
   categories: CardTemplateCategoryType[];
+  initialData: CardTemplateType | null;
 }
 
-export function NewTemplateForm({ categories }: NewTemplateFormProps) {
+export function UpsertTemplateForm({ categories, initialData }: UpsertTemplateFormProps) {
   const router = useRouter();
-  const form = useForm<NewTemplateType>({
-    resolver: zodResolver(NewTemplateSchema),
+
+  const form = useForm<UpsertTemplateType>({
+    resolver: zodResolver(UpsertTemplateSchema),
     defaultValues: {
-      name: "",
-      description: "",
-      visibility: "PRIVATE", // Default to private
-      svgContent: "",
-      creditCost: 0,
-      categoryId: undefined,
-      fieldsJson: "",
+      id: initialData?.id || undefined,
+      name: initialData?.name || "",
+      description: initialData?.description || "",
+      visibility: initialData?.visibility || "PRIVATE",
+      svgContent: initialData?.svgContent || "",
+      creditCost: initialData?.creditCost || 0,
+      categoryId: initialData?.categoryId || undefined,
+      fieldsJson: initialData?.fields ? JSON.stringify(initialData.fields, null, 2) : "",
     },
   });
 
-  async function onSubmit(data: NewTemplateType) {
+  const isEditing = !!initialData;
+
+  async function onSubmit(data: UpsertTemplateType) {
     try {
-      const result = await createTemplateAction(data);
+      const result = await upsertTemplateAction(data);
 
       if (result.success) {
-        toast.success(result.message || "Template criado com sucesso!");
-        form.reset();
-        router.push("/admin/templates"); // Redirect back to templates list
+        toast.success(result.message || "Template salvo com sucesso!");
+        form.reset(
+          isEditing ? form.getValues() : {
+            name: "",
+            description: "",
+            visibility: "PRIVATE",
+            svgContent: "",
+            creditCost: 0,
+            categoryId: undefined,
+            fieldsJson: "",
+          }
+        );
+        router.push("/admin/templates");
       } else {
         if (result.error) {
           toast.error(result.error);
@@ -199,13 +214,13 @@ export function NewTemplateForm({ categories }: NewTemplateFormProps) {
           name="fieldsJson"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Fields (JSON - Opcional)</FormLabel>
+              <FormLabel>Fields (JSON)</FormLabel>
               <FormControl>
                 <Textarea
                   placeholder='Ex: {"title": "Título Padrão", "color": "#FFFFFF"}'
                   className="min-h-[100px] font-mono"
                   {...field}
-                  value={field.value ?? ""} // Handle null/undefined
+                  value={(field.value as string) ?? ""}
                 />
               </FormControl>
               <FormMessage />
@@ -217,7 +232,13 @@ export function NewTemplateForm({ categories }: NewTemplateFormProps) {
         />
 
         <Button type="submit" className="w-full">
-          {form.formState.isSubmitting ? "Criando Template..." : "Criar Template"}
+          {form.formState.isSubmitting
+            ? isEditing
+              ? "Salvando Template..."
+              : "Criando Template..."
+            : isEditing
+            ? "Atualizar Template"
+            : "Criar Template"}
         </Button>
       </form>
     </Form>
