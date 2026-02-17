@@ -82,7 +82,6 @@ export function UpsertTemplateForm({ categories, initialData }: UpsertTemplateFo
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-        {/* Name */}
         <FormField
           control={form.control}
           name="name"
@@ -97,7 +96,6 @@ export function UpsertTemplateForm({ categories, initialData }: UpsertTemplateFo
           )}
         />
 
-        {/* Description */}
         <FormField
           control={form.control}
           name="description"
@@ -108,7 +106,7 @@ export function UpsertTemplateForm({ categories, initialData }: UpsertTemplateFo
                 <Textarea
                   placeholder="Uma breve descrição do template"
                   {...field}
-                  value={field.value ?? ""} // Handle null/undefined
+                  value={field.value ?? ""}
                 />
               </FormControl>
               <FormMessage />
@@ -116,7 +114,6 @@ export function UpsertTemplateForm({ categories, initialData }: UpsertTemplateFo
           )}
         />
 
-        {/* Visibility */}
         <FormField
           control={form.control}
           name="visibility"
@@ -139,7 +136,6 @@ export function UpsertTemplateForm({ categories, initialData }: UpsertTemplateFo
           )}
         />
 
-        {/* SVG Content */}
         <FormField
           control={form.control}
           name="svgContent"
@@ -158,7 +154,6 @@ export function UpsertTemplateForm({ categories, initialData }: UpsertTemplateFo
           )}
         />
 
-        {/* Credit Cost */}
         <FormField
           control={form.control}
           name="creditCost"
@@ -178,7 +173,6 @@ export function UpsertTemplateForm({ categories, initialData }: UpsertTemplateFo
           )}
         />
 
-        {/* Category */}
         <FormField
           control={form.control}
           name="categoryId"
@@ -200,7 +194,7 @@ export function UpsertTemplateForm({ categories, initialData }: UpsertTemplateFo
                     </SelectItem>
                   ))}
                   {/* @ts-ignore */}
-                  {/* <SelectItem value="">(Nenhuma categoria)</SelectItem> */}
+                  <SelectItem value=" ">(Nenhuma categoria)</SelectItem>
                 </SelectContent>
               </Select>
               <FormMessage />
@@ -208,7 +202,6 @@ export function UpsertTemplateForm({ categories, initialData }: UpsertTemplateFo
           )}
         />
 
-        {/* Fields (JSON String) */}
         <FormField
           control={form.control}
           name="fieldsJson"

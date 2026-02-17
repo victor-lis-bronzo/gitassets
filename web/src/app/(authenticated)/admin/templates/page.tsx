@@ -20,10 +20,18 @@ export default async function MarketplaceAdmin() {
   formattedData.map((item) => {
     let replacedSvg = item.svgContent;
 
-    Object.entries(item.fields || {}).forEach(([key, value]) => {
-      const regex = new RegExp(`\\{${key}\\}`, "g");
-      replacedSvg = replacedSvg.replaceAll(regex, String(value));
-    });
+    replacedSvg = replacedSvg.replace(
+      /\{\{(.*?)\}\}/g,
+      (_, key) => {
+        const value = item.fields ? (item.fields as any)[key] : "";
+        return String(value || "");
+      }
+    );
+
+    // Object.entries(item.fields || {}).forEach(([key, value]) => {
+    //   const regex = new RegExp(`\\{${key}\\}`, "g");
+    //   replacedSvg = replacedSvg.replaceAll(regex, String(value));
+    // });
 
     item.replacedSvg = replacedSvg || "";
   });
@@ -36,11 +44,11 @@ export default async function MarketplaceAdmin() {
         accessorKey: "name",
         className: "font-semibold text-foreground",
       },
-      { header: "Descrição", accessorKey: "description" },
+      { header: "Descrição", accessorKey: "description", className: "text-muted-foreground" },
       {
         header: "Categoria",
         accessorKey: "category",
-        // Removemos o async aqui também, não é necessário
+        className: "text-muted-foreground",
         cell: (item) => item.category?.name || "-",
       },
       {
@@ -52,11 +60,12 @@ export default async function MarketplaceAdmin() {
             dangerouslySetInnerHTML={{ __html: item!.replacedSvg as string }}
           />
       },
-      // {
-      //   header: "Preço",
-      //   accessorKey: "creditCost",
-      //   cell: (item) => `${item.creditCost} Créditos`
-      // },
+      {
+        header: "Preço",
+        accessorKey: "creditCost",
+        className: "text-muted-foreground",
+        cell: (item) => `${item.creditCost} Créditos`
+      },
       {
         header: "Ações",
         accessorKey: "actions",

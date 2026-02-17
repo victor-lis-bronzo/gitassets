@@ -8,7 +8,8 @@ export const UpsertTemplateSchema = z.object({
   visibility: CardVisibilitySchema,
   svgContent: CardTemplateSchema.shape.svgContent.min(1, "O conteúdo SVG é obrigatório."),
   creditCost: CardTemplateSchema.shape.creditCost.min(0, "O custo em créditos deve ser um número positivo."),
-  categoryId: CardTemplateSchema.shape.categoryId.optional().nullable(),
+  // categoryId: CardTemplateSchema.shape.categoryId.optional().nullable(),
+  categoryId: z.string().optional().nullable(),
   fieldsJson: CardTemplateSchema.shape.fields,
 });
 

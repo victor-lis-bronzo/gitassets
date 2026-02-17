@@ -15,6 +15,7 @@ export type UpsertTemplateResponse = {
 export default async function upsertTemplateAction(
   data: UpsertTemplateType,
 ): Promise<UpsertTemplateResponse> {
+  if (data.categoryId === " ") delete data["categoryId"];
   const result = UpsertTemplateSchema.safeParse(data);
 
   if (!result.success) {
@@ -38,7 +39,7 @@ export default async function upsertTemplateAction(
     let parsedFields: Record<string, any> | undefined;
     if (result.data.fieldsJson) {
       try {
-        parsedFields = JSON.parse(result.data.fieldsJson);
+        parsedFields = JSON.parse(result.data.fieldsJson as unknown as string);
       } catch (jsonError) {
         return {
           success: false,
