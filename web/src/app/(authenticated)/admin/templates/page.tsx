@@ -5,7 +5,7 @@ import { createDataTable } from "@/modules/data-table/factory";
 
 import { CardTemplateService } from "@gitcards/core";
 import { CardTemplateCategoryType, CardTemplateType } from "@gitcards/packages";
-import { PenIcon, EyeIcon } from '@phosphor-icons/react/dist/ssr';
+import { PenIcon, EyeIcon, CaretLeftIcon } from '@phosphor-icons/react/dist/ssr';
 
 type CardTemplateWithCategory = (CardTemplateType & {
   category?: Pick<CardTemplateCategoryType, "id" | "name"> | null;
@@ -92,6 +92,12 @@ export default async function MarketplaceAdmin() {
 
   return (
     <div className="p-6 min-h-[75svh]">
+      <Link href="/admin">
+        <Button variant="link" size="default" className="px-0 mr-2 group">
+          <CaretLeftIcon size={32} className="group-hover:translate-x-[-4px] transition-transform duration-200" /> 
+          <span className="group-hover:underline duration-200">Voltar</span>
+        </Button>
+      </Link>
       <div className="mb-8 flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Templates</h1>
