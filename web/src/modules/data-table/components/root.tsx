@@ -10,6 +10,7 @@ export function DataTableRoot<T>({
   children,
   isLoading = false,
   className,
+  renderHeader, // Add renderHeader here
 }: DataTableRootProps<T>) {
   const { setData, setColumns, setIsLoading } = useDataTable();
 
@@ -21,6 +22,7 @@ export function DataTableRoot<T>({
 
   return (
     <div className={`w-full space-y-4 ${className || ""}`}>
+      {renderHeader} {/* Render the header here */}
       {children}
     </div>
   );

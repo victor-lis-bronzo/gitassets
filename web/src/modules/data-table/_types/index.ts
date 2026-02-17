@@ -1,4 +1,6 @@
-import { ReactNode } from "react";
+import { buttonVariants } from "@/components/ui/button";
+import { VariantProps } from "class-variance-authority";
+import React, { ReactNode } from "react";
 
 export type DataTableColumn<T> = {
   header: string;
@@ -29,9 +31,26 @@ export type DataTableRootProps<T> = {
   children: ReactNode;
   isLoading?: boolean;
   className?: string;
+  renderHeader?: ReactNode; // New prop for rendering a custom header
 };
 
 export type DataTableFactoryProps<T> = {
   data: T[];
   columns: DataTableColumn<T>[];
 };
+
+// New types for DataTablePageHeader and DataTableBackButton
+export type DataTablePageHeaderProps = {
+  title: string;
+  description?: string;
+  actionButton?: ReactNode; // For the "Novo Template" button
+};
+
+export type DataTableBackButtonProps = {
+  href: string;
+  children: ReactNode;
+  className?: string;
+} & (React.ComponentProps<"button"> &
+  VariantProps<typeof buttonVariants> & {
+    asChild?: boolean;
+  });
