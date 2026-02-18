@@ -76,7 +76,8 @@ export default async function MarketplaceAdmin() {
               <ConfirmDialog.Trigger>
                 <Button
                   size="icon"
-                  className="h-8 w-8 text-destructive hover:text-destructive hover:bg-destructive/10"
+                  variant="outline"
+                  className="text-destructive border-destructive hover:text-destructive/90 hover:bg-destructive/10"
                 >
                   <TrashIcon className="w-4 h-4" />
                 </Button>
@@ -84,7 +85,7 @@ export default async function MarketplaceAdmin() {
 
               <ConfirmDialog.Content
                 title={`Deletar "${item.name}"?`}
-                description="Você está prestes a remover este template do marketplace. Usuários que já compraram continuarão com acesso."
+                description="Você está prestes a remover este template do marketplace. Usuários que já compraram perderão a compra, sem ressarcimento."
                 confirmLabel="Sim, deletar"
                 action={async () => {
                   "use server";

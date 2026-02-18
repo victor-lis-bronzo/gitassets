@@ -10,6 +10,18 @@ export const CreditPackageSchema = z.object({
   updatedAt: z.date(),
 });
 
+export const CreateCreditPackageSchema = CreditPackageSchema.omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type CreateCreditPackageType = z.infer<typeof CreateCreditPackageSchema>;
+
+export const UpdateCreditPackageSchema = CreateCreditPackageSchema.partial();
+
+export type UpdateCreditPackageType = z.infer<typeof UpdateCreditPackageSchema>;
+
 export const GetCreditPackageResponseSchema = z.object({
   creditPackage: CreditPackageSchema,
 });
