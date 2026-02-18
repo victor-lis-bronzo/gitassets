@@ -11,13 +11,13 @@ RUN apt-get update -y && apt-get install -y openssl ca-certificates && rm -rf /v
 WORKDIR /app
 
 # Copy root workspace configuration
-COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
+COPY pnpm-lock.yaml pnpm-workspace.yaml package.json turbo.json ./
 
 # Copy the database package
 COPY database ./database
 
 # Install dependencies for the database package
-RUN pnpm install --filter @gitcards/database...
+RUN pnpm install 
 
 # Set working directory to the database package
 WORKDIR /app/database

@@ -1,12 +1,11 @@
-import Link, { LinkProps } from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { LinkProps } from "next/link";
 
 export type GenericProps = {
   children: React.ReactNode;
   className?: string;
 }
 
-export type PageHeaderBackLinkProps extends LinkProps = {
+export type PageHeaderBackLinkProps = LinkProps & {
   children: React.ReactNode;
   className?: string;
 }

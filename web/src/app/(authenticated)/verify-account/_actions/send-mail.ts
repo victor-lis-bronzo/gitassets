@@ -18,7 +18,7 @@ export async function SendMailAction() {
 
   const { code: existentCode } = await AuthCodeService.findValidCode({
     type: "ACCOUNT_VALIDATION",
-    userId: user.id,
+    email: user.email,
   });
 
   if (existentCode) return;

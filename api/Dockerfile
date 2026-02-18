@@ -1,59 +1,41 @@
-FROM node:20-alpine AS base
+# Use uma imagem base do Node.js
+FROM node:20-slim
 
-# 1. Prune: Separa apenas o necessário para a 'api'
-FROM base AS pruner
-RUN apk add --no-cache libc6-compat
-WORKDIR /app
-RUN npm install -g turbo
-COPY . .
-RUN turbo prune @gitcards/api --docker
-
-# 2. Install & Build: Instala e compila
-FROM base AS installer
-RUN apk add --no-cache libc6-compat openssl
-WORKDIR /app
-
-# --- CORREÇÃO AQUI ---
-# Define que estamos em ambiente de CI para evitar prompts interativos do pnpm
-ENV CI=true
-# ---------------------
-
-# Copia os arquivos de definição
-COPY --from=pruner /app/out/json/ .
-COPY --from=pruner /app/out/pnpm-lock.yaml ./pnpm-lock.yaml
-
-# Instala todas as dependências
+# Enable corepack for pnpm support
 RUN corepack enable && corepack prepare pnpm@latest --activate
-# Se o lockfile ainda der problema, remova o --frozen-lockfile temporariamente
-RUN pnpm install --frozen-lockfile
 
-# Copia o código fonte
-COPY --from=pruner /app/out/full/ .
-COPY turbo.json turbo.json
+# Install OpenSSL (required for Prisma)
+RUN apt-get update -y && apt-get install -y openssl ca-certificates && rm -rf /var/lib/apt/lists/*
 
-# Gera o Prisma Client e faz o build
-RUN pnpm turbo build --filter=@gitcards/api...
-
-# Limpa dependências de desenvolvimento
-# Agora com CI=true, este comando não vai mais pedir confirmação
-RUN pnpm prune --prod
-
-# 3. Runner: Imagem final de produção
-FROM base AS runner
+# Defina o diretório de trabalho raiz
 WORKDIR /app
 
-RUN addgroup --system --gid 1001 nodejs
-RUN adduser --system --uid 1001 fastify
+# Copie os arquivos de dependência do workspace
+COPY pnpm-lock.yaml pnpm-workspace.yaml package.json turbo.json ./
 
-RUN apk add --no-cache openssl
+# Trazendo as dependências da database
+COPY database ./database
 
-COPY --from=installer --chown=fastify:nodejs /app .
+# Trazendo as dependências dos packages
+COPY packages ./packages
 
-USER fastify
+# Trazendo as dependências do core
+COPY core ./core
 
-WORKDIR /app/api
+# Copie a aplicação api
+COPY api ./api
 
+# Instale as dependências no nível do workspace
+RUN pnpm install
+
+# Mude para o diretório da aplicação para buildar
+WORKDIR /app
+
+# Build da aplicação (o turbo já organiza a ordem correta)
+RUN pnpm run build
+
+# Exponha a porta da aplicação
 EXPOSE 3435
-ENV PORT 3435
 
-CMD ["node", "dist/app.js"]
+# Comando para iniciar a aplicação
+CMD ["/bin/sh", "-c", "pnpm start"]
