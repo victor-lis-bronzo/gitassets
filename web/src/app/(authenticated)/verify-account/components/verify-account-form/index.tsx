@@ -16,11 +16,13 @@ import { ArrowRight, User, Mail, Lock } from "lucide-react";
 import verifyAccountAction from "./actions/verify-account";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
 
 import { VerifyAccountSchema, verifyAccountType } from "./_types/form";
 
 export function VerifyAccountForm() {
   const router = useRouter();
+  const { update } = useSession();
   const form = useForm<verifyAccountType>({
     resolver: zodResolver(VerifyAccountSchema),
     defaultValues: {
@@ -35,7 +37,7 @@ export function VerifyAccountForm() {
       if (result.success) {
         toast.success(
           result.message ||
-            "Conta verificada com sucesso! Faça login para continuar.",
+          "Conta verificada com sucesso! Faça login para continuar.",
           { duration: 2000 },
         );
 
@@ -44,9 +46,11 @@ export function VerifyAccountForm() {
           { duration: 2000 },
         );
 
-        setTimeout(() => {
-          router.push("/sign-out");
-        }, 5000);
+        await update()
+        .finally(() => {
+          router.push("/profile");
+        })
+
       } else {
         if (result.error) {
           toast.error(result.error);

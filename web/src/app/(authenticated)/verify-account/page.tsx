@@ -8,7 +8,6 @@ import { redirect } from "next/navigation";
 import { getServerSession } from "next-auth";
 import { nextAuthOptions } from "@/app/api/auth/[...nextauth]/auth";
 
-import { AuthCodeService, ResendService } from "@gitcards/core";
 import { SendMailAction } from "./_actions/send-mail";
 
 const TABS_CONFIG = [
