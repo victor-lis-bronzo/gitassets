@@ -12,7 +12,7 @@ export default async function PackageViewPage({ params }: PackageViewPageProps) 
 
   try {
     const id = (await params).id;
-    creditPackage = await CreditPackageService.findById(id);
+    creditPackage = await CreditPackageService.findById({ id });
   } catch (error) {
     console.error("Failed to fetch package for viewing:", error);
     return redirect("/admin/packages");
@@ -36,13 +36,13 @@ export default async function PackageViewPage({ params }: PackageViewPageProps) 
       <div className="max-w-2xl mx-auto">
         <div className="bg-card p-6 rounded-lg shadow-sm border space-y-4">
           <h2 className="text-xl font-semibold border-b pb-2">Detalhes do Pacote</h2>
-          
+
           <div className="grid grid-cols-2 gap-y-4">
             <div>
               <p className="text-sm text-muted-foreground">Nome:</p>
               <p className="font-medium">{creditPackage.name}</p>
             </div>
-            
+
             <div>
               <p className="text-sm text-muted-foreground">ID:</p>
               <p className="font-mono text-xs">{creditPackage.id}</p>

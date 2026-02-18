@@ -26,7 +26,7 @@ export async function buyCreditPackage(app: FastifyTypedInstance) {
       const { id } = request.params;
       const userId = request.user!.id;
 
-      const creditPackage = await CreditPackageService.findById(id);
+      const creditPackage = await CreditPackageService.findById({ id });
 
       if (!creditPackage) {
         throw new NotFoundError("Credit package not found");

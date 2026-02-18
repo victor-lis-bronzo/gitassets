@@ -30,7 +30,7 @@ export async function BuyCreditPackageAction(
   const userId = session.user.id;
 
   try {
-    const creditPackage = await CreditPackageService.findById(packageId);
+    const creditPackage = await CreditPackageService.findById({ id: packageId });
 
     const payment = await PaymentService.create(userId, {
       creditPackageId: creditPackage.id,

@@ -13,7 +13,7 @@ export default async function EditPackagePage({ params }: EditPackagePageProps) 
 
   try {
     const id = (await params).id;
-    initialData = await CreditPackageService.findById(id);
+    initialData = await CreditPackageService.findById({ id });
   } catch (error) {
     console.error("Failed to fetch package for editing:", error);
     return redirect("/admin/packages");

@@ -116,9 +116,9 @@ export class PaymentService {
     });
 
     if (payment.status === PaymentStatus.APPROVED) {
-      const creditPackage = await CreditPackageService.findById(
-        payment.creditPackageId
-      );
+      const creditPackage = await CreditPackageService.findById({
+        id: payment.creditPackageId
+      });
       await UserService.addCredits(payment.userId, creditPackage.credits);
     }
 
@@ -157,9 +157,9 @@ export class PaymentService {
     });
 
     if (newStatus === PaymentStatus.APPROVED) {
-      const creditPackage = await CreditPackageService.findById(
-        updatedPayment.creditPackageId
-      );
+      const creditPackage = await CreditPackageService.findById({
+        id: updatedPayment.creditPackageId
+      });
       await UserService.addCredits(
         updatedPayment.userId,
         creditPackage.credits

@@ -21,7 +21,7 @@ export async function getCreditPackage(app: FastifyTypedInstance) {
     },
     async (request, reply) => {
       const { id } = request.params;
-      const creditPackage = await CreditPackageService.findById(id);
+      const creditPackage = await CreditPackageService.findById({ id });
 
       return reply.status(200).send({
         creditPackage,
