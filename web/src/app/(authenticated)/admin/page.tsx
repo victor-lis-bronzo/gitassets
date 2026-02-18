@@ -1,11 +1,11 @@
 import Link from "next/link";
 import {
-  ShoppingBag,
-  Coins,
-  Receipt,
-  ArrowRight,
-  Layout,
-  ChartLineUp,
+  ShoppingBagIcon,
+  CoinsIcon,
+  ReceiptIcon,
+  ArrowRightIcon,
+  LayoutIcon,
+  ChartLineUpIcon,
 } from "@phosphor-icons/react/dist/ssr";
 
 import {
@@ -23,7 +23,7 @@ const adminModules = [
     description:
       "Gerencie os templates de cards. Crie, edite ou remova opções disponíveis para os usuários.",
     href: "/admin/templates",
-    icon: Layout,
+    icon: LayoutIcon,
     color: "text-blue-500",
     bgColor: "bg-blue-500/10",
     borderColor: "hover:border-blue-500/50",
@@ -33,7 +33,7 @@ const adminModules = [
     description:
       "Configure os pacotes de créditos (Pricing). Defina quantidades, preços e promoções.",
     href: "/admin/packages",
-    icon: Coins,
+    icon: CoinsIcon,
     color: "text-yellow-500",
     bgColor: "bg-yellow-500/10",
     borderColor: "hover:border-yellow-500/50",
@@ -43,16 +43,17 @@ const adminModules = [
     description:
       "Visualize o histórico de transações, status do Mercado Pago e métricas financeiras.",
     href: "/admin/payments",
-    icon: Receipt,
+    icon: ReceiptIcon,
     color: "text-emerald-500",
     bgColor: "bg-emerald-500/10",
     borderColor: "hover:border-emerald-500/50",
+    disabled: true,
   },
   {
     title: "Métricas (Em breve)",
     description: "Acompanhe o crescimento de usuários e uso da plataforma.",
     href: "#",
-    icon: ChartLineUp,
+    icon: ChartLineUpIcon,
     color: "text-purple-500",
     bgColor: "bg-purple-500/10",
     borderColor: "hover:border-purple-500/50",
@@ -98,7 +99,7 @@ export default function AdminDashboardPage() {
                   />
                 </div>
                 {/* Seta indicativa no hover */}
-                <ArrowRight
+                <ArrowRightIcon
                   weight="bold"
                   className="h-5 w-5 text-muted-foreground opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300"
                 />
