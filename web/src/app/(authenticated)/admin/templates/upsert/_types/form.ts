@@ -2,7 +2,7 @@ import { z } from "zod";
 import { CardVisibilitySchema, CardTemplateSchema } from "@gitcards/packages";
 
 export const UpsertTemplateSchema = z.object({
-  id: CardTemplateSchema.shape.id,
+  id: CardTemplateSchema.shape.id.optional().nullable(),
   name: CardTemplateSchema.shape.name.min(1, "O nome é obrigatório."),
   description: CardTemplateSchema.shape.description.optional().nullable(),
   visibility: CardVisibilitySchema,
