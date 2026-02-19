@@ -11,7 +11,7 @@ RUN apt-get update -y && apt-get install -y openssl ca-certificates && rm -rf /v
 WORKDIR /app
 
 # Copie os arquivos de dependência do workspace
-COPY pnpm-lock.yaml pnpm-workspace.yaml package.json turbo.json ./
+COPY pnpm-lock.yaml pnpm-workspace.yaml package.json turbo.json .env ./
 
 # Trazendo as dependências da database
 COPY database ./database
@@ -28,6 +28,9 @@ COPY api ./api
 # Instale as dependências no nível do workspace
 RUN pnpm install
 
+# Define os .env
+RUN pnpm setup:env
+
 # Mude para o diretório da aplicação para buildar
 WORKDIR /app
 
@@ -36,6 +39,9 @@ RUN pnpm run build
 
 # Exponha a porta da aplicação
 EXPOSE 3435
+
+# Entrando no diretório da aplicação para iniciar
+WORKDIR /app/api
 
 # Comando para iniciar a aplicação
 CMD ["/bin/sh", "-c", "pnpm start"]
