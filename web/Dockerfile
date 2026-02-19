@@ -24,7 +24,7 @@ COPY web ./web
 RUN pnpm install
 
 # Define os .env
-RUN pnpm setup:env
+RUN cp .env web/.env && cp .env core/.env && cp .env database/.env && cp .env packages/.env
 
 # Build da aplicação (o turbo já organiza a ordem correta)
 RUN pnpm run build

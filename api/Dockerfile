@@ -29,7 +29,7 @@ COPY api ./api
 RUN pnpm install
 
 # Define os .env
-RUN pnpm setup:env
+RUN cp .env api/.env && cp .env core/.env && cp .env database/.env && cp .env packages/.env
 
 # Mude para o diretório da aplicação para buildar
 WORKDIR /app
