@@ -41,10 +41,12 @@ jobs:
     environment: "Production"
     timeout-minutes: 10
     steps:
-      - name: Run database migrations
+      - name: Configure SSH Agent
         uses: webfactory/ssh-agent@v0.9.0
         with:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Run database migrations
         run: |
           ssh root@${{ secrets.REMOTE_HOST }} << 'EOF'
             if [ -z "${{ secrets.REMOTE_PROJECT_PATH }}" ]; then
@@ -60,10 +62,12 @@ jobs:
     environment: "Production"
     timeout-minutes: 15
     steps:
-      - name: Run API build
+      - name: Configure SSH Agent
         uses: webfactory/ssh-agent@v0.9.0
         with:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Run API build
         run: |
           ssh root@${{ secrets.REMOTE_HOST }} << 'EOF'
             if [ -z "${{ secrets.REMOTE_PROJECT_PATH }}" ]; then
@@ -79,10 +83,12 @@ jobs:
     environment: "Production"
     timeout-minutes: 30
     steps:
-      - name: Run web build
+      - name: Configure SSH Agent
         uses: webfactory/ssh-agent@v0.9.0
         with:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Run web build
         run: |
           ssh root@${{ secrets.REMOTE_HOST }} << 'EOF'
             if [ -z "${{ secrets.REMOTE_PROJECT_PATH }}" ]; then
@@ -98,10 +104,12 @@ jobs:
     environment: "Production"
     timeout-minutes: 10
     steps:
-      - name: Deploy to server
+      - name: Configure SSH Agent
         uses: webfactory/ssh-agent@v0.9.0
         with:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Deploy to server
         run: |
           ssh root@${{ secrets.REMOTE_HOST }} << 'EOF'
             if [ -z "${{ secrets.REMOTE_PROJECT_PATH }}" ]; then
