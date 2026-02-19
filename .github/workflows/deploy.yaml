@@ -7,7 +7,7 @@ on:
       - master
 
 jobs:
-  setup:
+  deploy:
     runs-on: ubuntu-latest
     environment: "Production"
 
