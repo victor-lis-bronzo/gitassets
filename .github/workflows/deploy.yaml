@@ -36,10 +36,6 @@ jobs:
             fi
             cd ${{ secrets.REMOTE_PROJECT_PATH }}
             git pull
-            
-            echo "🧹 Limpando lixo do Docker e cache antigo ANTES da build para liberar disco..."
-            docker system prune -a -f
-            docker builder prune -f
           EOF
 
       - name: Deploy to server
@@ -55,15 +51,13 @@ jobs:
             echo "🛑 Parando os containers para liberar memória para a build..."
             docker compose stop web api migrator
             
-            echo "🏗️  1/2 Construindo a Imagem Base do Monorepo (Isso pode demorar, mas acontece uma vez só)..."
-            docker build -t gitcards-base -f Dockerfile.base .
-
-            echo "🔨 2/2 Construindo as imagens finais (Será instantâneo)..."
+            echo "🔨 Construindo as imagens finais"
             docker compose build
 
             echo "🚀 Subindo a aplicação com a nova versão..."
             docker compose up -d
             
             echo "🧹 Limpando cache e imagens antigas..."
+            docker builder prune -f 
             docker image prune -f
           EOF
