@@ -70,3 +70,7 @@ log.txt
 # AI
 .ai/
 _ai/
+
+# secrets
+github_deploy_key*
+config/certbot/
