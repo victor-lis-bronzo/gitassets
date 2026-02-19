@@ -19,11 +19,13 @@ services:
     networks:
       - gitcards-network
 
-  gitcards-base:
+  base:
     container_name: gitcards_base
+    image: gitcards-base
     build:
       context: .
       dockerfile: Dockerfile.base
+    command: ["echo", "Base image built successfully."]
     networks:
       - gitcards-network
 
@@ -37,7 +39,7 @@ services:
     depends_on:
       db:
         condition: service_healthy
-      gitcards-base:
+      base:
         condition: service_completed_successfully
     networks:
       - gitcards-network
@@ -60,7 +62,7 @@ services:
         condition: service_completed_successfully
       db:
         condition: service_healthy
-      gitcards-base: 
+      base: 
         condition: service_completed_successfully
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:3000/ || exit 1"]
@@ -94,7 +96,7 @@ services:
         condition: service_completed_successfully
       db:
         condition: service_healthy
-      gitcards-base:
+      base:
         condition: service_completed_successfully
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:3435/health || exit 1"]
@@ -123,7 +125,7 @@ services:
     networks:
       - gitcards-network
     depends_on:
-      gitcards-base:
+      base:
         condition: service_completed_successfully
       api:
         condition: service_healthy
