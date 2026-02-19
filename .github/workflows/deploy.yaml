@@ -41,7 +41,7 @@ jobs:
       - name: Deploy to server
         timeout-minutes: 45
         run: |
-          ssh root@${{ secrets.REMOTE_HOST }} << 'EOF'
+          ssh -o ServerAliveInterval=60 -o ServerAliveCountMax=120 -o TCPKeepAlive=yes root@${{ secrets.REMOTE_HOST }} << 'EOF'
             if [ -z "${{ secrets.REMOTE_PROJECT_PATH }}" ]; then
               echo "ERROR: secrets.REMOTE_PROJECT_PATH is not defined" >&2
               exit 1
