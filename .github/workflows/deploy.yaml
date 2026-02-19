@@ -7,7 +7,7 @@ on:
       - master
 
 jobs:
-  deploy:
+  setup:
     runs-on: ubuntu-latest
     environment: "Production"
 
@@ -25,7 +25,7 @@ jobs:
           fi
           ssh-keyscan -H "${{ secrets.REMOTE_HOST }}" >> ~/.ssh/known_hosts
 
-      - name: Deploy to server
+      - name: "Pulling latest code on server"
         run: |
           ssh root@${{ secrets.REMOTE_HOST }} << 'EOF'
             if [ -z "${{ secrets.REMOTE_PROJECT_PATH }}" ]; then
@@ -34,6 +34,68 @@ jobs:
             fi
             cd ${{ secrets.REMOTE_PROJECT_PATH }}
             git pull
-            docker compose build --no-cache
+          EOF
+
+  migrator:
+    runs-on: ubuntu-latest
+    environment: "Production"
+    timeout-minutes: 10
+    build:
+      - name: Run database migrations
+        run: |
+          ssh root@${{ secrets.REMOTE_HOST }} << 'EOF'
+            if [ -z "${{ secrets.REMOTE_PROJECT_PATH }}" ]; then
+              echo "ERROR: secrets.REMOTE_PROJECT_PATH is not defined" >&2
+              exit 1
+            fi
+            cd ${{ secrets.REMOTE_PROJECT_PATH }}
+            docker build -f ./database/Dockerfile .
+          EOF
+
+  api:
+    runs-on: ubuntu-latest
+    environment: "Production"
+    timeout-minutes: 15
+    build:
+      - name: Run API build
+        run: |
+          ssh root@${{ secrets.REMOTE_HOST }} << 'EOF'
+            if [ -z "${{ secrets.REMOTE_PROJECT_PATH }}" ]; then
+              echo "ERROR: secrets.REMOTE_PROJECT_PATH is not defined" >&2
+              exit 1
+            fi
+            cd ${{ secrets.REMOTE_PROJECT_PATH }}
+            docker build -f ./api/Dockerfile .
+          EOF
+
+  web:
+    runs-on: ubuntu-latest
+    environment: "Production"
+    timeout-minutes: 30
+    build:
+      - name: Run web build
+        run: |
+          ssh root@${{ secrets.REMOTE_HOST }} << 'EOF'
+            if [ -z "${{ secrets.REMOTE_PROJECT_PATH }}" ]; then
+              echo "ERROR: secrets.REMOTE_PROJECT_PATH is not defined" >&2
+              exit 1
+            fi
+            cd ${{ secrets.REMOTE_PROJECT_PATH }}
+            docker build -f ./web/Dockerfile .
+          EOF
+
+  deploy:
+    runs-on: ubuntu-latest
+    environment: "Production"
+
+    restart:
+      - name: Deploy to server
+        run: |
+          ssh root@${{ secrets.REMOTE_HOST }} << 'EOF'
+            if [ -z "${{ secrets.REMOTE_PROJECT_PATH }}" ]; then
+              echo "ERROR: secrets.REMOTE_PROJECT_PATH is not defined" >&2
+              exit 1
+            fi
+            cd ${{ secrets.REMOTE_PROJECT_PATH }}
             docker compose up -d
           EOF
