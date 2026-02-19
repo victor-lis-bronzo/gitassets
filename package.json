@@ -7,7 +7,8 @@
     "dev": "turbo dev",
     "start": "turbo start",
     "lint": "turbo lint",
-    "setup:env": "copy /Y .env web\\.env && copy /Y .env api\\.env && copy /Y .env core\\.env && copy /Y .env database\\.env && copy /Y .env packages\\.env",
+    "setup:env": "cp .env web/.env && cp .env api/.env && cp .env core/.env && cp .env database/.env && cp .env packages/.env",
+    "setup:env:win": "copy /Y .env web\\.env && copy /Y .env api\\.env && copy /Y .env core\\.env && copy /Y .env database\\.env && copy /Y .env packages\\.env",
     "docker:up": "pnpm setup:env && docker compose -f docker-compose.yaml up -d --build --force-recreate"
   },
   "devDependencies": {
