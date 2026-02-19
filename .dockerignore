@@ -13,8 +13,6 @@
 .gitignore
 
 # Ignore env files (optional, depending on if you want to copy them or use docker-compose env)
-.env
-.env.*
 !nginx/domains.env
 
 # Ignore Docker-related files context

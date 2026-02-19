@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bem-vindo ao Git Cards</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #1a1a2e;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #1a1a2e;
+        }
+
+        .card {
+            background-color: #232338;
+            border-radius: 16px;
+            border: 1px solid rgba(52, 223, 139, 0.1);
+            overflow: hidden;
+            margin: 40px 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .header {
+            padding: 32px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #f0f0f5;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #34df8b;
+        }
+
+        .content {
+            padding: 40px 32px;
+            text-align: center;
+        }
+
+        .heading {
+            color: #f0f0f5;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            margin-top: 0;
+        }
+
+        .text {
+            color: #a0a0b0;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #34df8b;
+            color: #1a1a2e;
+            font-weight: 600;
+            font-size: 16px;
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #2cc97a;
+            box-shadow: 0 0 15px rgba(52, 223, 139, 0.3);
+        }
+
+        .footer {
+            padding: 32px;
+            text-align: center;
+            font-size: 12px;
+            color: #6c6c80;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer a {
+            color: #34df8b;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <div class="logo">
+                    Git <span>Cards</span>
+                </div>
+            </div>
+            
+            <div class="content">
+                <h1 class="heading">Bem-vindo a bordo, {{name}}! 🚀</h1>
+                
+                <p class="text">
+                    Estamos muito felizes em ter você conosco. O Git Cards é a ferramenta perfeita para transformar seus repositórios em apresentações visuais incríveis.
+                </p>
+                
+                <p class="text">
+                    Comece agora mesmo a criar cards que destacam seu trabalho e atraem mais visibilidade para seus projetos.
+                </p>
+
+                <a href="{{action_url}}" class="btn">
+                    Criar meu primeiro Card
+                </a>
+            </div>
+
+            <div class="footer">
+                <p>© 2026 Git Cards. Todos os direitos reservados.</p>
+                <p>
+                    Se você não se cadastrou, ignore este email.<br>
+                    <a href="https://gitcards.victorlisbronzo.me/terms">Termos de Uso</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

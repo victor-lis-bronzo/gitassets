@@ -18,6 +18,7 @@ jobs:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
       - name: Add host to known_hosts
+        timeout-minutes: 1
         run: |
           if [ -z "${{ secrets.REMOTE_HOST }}" ]; then
             echo "ERROR: secrets.REMOTE_HOST is not defined" >&2
@@ -25,7 +26,8 @@ jobs:
           fi
           ssh-keyscan -H "${{ secrets.REMOTE_HOST }}" >> ~/.ssh/known_hosts
 
-      - name: Deploy to server
+      - name: "Pulling latest code on server"
+        timeout-minutes: 1
         run: |
           ssh root@${{ secrets.REMOTE_HOST }} << 'EOF'
             if [ -z "${{ secrets.REMOTE_PROJECT_PATH }}" ]; then
@@ -34,6 +36,33 @@ jobs:
             fi
             cd ${{ secrets.REMOTE_PROJECT_PATH }}
             git pull
-            docker compose build --no-cache
+          EOF
+
+      - name: Deploy to server
+        timeout-minutes: 45
+        run: |
+          ssh -o ServerAliveInterval=60 -o ServerAliveCountMax=120 -o TCPKeepAlive=yes root@${{ secrets.REMOTE_HOST }} << 'EOF'
+            if [ -z "${{ secrets.REMOTE_PROJECT_PATH }}" ]; then
+              echo "ERROR: secrets.REMOTE_PROJECT_PATH is not defined" >&2
+              exit 1
+            fi
+            cd ${{ secrets.REMOTE_PROJECT_PATH }}
+
+            echo "🛑 Parando os containers antigos para liberar a RAM..."
+            # docker compose stop web api migrator
+            
+            echo "🏗️  1/2 Construindo a Imagem Base via Compose..."
+            # Força o Compose a buildar SÓ a base primeiro
+            docker compose build gitcards-base
+
+            echo "🔨 2/2 Construindo as imagens finais (Web, API, Migrator)..."
+            # Agora ele compila o resto em segundos
+            docker compose build -d --remove-orphans
+
+            echo "🚀 Subindo a aplicação com a nova versão..."
             docker compose up -d
+
+            echo "🧹 Limpeza pós-deploy para proteger o SSD..."
+            # docker builder prune -f 
+            # docker image prune -f
           EOF

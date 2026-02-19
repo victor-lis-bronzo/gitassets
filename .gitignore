@@ -36,11 +36,8 @@ lerna-debug.log*
 !.vscode/extensions.json
 
 # dotenv environment variable files
-.env
-.env.development.local
-.env.test.local
-.env.production.local
-.env.local
+.env*
+!.env.example
 
 # temp directory
 .temp
@@ -56,7 +53,7 @@ pids
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
 # Specific project files to ignore
-nginx/domains.env
+config/nginx/domains.env
 log.txt
 
 # Backup files
@@ -64,6 +61,12 @@ log.txt
 *.swp
 *.swo
 *.dump
-nginx/domains.env
 
-pnpm-lock.yaml
+# pnpm-lock.yaml
+
+# .turbo
+.turbo/*
+
+# AI
+.ai/
+_ai/

@@ -1,0 +1,9 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated"
+  engineType = "library"
+}
+
+datasource db {
+  provider = "postgresql"
+}
