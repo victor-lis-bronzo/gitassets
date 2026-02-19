@@ -56,10 +56,12 @@ services:
       - NEXTAUTH_URL=${NEXTAUTH_URL}
       - NEXTAUTH_SECRET=${JWT_SECRET} # Using same secret for simplicity or add specific env
     depends_on:
+      migrator:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
       gitcards-base: 
         condition: service_completed_successfully
-      api:
-        condition: service_healthy
     # ports:
     #   - "3000:3000" # Exposed via Nginx
     networks:
