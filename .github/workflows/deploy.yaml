@@ -36,6 +36,10 @@ jobs:
             fi
             cd ${{ secrets.REMOTE_PROJECT_PATH }}
             git pull
+            
+            echo "🧹 Limpando lixo do Docker e cache antigo ANTES da build para liberar disco..."
+            docker system prune -a -f
+            docker builder prune -f
           EOF
 
       - name: Deploy to server
