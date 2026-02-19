@@ -59,6 +59,9 @@ jobs:
             # Agora ele compila o resto em segundos
             docker compose build -d --remove-orphans
 
+            echo "🚀 Subindo a aplicação com a nova versão..."
+            docker compose up -d
+
             echo "🧹 Limpeza pós-deploy para proteger o SSD..."
             # docker builder prune -f 
             # docker image prune -f
