@@ -87,8 +87,8 @@ services:
       - "80:80"
       - "443:443"
     volumes:
-      - ./config/nginx/nginx.conf.template.local:/etc/nginx/templates/nginx.conf.template
-      # - ./config/nginx/nginx.conf.template:/etc/nginx/templates/nginx.conf.template
+      - ./config/nginx/nginx.conf.template:/etc/nginx/templates/nginx.conf.template
+      # - ./config/nginx/nginx.conf.template.local:/etc/nginx/templates/nginx.conf.template
       # - ./config/certbot/conf:/etc/letsencrypt
       # - ./config/certbot/www:/var/www/certbot
     env_file:
