@@ -3,7 +3,7 @@ import { UpdateProfileForm } from "./components/update-profile-form";
 import { SendUpdateCodeAction } from "./_actions/send-update-code";
 
 export const metadata: Metadata = {
-  title: "Atualizar Perfil | GitCards",
+  title: "Atualizar Perfil | Git Cards",
   description: "Gerencie suas informações de perfil.",
 };
 

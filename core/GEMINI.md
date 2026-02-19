@@ -1,6 +1,6 @@
-# Gemini Project Context: GitCards Core (@gitcards/core)
+# Gemini Project Context: Git Cards Core (@gitcards/core)
 
-This directory contains the **Core Business Logic and Shared Infrastructure** for the GitCards platform. It is a shared library workspace (`@gitcards/core`) used by the API and potential future backend services.
+This directory contains the **Core Business Logic and Shared Infrastructure** for the Git Cards platform. It is a shared library workspace (`@gitcards/core`) used by the API and potential future backend services.
 
 ## Project Overview
 

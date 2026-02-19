@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-**@gitcards/packages** is a shared internal library within the GitCards monorepo. It serves as the central repository for **Zod schemas** and **TypeScript types** used across the application's workspaces (Frontend, Backend, and Core).
+**@gitcards/packages** is a shared internal library within the Git Cards monorepo. It serves as the central repository for **Zod schemas** and **TypeScript types** used across the application's workspaces (Frontend, Backend, and Core).
 
 By centralizing these definitions, the project ensures end-to-end type safety and consistent validation logic between the API and the client.
 

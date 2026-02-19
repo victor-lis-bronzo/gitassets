@@ -1,6 +1,6 @@
 # @gitcards/database
 
-This directory contains the database configuration, schema definitions, and client generation logic for the GitCards project. It encapsulates all database access via Prisma ORM and exports a type-safe client for use by other services (like `@gitcards/api`).
+This directory contains the database configuration, schema definitions, and client generation logic for the Git Cards project. It encapsulates all database access via Prisma ORM and exports a type-safe client for use by other services (like `@gitcards/api`).
 
 ## Overview
 

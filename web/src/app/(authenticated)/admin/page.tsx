@@ -69,7 +69,7 @@ export default function AdminDashboardPage() {
           Painel Administrativo
         </h1>
         <p className="text-muted-foreground">
-          Selecione um módulo para gerenciar as configurações do GitCards.
+          Selecione um módulo para gerenciar as configurações do Git Cards.
         </p>
       </div>
 

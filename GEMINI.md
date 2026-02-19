@@ -1,10 +1,10 @@
-# Gemini Project Context: GitCards
+# Gemini Project Context: Git Cards
 
-This document provides a comprehensive overview of the GitCards project, a platform for selling and displaying dynamic SVG assets for GitHub profiles. It is structured as a monorepo using TurboRepo.
+This document provides a comprehensive overview of the Git Cards project, a platform for selling and displaying dynamic SVG assets for GitHub profiles. It is structured as a monorepo using TurboRepo.
 
 ## Project Overview
 
-**GitCards** transforms GitHub profiles with premium, dynamic SVG cards.
+**Git Cards** transforms GitHub profiles with premium, dynamic SVG cards.
 - **Goal:** Provide developers with high-quality, lightweight, and customizable assets to professionalize their `README.md`.
 - **Monorepo Strategy:** The project uses **TurboRepo** to manage multiple packages and applications in a single repository.
 

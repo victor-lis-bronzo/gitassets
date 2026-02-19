@@ -1,10 +1,10 @@
-# Gemini Project Context: GitCards API
+# Gemini Project Context: Git Cards API
 
-This document provides a comprehensive overview of the `@gitcards/api` package, the backend RESTful API service for the GitCards platform.
+This document provides a comprehensive overview of the `@gitcards/api` package, the backend RESTful API service for the Git Cards platform.
 
 ## Project Overview
 
-**@gitcards/api** is a **Fastify**-based application that serves as the HTTP interface for GitCards. It is responsible for handling client requests, validation, authentication, and routing, while delegating core business logic and database interactions to the `@gitcards/core` workspace.
+**@gitcards/api** is a **Fastify**-based application that serves as the HTTP interface for Git Cards. It is responsible for handling client requests, validation, authentication, and routing, while delegating core business logic and database interactions to the `@gitcards/core` workspace.
 
 ### Key Characteristics
 

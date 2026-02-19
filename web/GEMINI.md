@@ -1,10 +1,10 @@
-# Gemini Project Context: GitCards Web (`@gitcards/web`)
+# Gemini Project Context: Git Cards Web (`@gitcards/web`)
 
-This document provides specific context for the `web` workspace of the GitCards monorepo.
+This document provides specific context for the `web` workspace of the Git Cards monorepo.
 
 ## Project Overview
 
-`@gitcards/web` is the frontend application for the GitCards platform, built with **Next.js 16** (App Router). It serves as the user interface for the marketplace, user dashboard, and authentication.
+`@gitcards/web` is the frontend application for the Git Cards platform, built with **Next.js 16** (App Router). It serves as the user interface for the marketplace, user dashboard, and authentication.
 
 ### Tech Stack
 

@@ -1,11 +1,11 @@
-# GitCards Configuration & Design Artifacts
+# Git Cards Configuration & Design Artifacts
 
 > [!IMPORTANT]
 > **MANDATORY RULE:** All types involving the database (`@database/**`) MUST be imported from `@packages/**` via the `@gitcards/packages` package.
 > - Database types must ONLY be imported; **NEVER** recreate or redefine them locally.
 > - **NEVER** import types directly from the generated Prisma Client in the `database` package from any other package.
 
-This directory (`config/`) contains the infrastructure configuration and design prototypes for the GitCards project. It is essential for setting up the production/staging environment and referencing the initial UI designs.
+This directory (`config/`) contains the infrastructure configuration and design prototypes for the Git Cards project. It is essential for setting up the production/staging environment and referencing the initial UI designs.
 
 ## Directory Structure
 
@@ -27,7 +27,7 @@ Contains configuration and storage for **Certbot** (Let's Encrypt), which manage
 *   **`www/`**: The web root used by Certbot for the HTTP-01 challenge (`.well-known/acme-challenge`) to validate domain ownership.
 
 ### 3. `.ui/`
-Contains static HTML/CSS/JS mockups acting as the **Design System** and **Prototype** for the GitCards platform. These files are useful references for styling and layout implementation in the main Next.js application.
+Contains static HTML/CSS/JS mockups acting as the **Design System** and **Prototype** for the Git Cards platform. These files are useful references for styling and layout implementation in the main Next.js application.
 
 *   **`home/`**: Landing page prototype.
 *   **`marketplace/`**: Marketplace view prototype.
