@@ -47,7 +47,6 @@ const adminModules = [
     color: "text-emerald-500",
     bgColor: "bg-emerald-500/10",
     borderColor: "hover:border-emerald-500/50",
-    disabled: true,
   },
   {
     title: "Métricas (Em breve)",
