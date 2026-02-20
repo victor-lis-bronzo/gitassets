@@ -43,7 +43,7 @@ export default function NotFoundPage() {
       <div className="mt-16 text-muted-foreground/60 text-sm animate-in fade-in duration-1000 delay-500">
         <p>
           Enquanto isso, que tal explorar alguns{" "}
-          <span className="text-primary/80 font-medium">Git Cards</span>{" "}
+          <span className="text-primary/80 font-medium">Git Assets</span>{" "}
           incríveis?
         </p>
       </div>

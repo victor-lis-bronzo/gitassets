@@ -1,10 +1,10 @@
 import { Metadata } from "next";
 import { Pricing } from "@/modules/pricing";
-import { CreditPackageService } from "@gitcards/core";
-import { CreditPackageType } from "@gitcards/packages";
+import { CreditPackageService } from "@gitassets/core";
+import { CreditPackageType } from "@gitassets/packages";
 
 export const metadata: Metadata = {
-  title: "Planos e Preços | Git Cards",
+  title: "Planos e Preços | Git Assets",
   description: "Escolha o pacote de créditos ideal para você.",
 };
 

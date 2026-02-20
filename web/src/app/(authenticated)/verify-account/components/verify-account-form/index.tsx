@@ -42,7 +42,7 @@ export function VerifyAccountForm() {
         );
 
         toast.info(
-          "Como recompensa você ganhou 60 créditos para usar no Git Cards!",
+          "Como recompensa você ganhou 60 créditos para usar no Git Assets!",
           { duration: 2000 },
         );
 

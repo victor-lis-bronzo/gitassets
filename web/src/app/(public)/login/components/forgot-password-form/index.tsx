@@ -69,7 +69,7 @@ export function ForgotPasswordForm() {
               <FormLabel className="text-muted-foreground">Email</FormLabel>
               <FormControl>
                 <Input
-                  placeholder="exemplo@gitcards.io"
+                  placeholder="exemplo@gitassets.io"
                   type="email"
                   className="h-11 bg-secondary/50 border-transparent focus:border-primary/50 hover:bg-secondary/80 transition-all duration-200"
                   {...field}

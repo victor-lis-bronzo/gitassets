@@ -1,6 +1,6 @@
 "use server";
 
-import { CreditPackageService } from "@gitcards/core";
+import { CreditPackageService } from "@gitassets/core";
 import { UpsertPackageSchema, UpsertPackageType } from "../_types/form";
 import { revalidatePath } from "next/cache";
 

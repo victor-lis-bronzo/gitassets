@@ -3,10 +3,10 @@ import { Marketplace } from "@/modules/marketplace";
 import {
   CardTemplateService,
   CardTemplateCategoryService,
-} from "@gitcards/core";
+} from "@gitassets/core";
 
 export const metadata: Metadata = {
-  title: "Marketplace | Git Cards",
+  title: "Marketplace | Git Assets",
   description: "Encontre os melhores templates para seus cards.",
 };
 
@@ -24,7 +24,9 @@ export default async function MarketplacePage({
   const searchFilter = typeof params.q === "string" ? params.q : undefined;
 
   const [categories, cardTemplates] = await Promise.all([
-    CardTemplateCategoryService.findMany(),
+    CardTemplateCategoryService.findMany({
+      visibility: "PUBLIC",
+    }),
     CardTemplateService.findMany({
       categoryId: categoryFilter,
       query: searchFilter,

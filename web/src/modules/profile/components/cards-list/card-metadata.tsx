@@ -1,5 +1,5 @@
 import { CalendarBlank, BookBookmarkIcon } from "@phosphor-icons/react/dist/ssr";
-import { UserCardType, CardTemplateCategoryType } from "@gitcards/packages";
+import { UserCardType, CardTemplateCategoryType } from "@gitassets/packages";
 
 interface CardMetadataProps {
   createdAt: UserCardType["createdAt"];

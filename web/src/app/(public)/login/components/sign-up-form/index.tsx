@@ -12,7 +12,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form"
-import { SignUpSchema, SignUpType } from "@gitcards/packages"
+import { SignUpSchema, SignUpType } from "@gitassets/packages"
 import { ArrowRight, User, Mail, Lock } from "lucide-react"
 import SignUpAction from "./actions/sign-up"
 import { toast } from "sonner"

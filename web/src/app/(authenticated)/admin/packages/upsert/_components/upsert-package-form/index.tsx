@@ -16,7 +16,7 @@ import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { UpsertPackageSchema, UpsertPackageType } from "../../_types/form";
 import upsertPackageAction from "../../_actions/upsert-package";
-import { CreditPackageType } from "@gitcards/packages";
+import { CreditPackageType } from "@gitassets/packages";
 
 interface UpsertPackageFormProps {
   initialData: CreditPackageType | null;

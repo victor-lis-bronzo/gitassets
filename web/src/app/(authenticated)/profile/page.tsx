@@ -14,12 +14,12 @@ import { getServerSession } from "next-auth";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 
-import { UserCardService, PaymentService } from "@gitcards/core";
+import { UserCardService, PaymentService } from "@gitassets/core";
 import { ShieldCheckIcon } from "@phosphor-icons/react/ssr";
 import { isAuthorized } from "@/utils/auth/is-admin";
 
 export const metadata: Metadata = {
-  title: "Meu Perfil | Git Cards",
+  title: "Meu Perfil | Git Assets",
 };
 
 export default async function ProfilePage() {

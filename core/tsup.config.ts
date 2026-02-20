@@ -16,7 +16,7 @@ export default defineConfig({
   clean: true,
   splitting: false,
   outDir: "dist",
-  external: ["@gitcards/packages", "@gitcards/database"],
+  external: ["@gitassets/packages", "@gitassets/database"],
   onSuccess: async () => {
     console.log("Copying templates...");
     try {

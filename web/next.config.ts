@@ -6,23 +6,23 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "gitcards.api.victorlisbronzo.me",
+        hostname: "gitassets.api.victorlisbronzo.me",
         port: "",
         pathname: "/**",
       },
     ],
   },
   transpilePackages: [
-    // "@gitcards/api",
-    // "@gitcards/packages",
-    // "@gitcards/database",
+    // "@gitassets/api",
+    // "@gitassets/packages",
+    // "@gitassets/database",
   ],
   serverExternalPackages: [
     "@prisma/client",
     "prisma",
-    "@gitcards/api",
-    "@gitcards/database",
-    "@gitcards/packages",
+    "@gitassets/api",
+    "@gitassets/database",
+    "@gitassets/packages",
   ],
   webpack: (config) => {
     config.resolve.extensionAlias = {

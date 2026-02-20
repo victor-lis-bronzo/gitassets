@@ -5,7 +5,7 @@ async function main() {
   const adminUser = await prisma.user.create({
     data: {
       name: "Admin",
-      email: "admin@gitcards.com",
+      email: "admin@gitassets.com",
       password: await bcrypt.hash("password", 10),
       role: "ADMIN",
       credits: 1000,
@@ -15,7 +15,7 @@ async function main() {
   const regularUser = await prisma.user.create({
     data: {
       name: "Test User",
-      email: "user@gitcards.com",
+      email: "user@gitassets.com",
       password: await bcrypt.hash("password", 10),
       role: "USER",
       credits: 0,
@@ -25,7 +25,7 @@ async function main() {
   const userWithCredits = await prisma.user.create({
     data: {
       name: "User with Credits",
-      email: "richuser@gitcards.com",
+      email: "richuser@gitassets.com",
       password: await bcrypt.hash("password", 10),
       role: "USER",
       credits: 150,
@@ -67,7 +67,7 @@ async function main() {
 
   const officialTemplate = await prisma.cardTemplate.create({
     data: {
-      name: "Official Git Cards Template",
+      name: "Official Git Assets Template",
       svgContent: `<svg width="300" height="150" xmlns="http://www.w3.org/2000/svg">
                           <rect width="100%" height="100%" fill="#f0f0f0" />
                           <text x="50%" y="40%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="20" fill="#333">{{card_title}}</text>

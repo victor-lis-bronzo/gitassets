@@ -1,5 +1,5 @@
 import { env } from "@/config/env";
-import { UserService } from "@gitcards/core";
+import { UserService } from "@gitassets/core";
 import { FastifyReply, FastifyRequest } from "fastify";
 import jwt from "jsonwebtoken";
 

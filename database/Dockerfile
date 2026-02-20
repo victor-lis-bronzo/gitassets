@@ -1,4 +1,4 @@
-FROM gitcards-base AS runner
+FROM gitassets-base AS runner
 
 WORKDIR /app/database
 

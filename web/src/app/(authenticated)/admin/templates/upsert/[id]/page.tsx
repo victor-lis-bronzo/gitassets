@@ -1,5 +1,5 @@
-import { CardTemplateCategoryType, CardTemplateType } from "@gitcards/packages";
-import { CardTemplateCategoryService, CardTemplateService } from "@gitcards/core";
+import { CardTemplateCategoryType, CardTemplateType } from "@gitassets/packages";
+import { CardTemplateCategoryService, CardTemplateService } from "@gitassets/core";
 
 import { PageHeader } from "@/modules/page-header"; 
 

@@ -1,4 +1,4 @@
-import { UserWithoutPasswordType } from "@gitcards/packages/user";
+import { UserWithoutPasswordType } from "@gitassets/packages/user";
 import type {
   FastifyBaseLogger,
   FastifyInstance,

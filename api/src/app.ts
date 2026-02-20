@@ -38,8 +38,8 @@ if (env.NODE_ENV !== "production") {
   app.register(fastifySwagger, {
     openapi: {
       info: {
-        title: "Git Cards",
-        description: "API para gerenciamento do Git Cards",
+        title: "Git Assets",
+        description: "API para gerenciamento do Git Assets",
         version: "1.0.0",
       },
       components: {

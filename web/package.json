@@ -1,5 +1,5 @@
 {
-  "name": "@gitcards/web",
+  "name": "@gitassets/web",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,8 +9,8 @@
     "start:standalone": "node .next/standalone/server.js"
   },
   "dependencies": {
-    "@gitcards/core": "workspace:*",
-    "@gitcards/packages": "workspace:*",
+    "@gitassets/core": "workspace:*",
+    "@gitassets/packages": "workspace:*",
     "@hookform/resolvers": "^5.2.2",
     "@phosphor-icons/react": "^2.1.10",
     "@radix-ui/react-alert-dialog": "^1.1.15",

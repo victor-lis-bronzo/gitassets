@@ -1,10 +1,10 @@
-# Gemini Project Context: Git Cards API
+# Gemini Project Context: Git Assets API
 
-This document provides a comprehensive overview of the `@gitcards/api` package, the backend RESTful API service for the Git Cards platform.
+This document provides a comprehensive overview of the `@gitassets/api` package, the backend RESTful API service for the Git Assets platform.
 
 ## Project Overview
 
-**@gitcards/api** is a **Fastify**-based application that serves as the HTTP interface for Git Cards. It is responsible for handling client requests, validation, authentication, and routing, while delegating core business logic and database interactions to the `@gitcards/core` workspace.
+**@gitassets/api** is a **Fastify**-based application that serves as the HTTP interface for Git Assets. It is responsible for handling client requests, validation, authentication, and routing, while delegating core business logic and database interactions to the `@gitassets/core` workspace.
 
 ### Key Characteristics
 
@@ -23,12 +23,12 @@ This document provides a comprehensive overview of the `@gitcards/api` package, 
 
 2.  **Routing & Validation:**
     -   Routes are defined in `src/routes` (e.g., `_guest`, `credit-packages`).
-    -   **Validation:** Request params, querystrings, and bodies are validated using **Zod** schemas. Shared schemas are imported from `@gitcards/packages`.
+    -   **Validation:** Request params, querystrings, and bodies are validated using **Zod** schemas. Shared schemas are imported from `@gitassets/packages`.
     -   **Authentication:** Protected routes use the `authenticate` middleware (`src/middlewares/authenticate.ts`) which populates `request.user`.
 
 3.  **Business Logic:**
     -   **Strict Separation:** This package primarily orchestrates HTTP flow. It **does not** contain direct database logic.
-    -   **Services:** Routes import and call services from `@gitcards/core` (e.g., `CreditPackageService`, `PaymentService`).
+    -   **Services:** Routes import and call services from `@gitassets/core` (e.g., `CreditPackageService`, `PaymentService`).
     -   **Integrations:** External integrations (like Mercado Pago) are also abstracted in `core` or `lib` (though `src/lib/mercado-pago` exists here, usage patterns favor `core` services).
 
 ## Directory Structure
@@ -79,13 +79,13 @@ The application is configured via environment variables, validated in `src/confi
 ### Development Flow
 
 > [!IMPORTANT]
-> **MANDATORY RULE:** All types involving the database (`@database/**`) MUST be imported from `@packages/**` via the `@gitcards/packages` package.
+> **MANDATORY RULE:** All types involving the database (`@database/**`) MUST be imported from `@packages/**` via the `@gitassets/packages` package.
 > - Database types must ONLY be imported; **NEVER** recreate or redefine them locally.
 > - **NEVER** import types directly from the generated Prisma Client in the `database` package from any other package.
 
 1.  **Add Route:** Create a new file in `src/routes/<feature>/<action>.ts`.
-2.  **Define Schema:** Use Zod to define input/output schemas (prefer importing shared schemas from `@gitcards/packages`).
-3.  **Implement Logic:** Call services from `@gitcards/core`. Do not write raw Prisma/SQL queries in this package.
+2.  **Define Schema:** Use Zod to define input/output schemas (prefer importing shared schemas from `@gitassets/packages`).
+3.  **Implement Logic:** Call services from `@gitassets/core`. Do not write raw Prisma/SQL queries in this package.
 4.  **Register:** Register the new route in the feature's index file and ensure the feature is registered in `app.ts`.
 
 ## Key Files

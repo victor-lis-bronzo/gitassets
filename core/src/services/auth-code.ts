@@ -1,7 +1,7 @@
-import prisma from "@gitcards/database";
+import prisma from "@gitassets/database";
 import { InvalidCodeError } from "@errors/invalid-code";
-import { AuthCodeType } from "@gitcards/packages";
-import { UserType } from "@gitcards/packages";
+import { AuthCodeType } from "@gitassets/packages";
+import { UserType } from "@gitassets/packages";
 
 export class AuthCodeService {
   static async create({

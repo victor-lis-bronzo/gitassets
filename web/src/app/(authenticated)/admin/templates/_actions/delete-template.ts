@@ -1,8 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { CardTemplateType } from "@gitcards/packages";
-import { CardTemplateService } from "@gitcards/core";
+import { CardTemplateType } from "@gitassets/packages";
+import { CardTemplateService } from "@gitassets/core";
 
 export async function deleteTemplateAction({
   id,

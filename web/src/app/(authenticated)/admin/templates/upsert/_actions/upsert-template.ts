@@ -2,7 +2,7 @@
 
 import { getServerSession } from "next-auth";
 import { nextAuthOptions } from "@/app/api/auth/[...nextauth]/auth";
-import { CardTemplateService } from "@gitcards/core";
+import { CardTemplateService } from "@gitassets/core";
 import { UpsertTemplateSchema, UpsertTemplateType } from "../_types/form";
 
 export type UpsertTemplateResponse = {

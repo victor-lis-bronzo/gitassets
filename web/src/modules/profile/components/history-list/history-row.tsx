@@ -1,5 +1,5 @@
 import { TableCell, TableRow } from "@/components/ui/table";
-import { PaymentType } from "@gitcards/packages";
+import { PaymentType } from "@gitassets/packages";
 import { StatusBadge } from "./status-badge";
 
 interface HistoryRowProps {

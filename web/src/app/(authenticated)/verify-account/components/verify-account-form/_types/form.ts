@@ -1,4 +1,4 @@
-import { VerifyAuthCodeSchema } from "@gitcards/packages"
+import { VerifyAuthCodeSchema } from "@gitassets/packages"
 import { z } from "zod";
 
 export const VerifyAccountSchema = VerifyAuthCodeSchema.pick({ code: true });

@@ -18,7 +18,7 @@ import { useRouter } from "next/navigation";
 import { UpsertTemplateSchema, UpsertTemplateType } from "../../_types/form";
 import upsertTemplateAction from "../../_actions/upsert-template";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { CardTemplateCategoryType, CardTemplateType } from "@gitcards/packages";
+import { CardTemplateCategoryType, CardTemplateType } from "@gitassets/packages";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 interface UpsertTemplateFormProps {

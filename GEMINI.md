@@ -1,10 +1,10 @@
-# Gemini Project Context: Git Cards
+# Gemini Project Context: Git Assets
 
-This document provides a comprehensive overview of the Git Cards project, a platform for selling and displaying dynamic SVG assets for GitHub profiles. It is structured as a monorepo using TurboRepo.
+This document provides a comprehensive overview of the Git Assets project, a platform for selling and displaying dynamic SVG assets for GitHub profiles. It is structured as a monorepo using TurboRepo.
 
 ## Project Overview
 
-**Git Cards** transforms GitHub profiles with premium, dynamic SVG cards.
+**Git Assets** transforms GitHub profiles with premium, dynamic SVG cards.
 - **Goal:** Provide developers with high-quality, lightweight, and customizable assets to professionalize their `README.md`.
 - **Monorepo Strategy:** The project uses **TurboRepo** to manage multiple packages and applications in a single repository.
 
@@ -12,14 +12,14 @@ This document provides a comprehensive overview of the Git Cards project, a plat
 
 The project is divided into the following workspaces:
 
-- **`web`** (`@gitcards/web`): The frontend application built with **Next.js 16 (App Router)** and **React 19**. It handles the marketplace, user dashboard, and checkout flows. Styled with Tailwind CSS.
-- **`api`** (`@gitcards/api`): The RESTful API built with **Fastify**. It handles user management, payment processing (Mercado Pago), and asset delivery.
+- **`web`** (`@gitassets/web`): The frontend application built with **Next.js 16 (App Router)** and **React 19**. It handles the marketplace, user dashboard, and checkout flows. Styled with Tailwind CSS.
+- **`api`** (`@gitassets/api`): The RESTful API built with **Fastify**. It handles user management, payment processing (Mercado Pago), and asset delivery.
     - Follows a **Service/Route** pattern.
     - Uses **Zod** for validation.
-- **`core`** (`@gitcards/core`): Contains the core business logic, services, and shared utilities. This separates the logic from the HTTP layer (API).
+- **`core`** (`@gitassets/core`): Contains the core business logic, services, and shared utilities. This separates the logic from the HTTP layer (API).
     - Database interactions happen here via Prisma services.
-- **`database`** (`@gitcards/database`): Manages the **PostgreSQL** database schema, migrations, and the **Prisma Client**.
-- **`packages`** (`@gitcards/packages`): Shared libraries, primarily **Zod schemas** and TypeScript types used by both frontend and backend to ensure type safety across the network boundary.
+- **`database`** (`@gitassets/database`): Manages the **PostgreSQL** database schema, migrations, and the **Prisma Client**.
+- **`packages`** (`@gitassets/packages`): Shared libraries, primarily **Zod schemas** and TypeScript types used by both frontend and backend to ensure type safety across the network boundary.
 
 ### Main Technologies
 
@@ -62,9 +62,9 @@ The project is divided into the following workspaces:
     Initialize the database using the scripts in the `database` workspace.
     ```bash
     # Run migrations
-    pnpm --filter @gitcards/database migrate
+    pnpm --filter @gitassets/database migrate
     # Seed data (if available)
-    pnpm --filter @gitcards/database seed
+    pnpm --filter @gitassets/database seed
     ```
 
 ### Running Development Server
@@ -88,7 +88,7 @@ pnpm run turbo:build
 ## Development Conventions
 
 > [!IMPORTANT]
-> **MANDATORY RULE:** All types involving the database (`@database/**`) MUST be imported from `@packages/**` via the `@gitcards/packages` package.
+> **MANDATORY RULE:** All types involving the database (`@database/**`) MUST be imported from `@packages/**` via the `@gitassets/packages` package.
 > - Database types must ONLY be imported; **NEVER** recreate or redefine them locally.
 > - **NEVER** import types directly from the generated Prisma Client in the `database` package from any other package (api, web, core, etc).
 
@@ -96,12 +96,12 @@ pnpm run turbo:build
 - **Service-Route Pattern:** Routes (`api/src/routes`) handle HTTP request/response, validation, and authorization. Services (`core/src/services`) contain the actual business rules and database calls.
 - **Schemas:**
     - Use **Zod** for all validation.
-    - Schemas should be strictly organized. Global/Shared schemas reside in `@gitcards/packages` or `src/schemas/_global`.
+    - Schemas should be strictly organized. Global/Shared schemas reside in `@gitassets/packages` or `src/schemas/_global`.
     - Mutation schemas (Create/Update) should be in dedicated files (e.g., `src/schemas/user/create/index.ts`).
 - **Database:**
     - All DB access is through **Prisma**.
     - Do not write raw SQL unless absolutely necessary.
-    - Update `database/prisma/models/*.prisma` for schema changes, then run `pnpm --filter @gitcards/database generate` (or `migrate` dev).
+    - Update `database/prisma/models/*.prisma` for schema changes, then run `pnpm --filter @gitassets/database generate` (or `migrate` dev).
 
 ### Frontend (`web`)
 - **Next.js App Router:** Use the `app/` directory structure.

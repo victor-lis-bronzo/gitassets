@@ -1,5 +1,5 @@
 import z from "zod";
-import { UpdateProfileSchema, AuthCodeSchema } from "@gitcards/packages";
+import { UpdateProfileSchema, AuthCodeSchema } from "@gitassets/packages";
 
 export const UpdateProfileFormSchema = z.object({
   name: UpdateProfileSchema.shape.name.optional(),

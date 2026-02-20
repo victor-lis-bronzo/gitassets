@@ -1,4 +1,4 @@
-import prisma, { Prisma } from "@gitcards/database";
+import prisma, { Prisma } from "@gitassets/database";
 import { NotFoundError } from "@errors/not-found";
 import {
   CardTemplateIdType,
@@ -8,9 +8,9 @@ import {
   UpdateCardTemplateType,
   CardTemplateWithUserSchema,
   CardTemplateWithUserType,
-} from "@gitcards/packages";
-import { UserIdType } from "@gitcards/packages";
-import { UserCardType } from "@gitcards/packages";
+} from "@gitassets/packages";
+import { UserIdType } from "@gitassets/packages";
+import { UserCardType } from "@gitassets/packages";
 import { UserService } from "./user";
 import { UserCardService } from "./user-card";
 
@@ -65,8 +65,9 @@ export class CardTemplateService {
 
   static async findMany(options?: {
     query?: string;
-    creditCost?: number;
-    categoryId?: string;
+    creditCost?: CardTemplateWithUserType["creditCost"];
+    categoryId?: CardTemplateWithUserType["categoryId"];
+    visibility?: CardTemplateWithUserType["visibility"];
   }): Promise<CardTemplateWithUserType[]> {
     const where: Prisma.CardTemplateWhereInput = {};
 
@@ -89,6 +90,10 @@ export class CardTemplateService {
 
     if (options?.categoryId) {
       where.categoryId = options.categoryId;
+    }
+
+    if (options?.visibility !== undefined) {
+      where.visibility = options.visibility;
     }
 
     const cardTemplates = await prisma.cardTemplate.findMany({

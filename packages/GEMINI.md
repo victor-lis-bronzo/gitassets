@@ -1,8 +1,8 @@
-# @gitcards/packages
+# @gitassets/packages
 
 ## Project Overview
 
-**@gitcards/packages** is a shared internal library within the Git Cards monorepo. It serves as the central repository for **Zod schemas** and **TypeScript types** used across the application's workspaces (Frontend, Backend, and Core).
+**@gitassets/packages** is a shared internal library within the Git Assets monorepo. It serves as the central repository for **Zod schemas** and **TypeScript types** used across the application's workspaces (Frontend, Backend, and Core).
 
 By centralizing these definitions, the project ensures end-to-end type safety and consistent validation logic between the API and the client.
 
@@ -41,12 +41,12 @@ This package uses **tsup** to bundle code into both ESM and CJS formats and to g
 
 ## Usage
 
-This package is consumed by other workspaces in the monorepo (e.g., `@gitcards/api`, `@gitcards/web`).
+This package is consumed by other workspaces in the monorepo (e.g., `@gitassets/api`, `@gitassets/web`).
 
 ### Example Import
 
 ```typescript
-import { UserProfileResponseSchema } from "@gitcards/packages";
+import { UserProfileResponseSchema } from "@gitassets/packages";
 
 // Use for validation or type inference
 type UserProfile = z.infer<typeof UserProfileResponseSchema>;
@@ -55,7 +55,7 @@ type UserProfile = z.infer<typeof UserProfileResponseSchema>;
 ## Conventions
 
 > [!IMPORTANT]
-> **MANDATORY RULE:** All types involving the database (`@database/**`) MUST be imported from `@packages/**` via the `@gitcards/packages` package.
+> **MANDATORY RULE:** All types involving the database (`@database/**`) MUST be imported from `@packages/**` via the `@gitassets/packages` package.
 > - Database types must ONLY be imported; **NEVER** recreate or redefine them locally.
 > - **NEVER** import types directly from the generated Prisma Client in the `database` package from any other package.
 

@@ -3,8 +3,8 @@ import { ZodTypeProvider } from "fastify-type-provider-zod";
 import {
   CreditPackageParamsSchema,
   GetCreditPackageResponseSchema,
-} from "@gitcards/packages";
-import { CreditPackageService } from "@gitcards/core";
+} from "@gitassets/packages";
+import { CreditPackageService } from "@gitassets/core";
 
 export async function getCreditPackage(app: FastifyTypedInstance) {
   app.withTypeProvider<ZodTypeProvider>().get(

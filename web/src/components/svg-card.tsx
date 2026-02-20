@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { CardTemplateType, UserCardType } from "@gitcards/packages";
+import { CardTemplateType, UserCardType } from "@gitassets/packages";
 
 type SvgCardProps = {
   svg: CardTemplateType["svgContent"];

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { toast } from "sonner";
 import { CopyIcon, PencilSimpleIcon } from "@phosphor-icons/react/dist/ssr";
 import { Button } from "@/components/ui/button";
-import { UserCardType } from "@gitcards/packages";
+import { UserCardType } from "@gitassets/packages";
 import SvgCard from "@/components/svg-card";
 
 interface CardPreviewProps {
@@ -21,7 +21,7 @@ export function CardPreview({ card }: CardPreviewProps) {
 
   const userCardSvgURL = process.env.NEXT_PUBLIC_BASE_URL
     ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/card/${card.id}`
-    : `https://gitcards.victorlisbronzo.me/api/card/${card.id}`;
+    : `https://gitassets.victorlisbronzo.me/api/card/${card.id}`;
 
   return (
     <div className="relative aspect-video w-full bg-muted/30 overflow-hidden">

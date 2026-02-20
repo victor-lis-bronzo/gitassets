@@ -1,4 +1,4 @@
-import prisma, { PaymentStatus, Prisma } from "@gitcards/database";
+import prisma, { PaymentStatus, Prisma } from "@gitassets/database";
 import { NotFoundError } from "@errors/not-found";
 
 import {
@@ -8,9 +8,9 @@ import {
   CreatePaymentType,
   UpdatePaymentType,
   PaymentStatusType,
-} from "@gitcards/packages";
+} from "@gitassets/packages";
 
-import { UserIdType } from "@gitcards/packages";
+import { UserIdType } from "@gitassets/packages";
 import { UserService } from "./user";
 import { CreditPackageService } from "./credit-package";
 

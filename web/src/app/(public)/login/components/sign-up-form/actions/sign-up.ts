@@ -1,7 +1,7 @@
 "use server";
 
-import { ResendService, UserService } from "@gitcards/core";
-import { SignUpSchema, SignUpType } from "@gitcards/packages";
+import { ResendService, UserService } from "@gitassets/core";
+import { SignUpSchema, SignUpType } from "@gitassets/packages";
 
 export type SignUpResponse = {
   success: boolean;
@@ -27,7 +27,7 @@ export default async function SignUpAction(
     const user = await UserService.create(result.data);
     await ResendService.sendWelcomeEmail({
       to: user.email,
-      name: user.name || "Usuário - Git Cards",
+      name: user.name || "Usuário - Git Assets",
     });
 
     return {

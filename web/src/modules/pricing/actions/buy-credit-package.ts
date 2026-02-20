@@ -6,8 +6,8 @@ import {
   CreditPackageService,
   MercadoPagoService,
   PaymentService,
-} from "@gitcards/core";
-import { CreditPackageIdType } from "@gitcards/packages";
+} from "@gitassets/core";
+import { CreditPackageIdType } from "@gitassets/packages";
 
 export type BuyCreditPackageResponse = {
   success: boolean;

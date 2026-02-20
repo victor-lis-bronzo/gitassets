@@ -46,7 +46,7 @@ export class ResendService {
   }: Pick<ResendEmailParams, "to"> & { name: string }): Promise<void> {
     const actionUrl =
       env.NODE_ENV !== "production"
-        ? "https://Git Cards.victorlisbronzo.me"
+        ? "https://Git Assets.victorlisbronzo.me"
         : "http://localhost:3000";
 
     let html = await getHtmlFile({
@@ -59,7 +59,7 @@ export class ResendService {
     const data = await resend.emails.send({
       from: env.RESEND_EMAIL_FROM,
       to: [to],
-      subject: "Welcome to Git Cards! 🎉",
+      subject: "Welcome to Git Assets! 🎉",
       html,
     });
 
@@ -92,7 +92,7 @@ export class ResendService {
     const data = await resend.emails.send({
       from: env.RESEND_EMAIL_FROM,
       to: [to],
-      subject: "Verify your Git Cards account",
+      subject: "Verify your Git Assets account",
       html,
     });
 
@@ -125,14 +125,14 @@ export class ResendService {
     console.log("Enviando email de atualização de perfil para:", {
       from: env.RESEND_EMAIL_FROM,
       to: [to],
-      subject: "Update your Git Cards profile",
+      subject: "Update your Git Assets profile",
       html,
     });
 
     const data = await resend.emails.send({
       from: env.RESEND_EMAIL_FROM,
       to: [to],
-      subject: "Update your Git Cards profile",
+      subject: "Update your Git Assets profile",
       html,
     });
 
@@ -167,7 +167,7 @@ export class ResendService {
     const data = await resend.emails.send({
       from: env.RESEND_EMAIL_FROM,
       to: [to],
-      subject: "Your Git Cards login code",
+      subject: "Your Git Assets login code",
       html,
     });
     if (data.error) {

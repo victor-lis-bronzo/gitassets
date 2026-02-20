@@ -1,4 +1,4 @@
-import { UserWithoutPasswordType } from "@gitcards/packages";
+import { UserWithoutPasswordType } from "@gitassets/packages";
 import { DefaultSession } from "next-auth";
 import { JWT } from "next-auth/jwt";
 

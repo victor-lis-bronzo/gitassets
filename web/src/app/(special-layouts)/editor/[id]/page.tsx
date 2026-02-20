@@ -1,8 +1,8 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { UserCardType } from "@gitcards/packages";
-import { UserCardService } from "@gitcards/core";
+import { UserCardType } from "@gitassets/packages";
+import { UserCardService } from "@gitassets/core";
 
 import { getServerSession } from "next-auth";
 import { nextAuthOptions } from "@/app/api/auth/[...nextauth]/auth";
@@ -13,7 +13,7 @@ import { LivePreviewWrapper } from "@/modules/editor/components/live-preview-wra
 import SaveCardAction from "./actions/save-card";
 
 export const metadata: Metadata = {
-  title: "Editor | Git Cards",
+  title: "Editor | Git Assets",
 };
 
 interface EditorPageProps {

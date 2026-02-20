@@ -1,6 +1,6 @@
 "use server";
 
-import { UserService, AuthCodeService } from "@gitcards/core";
+import { UserService, AuthCodeService } from "@gitassets/core";
 import { VerifyAccountSchema, verifyAccountType } from "../_types/form";
 import { nextAuthOptions } from "@/app/api/auth/[...nextauth]/auth";
 import { getServerSession } from "next-auth";

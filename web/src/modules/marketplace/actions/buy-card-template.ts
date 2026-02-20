@@ -1,7 +1,7 @@
 "use server";
 import { nextAuthOptions } from "@/app/api/auth/[...nextauth]/auth";
-import { CardTemplateService, InsufficientCreditsError } from "@gitcards/core";
-import { CardTemplateIdType } from "@gitcards/packages";
+import { CardTemplateService, InsufficientCreditsError } from "@gitassets/core";
+import { CardTemplateIdType } from "@gitassets/packages";
 import { getServerSession } from "next-auth";
 
 type BuyCardTemplateResponse = {

@@ -1,9 +1,9 @@
-import prisma from "@gitcards/database";
+import prisma from "@gitassets/database";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { env } from "@config/env";
-import { SignInType } from "@gitcards/packages";
-import { UserType, UserWithoutPasswordType } from "@gitcards/packages";
+import { SignInType } from "@gitassets/packages";
+import { UserType, UserWithoutPasswordType } from "@gitassets/packages";
 import { AuthCodeService } from "./auth-code";
 import { InvalidCredentials } from "@errors/invalid-credentials";
 

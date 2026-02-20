@@ -2,8 +2,8 @@ import { FastifyTypedInstance } from "@/@types/fastify";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
 import { NotFoundError } from "@/errors/not-found";
-import { CreditPackageParamsSchema } from "@gitcards/packages";
-import { CreditPackageService, MercadoPagoService, PaymentService } from '@gitcards/core'
+import { CreditPackageParamsSchema } from "@gitassets/packages";
+import { CreditPackageService, MercadoPagoService, PaymentService } from '@gitassets/core'
 
 export async function buyCreditPackage(app: FastifyTypedInstance) {
   app.withTypeProvider<ZodTypeProvider>().post(

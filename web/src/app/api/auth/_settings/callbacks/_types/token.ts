@@ -1,4 +1,4 @@
-import { UserType } from "@gitcards/packages";
+import { UserType } from "@gitassets/packages";
 
 export type TokenType = {
   sub: UserType["id"];

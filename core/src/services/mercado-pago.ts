@@ -1,10 +1,10 @@
 import { env } from "@config/env";
 import { NotFoundError } from "@errors/not-found";
 import { mpPayment, mpPreference } from "@lib/mercado-pago/mercado-pago";
-import { GetPaymentType } from "@gitcards/packages";
-import { GetPreferenceType } from "@gitcards/packages";
-import { UserWithoutPasswordType } from "@gitcards/packages";
-import { CreditPackageType } from "@gitcards/packages";
+import { GetPaymentType } from "@gitassets/packages";
+import { GetPreferenceType } from "@gitassets/packages";
+import { UserWithoutPasswordType } from "@gitassets/packages";
+import { CreditPackageType } from "@gitassets/packages";
 import { PaymentCreateData } from "mercadopago/dist/clients/payment/create/types";
 
 export class MercadoPagoService {

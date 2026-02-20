@@ -7,7 +7,7 @@ import Link from "next/link";
 
 export default async function Home() {
   const processedSvg = await fetch(
-    "https://gitcards.victorlisbronzo.me/api/card/cmjhew7bb00032ajvo8q4vzpw",
+    "https://gitassets.victorlisbronzo.me/api/card/cmjhew7bb00032ajvo8q4vzpw",
   )
   .then((res) => res.text())
   .catch((e) => `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 522 220" preserveAspectRatio="xMidYMid meet" width="100%" height="100%" style="margin: auto; display: block;"></svg >`);

@@ -1,6 +1,6 @@
 services:
   db:
-    container_name: gitcards_postgres_db
+    container_name: gitassets_postgres_db
     image: bitnami/postgresql:latest
     restart: unless-stopped
     environment:
@@ -17,20 +17,20 @@ services:
       timeout: 5s
       retries: 5
     networks:
-      - gitcards-network
+      - gitassets-network
 
   base:
-    container_name: gitcards_base
-    image: gitcards-base
+    container_name: gitassets_base
+    image: gitassets-base
     build:
       context: .
       dockerfile: Dockerfile.base
     command: ["echo", "Base image built successfully."]
     networks:
-      - gitcards-network
+      - gitassets-network
 
   migrator:
-    container_name: gitcards_migrator
+    container_name: gitassets_migrator
     build:
       context: .
       dockerfile: ./database/Dockerfile
@@ -42,10 +42,10 @@ services:
       base:
         condition: service_completed_successfully
     networks:
-      - gitcards-network
+      - gitassets-network
 
   web:
-    container_name: gitcards_web
+    container_name: gitassets_web
     build:
       context: .
       dockerfile: ./web/Dockerfile
@@ -67,10 +67,10 @@ services:
     # ports:
     #   - "3000:3000" # Exposed via Nginx
     networks:
-      - gitcards-network
+      - gitassets-network
 
   api:
-    container_name: gitcards_api
+    container_name: gitassets_api
     build:
       context: .
       dockerfile: ./api/Dockerfile
@@ -96,10 +96,10 @@ services:
     # ports:
     #   - "3333:3435" # Exposed via Nginx
     networks:
-      - gitcards-network
+      - gitassets-network
 
   nginx:
-    container_name: gitcards_nginx
+    container_name: gitassets_nginx
     image: nginx
     restart: unless-stopped
     ports:
@@ -113,7 +113,7 @@ services:
     env_file:
       - ./config/nginx/domains.env
     networks:
-      - gitcards-network
+      - gitassets-network
     depends_on:
       base:
         condition: service_completed_successfully
@@ -126,7 +126,7 @@ services:
       && nginx -g 'daemon off;'"
 
   certbot:
-    container_name: gitcards_certbot
+    container_name: gitassets_certbot
     image: certbot/certbot
     volumes:
       - ./config/certbot/conf:/etc/letsencrypt
@@ -137,5 +137,5 @@ volumes:
     driver: local
 
 networks:
-  gitcards-network:
+  gitassets-network:
     driver: bridge

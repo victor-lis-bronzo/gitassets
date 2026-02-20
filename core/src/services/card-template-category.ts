@@ -1,4 +1,4 @@
-import prisma from "@gitcards/database";
+import prisma from "@gitassets/database";
 import { NotFoundError } from "@errors/not-found";
 import {
   CardTemplateCategorySchema,
@@ -6,7 +6,7 @@ import {
   CreateCardTemplateCategoryType,
   UpdateCardTemplateCategoryType,
   CardTemplateCategoryIdType,
-} from "@gitcards/packages";
+} from "@gitassets/packages";
 
 export class CardTemplateCategoryService {
   static async create(

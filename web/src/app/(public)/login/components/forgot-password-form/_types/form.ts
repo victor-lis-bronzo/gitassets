@@ -1,5 +1,5 @@
 import z from "zod";
-import { UserSchema } from "@gitcards/packages";
+import { UserSchema } from "@gitassets/packages";
 
 export const ForgotPasswordSchema = z.object({
   email: UserSchema.shape.email,

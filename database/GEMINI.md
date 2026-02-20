@@ -1,6 +1,6 @@
-# @gitcards/database
+# @gitassets/database
 
-This directory contains the database configuration, schema definitions, and client generation logic for the Git Cards project. It encapsulates all database access via Prisma ORM and exports a type-safe client for use by other services (like `@gitcards/api`).
+This directory contains the database configuration, schema definitions, and client generation logic for the Git Assets project. It encapsulates all database access via Prisma ORM and exports a type-safe client for use by other services (like `@gitassets/api`).
 
 ## Overview
 
@@ -27,7 +27,7 @@ This directory contains the database configuration, schema definitions, and clie
 
 ## Scripts & Usage
 
-These commands should be run from the `database` directory or via `pnpm --filter @gitcards/database <command>` from the root.
+These commands should be run from the `database` directory or via `pnpm --filter @gitassets/database <command>` from the root.
 
 | Command | Description |
 | :--- | :--- |
@@ -41,7 +41,7 @@ These commands should be run from the `database` directory or via `pnpm --filter
 ## Development Workflow
 
 > [!IMPORTANT]
-> **MANDATORY RULE:** All types involving the database (`@database/**`) MUST be imported from `@packages/**` via the `@gitcards/packages` package.
+> **MANDATORY RULE:** All types involving the database (`@database/**`) MUST be imported from `@packages/**` via the `@gitassets/packages` package.
 > - Database types must ONLY be imported; **NEVER** recreate or redefine them locally.
 > - **NEVER** import types directly from the generated Prisma Client in the `database` package from any other package.
 

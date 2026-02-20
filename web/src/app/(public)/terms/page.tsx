@@ -17,7 +17,7 @@ export default function TermsPage({ className }: { className?: string }) {
           <div className="space-y-4">
             <h2 className="text-2xl font-semibold text-primary">1. Natureza do Projeto</h2>
             <p>
-              O <strong>Git Cards</strong> é um projeto de natureza pessoal e educacional, desenvolvido com o objetivo principal de aprimorar habilidades técnicas em desenvolvimento de software, DevOps e arquitetura de sistemas.
+              O <strong>Git Assets</strong> é um projeto de natureza pessoal e educacional, desenvolvido com o objetivo principal de aprimorar habilidades técnicas em desenvolvimento de software, DevOps e arquitetura de sistemas.
             </p>
             <p>
               Embora nos esforcemos para manter a plataforma funcional e útil para a comunidade, ela deve ser considerada um software em estágio <strong>"BETA PERPÉTUO"</strong>. Isso significa que funcionalidades podem mudar, quebrar ou serem removidas sem aviso prévio.
@@ -31,7 +31,7 @@ export default function TermsPage({ className }: { className?: string }) {
             </p>
             <div className="bg-yellow-500/10 border border-yellow-500/20 p-4 rounded-lg">
               <p className="text-yellow-500 text-sm font-medium">
-                ⚠️ Ao utilizar o Git Cards, você reconhece que este serviço não deve ser utilizado como dependência crítica para negócios ou sistemas vitais.
+                ⚠️ Ao utilizar o Git Assets, você reconhece que este serviço não deve ser utilizado como dependência crítica para negócios ou sistemas vitais.
               </p>
             </div>
           </div>
@@ -57,7 +57,7 @@ export default function TermsPage({ className }: { className?: string }) {
           <div className="space-y-4">
             <h2 className="text-2xl font-semibold text-primary">4. Limitação de Responsabilidade</h2>
             <p>
-              O serviço é fornecido "no estado em que se encontra" ("as is"), sem garantias de qualquer tipo, expressas ou implícitas. Em nenhuma circunstância o(s) desenvolvedor(es) do Git Cards serão responsáveis por quaisquer danos diretos, indiretos, incidentais ou consequenciais resultantes do uso ou da incapacidade de usar o serviço.
+              O serviço é fornecido "no estado em que se encontra" ("as is"), sem garantias de qualquer tipo, expressas ou implícitas. Em nenhuma circunstância o(s) desenvolvedor(es) do Git Assets serão responsáveis por quaisquer danos diretos, indiretos, incidentais ou consequenciais resultantes do uso ou da incapacidade de usar o serviço.
             </p>
           </div>
 
@@ -70,7 +70,7 @@ export default function TermsPage({ className }: { className?: string }) {
 
           <div className="pt-8 border-t border-border">
             <p className="text-sm text-muted-foreground">
-              Ao continuar a usar o Git Cards, você concorda automaticamente com estes termos. Se tiver dúvidas, entre em contato através do email: victorlisbronzo1@gmail.com.
+              Ao continuar a usar o Git Assets, você concorda automaticamente com estes termos. Se tiver dúvidas, entre em contato através do email: victorlisbronzo1@gmail.com.
             </p>
           </div>
         </div>

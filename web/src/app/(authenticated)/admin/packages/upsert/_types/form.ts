@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CreditPackageSchema } from "@gitcards/packages";
+import { CreditPackageSchema } from "@gitassets/packages";
 
 export const UpsertPackageSchema = z.object({
   id: CreditPackageSchema.shape.id.optional(),

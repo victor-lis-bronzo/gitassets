@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { PaymentStatusType } from "@gitcards/packages";
+import { PaymentStatusType } from "@gitassets/packages";
 import {
   CheckCircleIcon,
   ClockIcon,

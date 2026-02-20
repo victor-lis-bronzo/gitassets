@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CardVisibilitySchema, CardTemplateSchema } from "@gitcards/packages";
+import { CardVisibilitySchema, CardTemplateSchema } from "@gitassets/packages";
 
 export const UpsertTemplateSchema = z.object({
   id: CardTemplateSchema.shape.id.optional().nullable(),

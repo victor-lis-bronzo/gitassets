@@ -2,7 +2,7 @@ import api from "@/config/api/client";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { useSession } from "next-auth/react";
-import { CreditPackageIdType } from '@gitcards/packages'
+import { CreditPackageIdType } from '@gitassets/packages'
 
 type BuyCreditPackageResponse = {
   message: string;

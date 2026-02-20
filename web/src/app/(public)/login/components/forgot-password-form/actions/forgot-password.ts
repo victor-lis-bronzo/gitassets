@@ -1,9 +1,9 @@
 "use server";
 
-import { ResendService, UserService } from "@gitcards/core";
+import { ResendService, UserService } from "@gitassets/core";
 import { ForgotPasswordSchema, ForgotPasswordType } from "../_types/form";
-// import {  } from "@gitcards/packages";
-import { AuthCodeService } from "@gitcards/core";
+// import {  } from "@gitassets/packages";
+import { AuthCodeService } from "@gitassets/core";
 
 export type ForgotPasswordResponse = {
   success: boolean;
@@ -42,7 +42,7 @@ export default async function ForgotPasswordAction(
 
     await ResendService.sendLoginCode({
       to: result.data.email,
-      name: "Usuário - Git Cards",
+      name: "Usuário - Git Assets",
       code,
     });
 

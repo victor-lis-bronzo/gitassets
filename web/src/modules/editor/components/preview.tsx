@@ -21,7 +21,7 @@ export function EditorPreview({ className, children }: EditorPreviewProps) {
 
   const userCardSvgURL = process.env.NEXT_PUBLIC_BASE_URL
     ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/card/${cardId}`
-    : `https://gitcards.victorlisbronzo.me/api/card/${cardId}`;
+    : `https://gitassets.victorlisbronzo.me/api/card/${cardId}`;
 
   return (
     <div

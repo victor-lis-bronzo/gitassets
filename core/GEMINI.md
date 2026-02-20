@@ -1,6 +1,6 @@
-# Gemini Project Context: Git Cards Core (@gitcards/core)
+# Gemini Project Context: Git Assets Core (@gitassets/core)
 
-This directory contains the **Core Business Logic and Shared Infrastructure** for the Git Cards platform. It is a shared library workspace (`@gitcards/core`) used by the API and potential future backend services.
+This directory contains the **Core Business Logic and Shared Infrastructure** for the Git Assets platform. It is a shared library workspace (`@gitassets/core`) used by the API and potential future backend services.
 
 ## Project Overview
 
@@ -12,7 +12,7 @@ The `core` package centralizes the domain logic, ensuring that business rules ar
 - **Language:** TypeScript
 - **Build Tool:** tsup (for bundling)
 - **Validation:** Zod
-- **Database Access:** Prisma (via `@gitcards/database`)
+- **Database Access:** Prisma (via `@gitassets/database`)
 - **Authentication:** `jsonwebtoken` (JWT), `bcrypt`
 - **External Services:**
     - **Mercado Pago:** Payment processing (`src/services/mercado-pago.ts`, `src/lib/mercado-pago`)
@@ -21,7 +21,7 @@ The `core` package centralizes the domain logic, ensuring that business rules ar
 
 ## Architecture
 
-This package is designed as a library, not a standalone server. It exports services, configurations, and utilities to be consumed by the `@gitcards/api` workspace.
+This package is designed as a library, not a standalone server. It exports services, configurations, and utilities to be consumed by the `@gitassets/api` workspace.
 
 ### Key Components
 
@@ -64,7 +64,7 @@ Since this is a library, "running" typically means building it or watching for c
 ## Development Conventions
 
 > [!IMPORTANT]
-> **MANDATORY RULE:** All types involving the database (`@database/**`) MUST be imported from `@packages/**` via the `@gitcards/packages` package.
+> **MANDATORY RULE:** All types involving the database (`@database/**`) MUST be imported from `@packages/**` via the `@gitassets/packages` package.
 > - Database types must ONLY be imported; **NEVER** recreate or redefine them locally.
 > - **NEVER** import types directly from the generated Prisma Client in the `database` package from any other package.
 

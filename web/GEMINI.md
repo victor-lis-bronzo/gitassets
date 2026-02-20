@@ -1,10 +1,10 @@
-# Gemini Project Context: Git Cards Web (`@gitcards/web`)
+# Gemini Project Context: Git Assets Web (`@gitassets/web`)
 
-This document provides specific context for the `web` workspace of the Git Cards monorepo.
+This document provides specific context for the `web` workspace of the Git Assets monorepo.
 
 ## Project Overview
 
-`@gitcards/web` is the frontend application for the Git Cards platform, built with **Next.js 16** (App Router). It serves as the user interface for the marketplace, user dashboard, and authentication.
+`@gitassets/web` is the frontend application for the Git Assets platform, built with **Next.js 16** (App Router). It serves as the user interface for the marketplace, user dashboard, and authentication.
 
 ### Tech Stack
 
@@ -58,7 +58,7 @@ Commands are run via `pnpm` (likely from the root via Turbo, or directly in this
 ## Development Conventions
 
 > [!IMPORTANT]
-> **MANDATORY RULE:** All types involving the database (`@database/**`) MUST be imported from `@packages/**` via the `@gitcards/packages` package.
+> **MANDATORY RULE:** All types involving the database (`@database/**`) MUST be imported from `@packages/**` via the `@gitassets/packages` package.
 > - Database types must ONLY be imported; **NEVER** recreate or redefine them locally.
 > - **NEVER** import types directly from the generated Prisma Client in the `database` package from any other package.
 

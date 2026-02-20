@@ -1,12 +1,12 @@
 import { z } from "zod";
-import prisma from "@gitcards/database";
+import prisma from "@gitassets/database";
 import { NotFoundError } from "@errors/not-found";
 import {
   CreditPackageSchema,
   CreditPackageType,
   CreateCreditPackageType,
   UpdateCreditPackageType,
-} from "@gitcards/packages";
+} from "@gitassets/packages";
 
 export class CreditPackageService {
   static async findById({ id }: { id: CreditPackageType["id"] }): Promise<CreditPackageType> {

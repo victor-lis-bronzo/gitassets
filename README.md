@@ -1,10 +1,10 @@
-![](https://gitcards.victorlisbronzo.me/api/card/cmjhew7bb00032ajvo8q4vzpw?v=1)
+![](https://gitassets.victorlisbronzo.me/api/card/cmjhew7bb00032ajvo8q4vzpw?v=1)
 
-# Git Cards 🚀
+# Git Assets 🚀
 
 **Transforme seu perfil do GitHub em uma vitrine profissional.**
 
-O **Git Cards** é uma plataforma inovadora onde desenvolvedores podem adquirir assets SVG exclusivos e dinâmicos para personalizar seus READMEs do GitHub. Destaque suas estatísticas, tecnologias e conquistas com estilo.
+O **Git Assets** é uma plataforma inovadora onde desenvolvedores podem adquirir assets SVG exclusivos e dinâmicos para personalizar seus READMEs do GitHub. Destaque suas estatísticas, tecnologias e conquistas com estilo.
 
 ---
 
@@ -12,9 +12,9 @@ O **Git Cards** é uma plataforma inovadora onde desenvolvedores podem adquirir 
 
 Seu perfil do GitHub é o seu currículo moderno. Mas a maioria dos READMEs são apenas texto e listas sem graça.
 
-O **Git Cards** resolve isso oferecendo uma loja de **Cards SVG Premium**. Não são apenas imagens estáticas; são componentes que podem exibir informações, trazer identidade visual e profissionalismo para o seu portfólio.
+O **Git Assets** resolve isso oferecendo uma loja de **Cards SVG Premium**. Não são apenas imagens estáticas; são componentes que podem exibir informações, trazer identidade visual e profissionalismo para o seu portfólio.
 
-### Por que usar o Git Cards?
+### Por que usar o Git Assets?
 
 - **🎨 Design Premium**: Assets criados por designers, focados na estética developer.
 - **⚡ Leve e Rápido**: SVGs otimizados que não pesam no carregamento do seu perfil.

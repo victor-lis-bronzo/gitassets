@@ -32,10 +32,10 @@ importers:
       '@fastify/websocket':
         specifier: ^11.2.0
         version: 11.2.0
-      '@gitcards/core':
+      '@gitassets/core':
         specifier: workspace:*
         version: link:../core
-      '@gitcards/packages':
+      '@gitassets/packages':
         specifier: workspace:*
         version: link:../packages
       '@prisma/client':
@@ -117,10 +117,10 @@ importers:
       '@fastify/websocket':
         specifier: ^11.2.0
         version: 11.2.0
-      '@gitcards/database':
+      '@gitassets/database':
         specifier: workspace:*
         version: link:../database
-      '@gitcards/packages':
+      '@gitassets/packages':
         specifier: workspace:*
         version: link:../packages
       '@prisma/client':
@@ -251,10 +251,10 @@ importers:
 
   web:
     dependencies:
-      '@gitcards/core':
+      '@gitassets/core':
         specifier: workspace:*
         version: link:../core
-      '@gitcards/packages':
+      '@gitassets/packages':
         specifier: workspace:*
         version: link:../packages
       '@hookform/resolvers':

@@ -3,8 +3,8 @@ import { Button } from "@/components/ui/button";
 import { DataTableColumn } from "@/modules/data-table";
 import { createDataTable } from "@/modules/data-table/factory";
 
-import { CardTemplateService } from "@gitcards/core";
-import { CardTemplateCategoryType, CardTemplateType } from "@gitcards/packages";
+import { CardTemplateService } from "@gitassets/core";
+import { CardTemplateCategoryType, CardTemplateType } from "@gitassets/packages";
 import { PenIcon, EyeIcon, TrashIcon } from "@phosphor-icons/react/dist/ssr";
 
 import { DataTable } from "@/modules/data-table";

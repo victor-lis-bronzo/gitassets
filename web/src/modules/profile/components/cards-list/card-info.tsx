@@ -1,4 +1,4 @@
-import { UserCardType } from "@gitcards/packages";
+import { UserCardType } from "@gitassets/packages";
 
 interface CardInfoProps {
   name: UserCardType["template"]["name"];

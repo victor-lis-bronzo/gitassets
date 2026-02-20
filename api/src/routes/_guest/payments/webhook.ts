@@ -1,10 +1,10 @@
 import { FastifyTypedInstance } from "@/@types/fastify";
 import { InvalidSignature } from "@/errors/invalid-signature";
-import { MercadoPagoService, PaymentService } from "@gitcards/core";
+import { MercadoPagoService, PaymentService } from "@gitassets/core";
 import {
   PaymentSignatureSchema,
   PaymentWebhookSchema,
-} from "@gitcards/packages";
+} from "@gitassets/packages";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
 

@@ -9,5 +9,5 @@ export default defineConfig({
   clean: true,
   splitting: false,
   outDir: "dist",
-  external: ["@gitcards/packages", "@gitcards/database", "@gitcards/core"],
+  external: ["@gitassets/packages", "@gitassets/database", "@gitassets/core"],
 });

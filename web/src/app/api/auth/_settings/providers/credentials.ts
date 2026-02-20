@@ -1,5 +1,5 @@
 import CredentialsProvider from "next-auth/providers/credentials";
-import { AuthService } from "@gitcards/core";
+import { AuthService } from "@gitassets/core";
 
 export const credentialsProvider = CredentialsProvider({
   name: "credentials",

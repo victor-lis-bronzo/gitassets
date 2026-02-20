@@ -5,7 +5,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { PaymentType } from "@gitcards/packages";
+import { PaymentType } from "@gitassets/packages";
 import { EmptyState } from "./empty-state";
 import { HistoryRow } from "./history-row";
 

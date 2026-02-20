@@ -12,7 +12,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form"
-import { SignInSchema, SignInType } from "@gitcards/packages"
+import { SignInSchema, SignInType } from "@gitassets/packages"
 import { ArrowRight } from "lucide-react"
 import { signIn } from "next-auth/react"
 
@@ -47,7 +47,7 @@ export function SignInForm() {
               <FormLabel className="text-muted-foreground">Email</FormLabel>
               <FormControl>
                 <Input
-                  placeholder="exemplo@gitcards.io"
+                  placeholder="exemplo@gitassets.io"
                   type="email"
                   className="h-11 bg-secondary/50 border-transparent focus:border-primary/50 hover:bg-secondary/80 transition-all duration-200"
                   {...field}

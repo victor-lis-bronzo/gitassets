@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { ShoppingCart, Loader2 } from "lucide-react";
-import { CardTemplateType } from "@gitcards/packages";
+import { CardTemplateType } from "@gitassets/packages";
 import { buyCardTemplate } from "../actions/buy-card-template";
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";

@@ -3,7 +3,7 @@
 import { cn } from "@/lib/utils";
 import { forwardRef, useTransition } from "react";
 import { Button } from "@/components/ui/button";
-import { CreditPackageIdType } from "@gitcards/packages";
+import { CreditPackageIdType } from "@gitassets/packages";
 import { BuyCreditPackageAction } from "../../actions/buy-credit-package";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";

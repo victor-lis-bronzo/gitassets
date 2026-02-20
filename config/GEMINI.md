@@ -1,11 +1,11 @@
-# Git Cards Configuration & Design Artifacts
+# Git Assets Configuration & Design Artifacts
 
 > [!IMPORTANT]
-> **MANDATORY RULE:** All types involving the database (`@database/**`) MUST be imported from `@packages/**` via the `@gitcards/packages` package.
+> **MANDATORY RULE:** All types involving the database (`@database/**`) MUST be imported from `@packages/**` via the `@gitassets/packages` package.
 > - Database types must ONLY be imported; **NEVER** recreate or redefine them locally.
 > - **NEVER** import types directly from the generated Prisma Client in the `database` package from any other package.
 
-This directory (`config/`) contains the infrastructure configuration and design prototypes for the Git Cards project. It is essential for setting up the production/staging environment and referencing the initial UI designs.
+This directory (`config/`) contains the infrastructure configuration and design prototypes for the Git Assets project. It is essential for setting up the production/staging environment and referencing the initial UI designs.
 
 ## Directory Structure
 
@@ -27,7 +27,7 @@ Contains configuration and storage for **Certbot** (Let's Encrypt), which manage
 *   **`www/`**: The web root used by Certbot for the HTTP-01 challenge (`.well-known/acme-challenge`) to validate domain ownership.
 
 ### 3. `.ui/`
-Contains static HTML/CSS/JS mockups acting as the **Design System** and **Prototype** for the Git Cards platform. These files are useful references for styling and layout implementation in the main Next.js application.
+Contains static HTML/CSS/JS mockups acting as the **Design System** and **Prototype** for the Git Assets platform. These files are useful references for styling and layout implementation in the main Next.js application.
 
 *   **`home/`**: Landing page prototype.
 *   **`marketplace/`**: Marketplace view prototype.
@@ -41,8 +41,8 @@ This configuration is typically used in conjunction with **Docker Compose**. The
 
 **Key Environment Variables:**
 Ensure these are set in your `.env` file or Docker environment:
-*   `GITCARDS_WEB_DOMAIN`: The domain for the frontend (e.g., `gitcards.com`).
-*   `GITCARDS_API_DOMAIN`: The domain for the API (e.g., `api.gitcards.com`).
+*   `GITCARDS_WEB_DOMAIN`: The domain for the frontend (e.g., `gitassets.com`).
+*   `GITCARDS_API_DOMAIN`: The domain for the API (e.g., `api.gitassets.com`).
 
 ### Design Reference
 Developers should refer to the `.ui/` folder when implementing new pages or components to ensure consistency with the original design vision. Open the `.html` files directly in a browser to view the mockups.

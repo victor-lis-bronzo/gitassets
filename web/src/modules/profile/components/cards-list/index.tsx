@@ -1,6 +1,6 @@
 "use client";
 
-import { UserCardType } from "@gitcards/packages";
+import { UserCardType } from "@gitassets/packages";
 import { EmptyState } from "./empty-state";
 import { CardItem } from "./card-item";
 

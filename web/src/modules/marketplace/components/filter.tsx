@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import {
   CardTemplateCategoryType,
   CardTemplateCategoryIdType,
-} from "@gitcards/packages";
+} from "@gitassets/packages";
 
 interface MarketplaceFilterProps {
   categories: CardTemplateCategoryType[];

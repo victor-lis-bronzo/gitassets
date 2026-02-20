@@ -1,7 +1,7 @@
 "use client"
 import SvgCard from "@/components/svg-card";
 import { useEditor } from "@/modules/editor";
-import { CardTemplateType } from "@gitcards/packages";
+import { CardTemplateType } from "@gitassets/packages";
 
 type LivePreviewWrapperProps = {
   svgContent: CardTemplateType["svgContent"];

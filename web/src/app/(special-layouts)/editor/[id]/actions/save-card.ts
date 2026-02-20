@@ -1,8 +1,8 @@
 "use server";
 
 import { nextAuthOptions } from "@/app/api/auth/[...nextauth]/auth";
-import { UserCardService } from "@gitcards/core";
-import { UserCardSchema, UserCardType } from "@gitcards/packages";
+import { UserCardService } from "@gitassets/core";
+import { UserCardSchema, UserCardType } from "@gitassets/packages";
 import { getServerSession } from "next-auth";
 
 export type SaveCardResponse = {

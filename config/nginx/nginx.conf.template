@@ -19,8 +19,8 @@ server {
     listen 443 ssl;
     server_name ${GITCARDS_API_DOMAIN};
 
-    ssl_certificate /etc/letsencrypt/live/gitcards.victorlisbronzo.me/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/gitcards.victorlisbronzo.me/privkey.pem;
+    ssl_certificate /etc/letsencrypt/live/gitassets.victorlisbronzo.me/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/gitassets.victorlisbronzo.me/privkey.pem;
 
     # Configurações recomendadas de SSL
     include /etc/letsencrypt/options-ssl-nginx.conf;
@@ -41,8 +41,8 @@ server {
     server_name ${GITCARDS_WEB_DOMAIN};
 
     # Caminhos para o certificado gerado
-    ssl_certificate /etc/letsencrypt/live/gitcards.victorlisbronzo.me/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/gitcards.victorlisbronzo.me/privkey.pem;
+    ssl_certificate /etc/letsencrypt/live/gitassets.victorlisbronzo.me/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/gitassets.victorlisbronzo.me/privkey.pem;
 
     # Configurações recomendadas de SSL
     include /etc/letsencrypt/options-ssl-nginx.conf;

@@ -1,5 +1,5 @@
 {
-  "name": "gitcards",
+  "name": "gitassets",
   "private": true,
   "scripts": {
     "clean": "turbo clean",

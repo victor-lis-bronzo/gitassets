@@ -1,5 +1,5 @@
-import { CardTemplateType } from "@gitcards/packages";
-import { CardTemplateService } from "@gitcards/core";
+import { CardTemplateType } from "@gitassets/packages";
+import { CardTemplateService } from "@gitassets/core";
 
 import { redirect } from "next/navigation";
 

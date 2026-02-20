@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { UserCardService } from "@gitcards/core";
+import { UserCardService } from "@gitassets/core";
 
 export async function GET(
   request: NextRequest,

@@ -1,4 +1,4 @@
-import prisma from "@gitcards/database";
+import prisma from "@gitassets/database";
 import { NotFoundError } from "@errors/not-found";
 import {
   UserCardIdType,
@@ -11,9 +11,9 @@ import {
   GetUserCardResponseSchema,
   GetUserCardResponseType,
   CardTemplateIdType,
-} from "@gitcards/packages";
+} from "@gitassets/packages";
 
-import { UserIdType } from "@gitcards/packages";
+import { UserIdType } from "@gitassets/packages";
 
 export class UserCardService {
   static async create(

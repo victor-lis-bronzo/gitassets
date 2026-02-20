@@ -1,5 +1,5 @@
 import { CallbacksOptions, getServerSession } from "next-auth";
-import { UserService } from "@gitcards/core";
+import { UserService } from "@gitassets/core";
 import { nextAuthOptions } from "../../[...nextauth]/auth";
 
 export const jwtCallback: CallbacksOptions["jwt"] = async ({

@@ -1,5 +1,5 @@
 import { CallbacksOptions } from "next-auth";
-import { UserWithoutPasswordType } from "@gitcards/packages";
+import { UserWithoutPasswordType } from "@gitassets/packages";
 
 export const sessionCallback: CallbacksOptions["session"] = async ({
   session,

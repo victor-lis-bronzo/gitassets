@@ -1,5 +1,5 @@
-import { CreditPackageService } from "@gitcards/core";
-import { CreditPackageType } from "@gitcards/packages";
+import { CreditPackageService } from "@gitassets/core";
+import { CreditPackageType } from "@gitassets/packages";
 import { PageHeader } from "@/modules/page-header"; 
 import { UpsertPackageForm } from "../_components/upsert-package-form";
 import { redirect } from "next/navigation";

@@ -1,9 +1,9 @@
 import { FastifyTypedInstance } from "@/@types/fastify";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
-import { SendLoginCodeSchema } from "@gitcards/packages";
+import { SendLoginCodeSchema } from "@gitassets/packages";
 import { BadRequest, BadRequestSchema } from "@/errors/bad-request";
-import { AuthCodeService, ResendService, UserService } from "@gitcards/core";
+import { AuthCodeService, ResendService, UserService } from "@gitassets/core";
 
 export async function sendLoginCode(app: FastifyTypedInstance) {
   app.withTypeProvider<ZodTypeProvider>().post(

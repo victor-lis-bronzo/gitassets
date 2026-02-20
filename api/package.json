@@ -1,5 +1,5 @@
 {
-  "name": "@gitcards/api",
+  "name": "@gitassets/api",
   "version": "1.0.0",
   "type": "module",
   "main": "./dist/index.js",
@@ -29,8 +29,8 @@
   "license": "ISC",
   "packageManager": "pnpm@10.14.0",
   "dependencies": {
-    "@gitcards/core": "workspace:*",
-    "@gitcards/packages": "workspace:*",
+    "@gitassets/core": "workspace:*",
+    "@gitassets/packages": "workspace:*",
     "@fastify/cors": "^11.1.0",
     "@fastify/rate-limit": "^10.3.0",
     "@fastify/swagger": "^9.5.1",

@@ -2,7 +2,7 @@
 
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { UserCardType } from "@gitcards/packages";
+import { UserCardType } from "@gitassets/packages";
 import { CardPreview } from "./card-preview";
 import { CardInfo } from "./card-info";
 import { CardMetadata } from "./card-metadata";

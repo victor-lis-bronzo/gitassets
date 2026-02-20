@@ -1,8 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { CreditPackageType } from "@gitcards/packages";
-import { CreditPackageService } from "@gitcards/core";
+import { CreditPackageType } from "@gitassets/packages";
+import { CreditPackageService } from "@gitassets/core";
 
 export async function deletePackageAction({
   id,

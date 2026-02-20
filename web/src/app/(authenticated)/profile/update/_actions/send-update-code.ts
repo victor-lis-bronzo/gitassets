@@ -1,6 +1,6 @@
 import { getServerSession } from "next-auth";
 import { nextAuthOptions } from "@/app/api/auth/[...nextauth]/auth";
-import { AuthCodeService, ResendService } from "@gitcards/core";
+import { AuthCodeService, ResendService } from "@gitassets/core";
 import { redirect } from "next/navigation";
 
 type SendUpdateCodeActionResponse = {
@@ -26,7 +26,7 @@ export async function SendUpdateCodeAction(): Promise<SendUpdateCodeActionRespon
 
     const result = await ResendService.sendProfileUpdateEmail({
       to: session.user.email,
-      name: session.user.name || "Usuário - Git Cards",
+      name: session.user.name || "Usuário - Git Assets",
       code,
     });
 

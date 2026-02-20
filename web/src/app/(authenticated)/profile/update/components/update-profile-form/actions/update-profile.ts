@@ -3,7 +3,7 @@
 import { getServerSession } from "next-auth";
 import { nextAuthOptions } from "@/app/api/auth/[...nextauth]/auth";
 import { UpdateProfileFormType, UpdateProfileFormSchema } from "../_types/form";
-import { UserService, AuthCodeService } from "@gitcards/core"
+import { UserService, AuthCodeService } from "@gitassets/core"
 
 type UpdateProfileActionResponse = {
   success: boolean;
