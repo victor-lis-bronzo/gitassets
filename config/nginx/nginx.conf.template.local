@@ -1,5 +1,19 @@
 # Configuração Nginx para Ambiente Local (HTTP)
 
+# Bloco HTTP - Redireciona o domínio antigo para o novo via HTTPS
+server {
+    listen 80;
+    server_name gitcards.victorlisbronzo.me;
+
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+
+    location / {
+        return 301 https://${GITASSETS_WEB_DOMAIN}$request_uri;
+    }
+}
+
 # Frontend (Web)
 server {
     listen 80;
