@@ -13,13 +13,13 @@ import {
 } from "@/components/ui/form";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
-import { PaymentStatusSchema, AdminPaymentType } from "@gitcards/packages";
+import { PaymentStatusSchema, PaymentSchema, AdminPaymentType } from "@gitcards/packages";
 import { z } from "zod";
 import updatePaymentAction from "../../_actions/update-payment";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const FormSchema = z.object({
-  id: z.string(),
+  id: PaymentSchema.shape.id,
   status: PaymentStatusSchema,
 });
 
@@ -97,11 +97,11 @@ export function UpdatePaymentForm({ payment }: UpdatePaymentFormProps) {
           )}
         />
 
-        <div className="bg-amber-500/10 border border-amber-500/50 p-3 rounded-md mb-4">
+        {/* <div className="bg-amber-500/10 border border-amber-500/50 p-3 rounded-md mb-4">
           <p className="text-xs text-amber-500 font-medium">
             Nota: Alterar o status para APPROVED (Aprovado) adicionará automaticamente os créditos do pacote ao usuário.
           </p>
-        </div>
+        </div> */}
 
         <Button type="submit" className="w-full">
           {form.formState.isSubmitting ? "Atualizando..." : "Atualizar Status"}

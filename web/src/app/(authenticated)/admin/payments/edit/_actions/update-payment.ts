@@ -3,10 +3,10 @@
 import { PaymentService } from "@gitcards/core";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { PaymentStatusSchema } from "@gitcards/packages";
+import { PaymentStatusSchema, PaymentSchema } from "@gitcards/packages";
 
 const UpdatePaymentFormSchema = z.object({
-  id: z.string(),
+  id: PaymentSchema.shape.id,
   status: PaymentStatusSchema,
 });
 

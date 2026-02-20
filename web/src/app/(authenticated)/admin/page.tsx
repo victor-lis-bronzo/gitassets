@@ -6,6 +6,7 @@ import {
   ArrowRightIcon,
   LayoutIcon,
   ChartLineUpIcon,
+  UsersIcon,
 } from "@phosphor-icons/react/dist/ssr";
 
 import {
@@ -47,6 +48,15 @@ const adminModules = [
     color: "text-emerald-500",
     bgColor: "bg-emerald-500/10",
     borderColor: "hover:border-emerald-500/50",
+  },
+  {
+    title: "Usuários",
+    description: "Gerencie os usuários da plataforma. Visualize, edite créditos ou remova contas.",
+    href: "/admin/users",
+    icon: UsersIcon,
+    color: "text-orange-500",
+    bgColor: "bg-orange-500/10",
+    borderColor: "hover:border-orange-500/50",
   },
   {
     title: "Métricas (Em breve)",

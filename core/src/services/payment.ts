@@ -205,15 +205,15 @@ export class PaymentService {
       },
     });
 
-    if (newStatus === PaymentStatus.APPROVED) {
-      const creditPackage = await CreditPackageService.findById({
-        id: updatedPayment.creditPackageId
-      });
-      await UserService.addCredits(
-        updatedPayment.userId,
-        creditPackage.credits
-      );
-    }
+    // if (newStatus === PaymentStatus.APPROVED) {
+    //   const creditPackage = await CreditPackageService.findById({
+    //     id: updatedPayment.creditPackageId
+    //   });
+    //   await UserService.addCredits(
+    //     updatedPayment.userId,
+    //     creditPackage.credits
+    //   );
+    // }
 
     return PaymentSchema.parse(updatedPayment);
   }
