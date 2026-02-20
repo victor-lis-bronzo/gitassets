@@ -79,6 +79,47 @@ export class UserService {
     return userWithoutPassword;
   }
 
+  static async findMany(): Promise<UserWithoutPasswordType[]> {
+    const users = await prisma.user.findMany({
+      orderBy: { createdAt: "desc" },
+    });
+
+    return users.map(({ password, ...user }) => user);
+  }
+
+  static async delete(id: UserIdType): Promise<void> {
+    await prisma.user.delete({
+      where: { id },
+    });
+  }
+
+  static async update_ADMIN(
+    id: UserIdType,
+    data: Partial<UpdateProfileType & { credits: number; role: any; isVerified: boolean }>
+  ): Promise<UserWithoutPasswordType> {
+    const updateData: any = {
+      name: data.name,
+      email: data.email,
+      credits: data.credits,
+      role: data.role,
+      isVerified: data.isVerified,
+    };
+
+    if (data.password && data.password.length > 0) {
+      const saltRounds = 10;
+      updateData.password = await bcrypt.hash(data.password, saltRounds);
+    }
+
+    const user = await prisma.user.update({
+      where: { id },
+      data: updateData,
+    });
+
+    const { password, ...userWithoutPassword } = user;
+
+    return userWithoutPassword;
+  }
+
   static async findById(id: string): Promise<UserWithoutPasswordType> {
     const user = await prisma.user.findUnique({
       where: { id },

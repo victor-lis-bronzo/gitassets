@@ -29,7 +29,7 @@ export class UserCardService {
         template: {
           include: {
             category: true,
-          }
+          },
         },
       },
     });
@@ -206,9 +206,10 @@ export class UserCardService {
     });
   }
 
-  static async getGuestCardSvgData(
-    userCardId: UserCardIdType,
-  ): Promise<{ svgContent: string }> {
+  static async getGuestCardSvgData(userCardId: UserCardIdType): Promise<{
+    svgTemplate: string;
+    data: Record<string, string | number | boolean | null>;
+  }> {
     const userCard = await prisma.userCard.findUnique({
       where: { id: userCardId },
       include: {
@@ -225,15 +226,9 @@ export class UserCardService {
         ? JSON.parse(userCard.data)
         : userCard.data;
 
-    const refinedSvg = userCard.template.svgContent.replace(
-      /\{\{(.*?)\}\}/g,
-      (_, key) => {
-        return cardData[key.trim()] || "";
-      },
-    );
-
     return {
-      svgContent: refinedSvg,
+      svgTemplate: userCard.template.svgContent,
+      data: cardData,
     };
   }
 }

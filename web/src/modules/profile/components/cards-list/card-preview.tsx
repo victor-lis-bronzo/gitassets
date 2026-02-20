@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { toast } from "sonner";
-import { CopyIcon, PencilSimpleIcon } from "@phosphor-icons/react/dist/ssr";
+import { CopyIcon, PencilSimpleIcon, TrashIcon } from "@phosphor-icons/react/dist/ssr";
 import { Button } from "@/components/ui/button";
 import { UserCardType } from "@gitassets/packages";
 import SvgCard from "@/components/svg-card";
+import { ConfirmDialog } from "@/modules/confirm-dialog";
+import { deleteCardAction } from "@/app/(authenticated)/profile/_actions/delete-card";
 
 interface CardPreviewProps {
   card: UserCardType;
@@ -50,6 +52,28 @@ export function CardPreview({ card }: CardPreviewProps) {
         >
           <CopyIcon size={20} />
         </Button>
+
+        <ConfirmDialog.Root>
+          <ConfirmDialog.Trigger>
+            <Button
+              size="icon"
+              variant="outline"
+              className="h-10 w-10 rounded-full border-destructive/20 bg-background text-destructive hover:bg-destructive hover:text-destructive-foreground shadow-lg translate-y-4 group-hover:translate-y-0 transition-transform duration-200 delay-150"
+              title="Excluir Card"
+            >
+              <TrashIcon size={20} />
+            </Button>
+          </ConfirmDialog.Trigger>
+
+          <ConfirmDialog.Content
+            title={`Deletar "${card.template.name}"?`}
+            description="Essa ação é irreversível e o card será removido permanentemente de sua conta. Os créditos gastos não serão reembolsados."
+            confirmLabel="Sim, deletar"
+            action={async () => {
+              await deleteCardAction({ id: card.id });
+            }}
+          />
+        </ConfirmDialog.Root>
       </div>
     </div>
   );

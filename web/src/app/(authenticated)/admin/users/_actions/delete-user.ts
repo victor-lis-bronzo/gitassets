@@ -1,0 +1,21 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { UserIdType } from "@gitcards/packages";
+import { UserService } from "@gitcards/core";
+
+export async function deleteUserAction({
+  id,
+}: {
+  id: UserIdType;
+}) {
+  await UserService.delete(id)
+  .then(() => {
+    revalidatePath("/admin/users");
+    return { success: true };
+  })
+  .catch((e) => {
+    console.error(e)
+    return { success: false }
+  })
+}

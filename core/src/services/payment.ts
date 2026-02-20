@@ -33,7 +33,7 @@ function mapMercadoPagoStatus(status: string): PaymentStatusType {
 export class PaymentService {
   static async create(
     userId: UserIdType,
-    data: CreatePaymentType
+    data: CreatePaymentType,
   ): Promise<PaymentType> {
     const payment = await prisma.payment.create({
       data: {
@@ -47,7 +47,7 @@ export class PaymentService {
 
   static async findById(
     id: PaymentIdType,
-    userId: UserIdType
+    userId: UserIdType,
   ): Promise<PaymentType> {
     const payment = await prisma.payment.findUnique({
       where: { id, userId },
@@ -61,7 +61,7 @@ export class PaymentService {
   }
 
   static async findById_INTERNAL_USE_ONLY(
-    id: PaymentIdType
+    id: PaymentIdType,
   ): Promise<PaymentType> {
     const payment = await prisma.payment.findUnique({
       where: { id },
@@ -79,6 +79,52 @@ export class PaymentService {
     return payments.map((payment: any) => PaymentSchema.parse(payment));
   }
 
+  static async findMany_ADMIN(): Promise<AdminPaymentType[]> {
+    const payments = await prisma.payment.findMany({
+      include: {
+        user: { select: { id: true, email: true, name: true } },
+        creditPackage: { select: { id: true, name: true } },
+      },
+      orderBy: { createdAt: "desc" },
+    });
+    return payments.map((payment: any) => AdminPaymentSchema.parse(payment));
+  }
+
+  static async findById_ADMIN(id: PaymentIdType): Promise<AdminPaymentType> {
+    const payment = await prisma.payment.findUnique({
+      where: { id },
+      include: {
+        user: { select: { id: true, email: true, name: true } },
+        creditPackage: { select: { id: true, name: true } },
+      },
+    });
+
+    if (!payment) {
+      throw new NotFoundError("Payment not found");
+    }
+
+    return AdminPaymentSchema.parse(payment);
+  }
+
+  static async update_ADMIN(
+    id: PaymentIdType,
+    data: Partial<UpdatePaymentType>,
+  ): Promise<PaymentType> {
+    const payment = await prisma.payment.update({
+      where: { id },
+      data: { ...data } as Prisma.PaymentUncheckedUpdateInput,
+    });
+
+    // if (data.status === PaymentStatus.APPROVED) {
+    //   const creditPackage = await CreditPackageService.findById({
+    //     id: payment.creditPackageId,
+    //   });
+    //   await UserService.addCredits(payment.userId, creditPackage.credits);
+    // }
+
+    return PaymentSchema.parse(payment);
+  }
+
   static async findManyByUserId(userId: UserIdType): Promise<PaymentType[]> {
     const payments = await prisma.payment.findMany({
       where: { userId },
@@ -90,7 +136,7 @@ export class PaymentService {
   static async update(
     id: PaymentIdType,
     userId: UserIdType,
-    data: Partial<UpdatePaymentType>
+    data: Partial<UpdatePaymentType>,
   ): Promise<PaymentType> {
     await PaymentService.findById(id, userId);
 
@@ -104,23 +150,15 @@ export class PaymentService {
 
   static async updateStatus(
     paymentGatewayId: string,
-    data: UpdatePaymentType
+    data: UpdatePaymentType,
   ): Promise<PaymentType> {
-    const existingPayment = await PaymentService.findByPaymentGatewayId(
-      paymentGatewayId
-    );
+    const existingPayment =
+      await PaymentService.findByPaymentGatewayId(paymentGatewayId);
 
     const payment = await prisma.payment.update({
       where: { id: existingPayment.id },
       data: { ...data } as Prisma.PaymentUncheckedUpdateInput,
     });
-
-    if (payment.status === PaymentStatus.APPROVED) {
-      const creditPackage = await CreditPackageService.findById({
-        id: payment.creditPackageId
-      });
-      await UserService.addCredits(payment.userId, creditPackage.credits);
-    }
 
     return PaymentSchema.parse(payment);
   }
@@ -156,21 +194,11 @@ export class PaymentService {
       },
     });
 
-    if (newStatus === PaymentStatus.APPROVED) {
-      const creditPackage = await CreditPackageService.findById({
-        id: updatedPayment.creditPackageId
-      });
-      await UserService.addCredits(
-        updatedPayment.userId,
-        creditPackage.credits
-      );
-    }
-
     return PaymentSchema.parse(updatedPayment);
   }
 
   static async findByPaymentGatewayId(
-    paymentGatewayId: string
+    paymentGatewayId: string,
   ): Promise<PaymentType> {
     const payment = await prisma.payment.findUnique({
       where: { paymentGatewayId },
