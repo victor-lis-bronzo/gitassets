@@ -3,7 +3,7 @@
 # Frontend (Web)
 server {
     listen 80;
-    server_name ${GITCARDS_WEB_DOMAIN};
+    server_name ${GITASSETS_WEB_DOMAIN};
 
     location / {
         proxy_pass http://web:3000;
@@ -22,7 +22,7 @@ server {
 # API
 server {
     listen 80;
-    server_name ${GITCARDS_API_DOMAIN};
+    server_name ${GITASSETS_API_DOMAIN};
 
     location / {
         proxy_pass http://api:3435;

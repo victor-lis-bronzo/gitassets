@@ -1,7 +1,7 @@
 # Bloco HTTP - Redireciona tudo para HTTPS (exceto validação do Certbot)
 server {
     listen 80;
-    server_name ${GITCARDS_WEB_DOMAIN} ${GITCARDS_API_DOMAIN};
+    server_name ${GITASSETS_WEB_DOMAIN} ${GITASSETS_API_DOMAIN};
 
     # Necessário para renovação automática do certificado no futuro
     location /.well-known/acme-challenge/ {
@@ -17,7 +17,7 @@ server {
 # Bloco HTTPS - API
 server {
     listen 443 ssl;
-    server_name ${GITCARDS_API_DOMAIN};
+    server_name ${GITASSETS_API_DOMAIN};
 
     ssl_certificate /etc/letsencrypt/live/gitassets.victorlisbronzo.me/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/gitassets.victorlisbronzo.me/privkey.pem;
@@ -38,7 +38,7 @@ server {
 # Bloco HTTPS - Frontend (Web)
 server {
     listen 443 ssl;
-    server_name ${GITCARDS_WEB_DOMAIN};
+    server_name ${GITASSETS_WEB_DOMAIN};
 
     # Caminhos para o certificado gerado
     ssl_certificate /etc/letsencrypt/live/gitassets.victorlisbronzo.me/fullchain.pem;
