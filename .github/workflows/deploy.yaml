@@ -62,6 +62,9 @@ jobs:
             echo "🚀 Subindo a aplicação com a nova versão..."
             docker compose up -d --remove-orphans
 
+            echo "✅ Deploy concluído, reiniciando Nginx para garantir que as novas variáveis de ambiente sejam aplicadas..."
+            docker compose restart nginx
+
             echo "🧹 Limpeza pós-deploy para proteger o SSD..."
             # docker builder prune -f 
             # docker image prune -f

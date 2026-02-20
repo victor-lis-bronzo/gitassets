@@ -101,7 +101,6 @@ services:
   nginx:
     container_name: gitcards_nginx
     image: nginx
-    restart: unless-stopped
     ports:
       - "80:80"
       - "443:443"
