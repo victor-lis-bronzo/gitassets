@@ -1,5 +1,5 @@
-import { PaymentService } from "@gitcards/core";
-import { AdminPaymentType } from "@gitcards/packages";
+import { PaymentService } from "@gitassets/core";
+import { AdminPaymentType } from "@gitassets/packages";
 import { PageHeader } from "@/modules/page-header";
 import { redirect } from "next/navigation";
 import { Badge } from "@/components/ui/badge";

@@ -1,9 +1,9 @@
 "use server";
 
-import { UserService } from "@gitcards/core";
+import { UserService } from "@gitassets/core";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { userRole } from "@gitcards/packages";
+import { userRole } from "@gitassets/packages";
 
 const UpdateUserAdminFormSchema = z.object({
   id: z.string(),

@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/form";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
-import { UserWithoutPasswordType, userRole } from "@gitcards/packages";
+import { UserWithoutPasswordType, userRole } from "@gitassets/packages";
 import { z } from "zod";
 import updateUserAdminAction from "../../_actions/update-user";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";

@@ -121,7 +121,7 @@ export function LayoutWrapper({ children }: LayoutWrapperProps) {
 
         <Footer.Bottom>
           <p>
-            © {new Date().getFullYear()} Git Assets. Todos os direitos reservados.
+            © {new Date().getFullYear()} Git Assets. Todos os direitos reservados. Criado e desenvolvido por Victor Lis Bronzo.
           </p>
           <div className="flex gap-4">
             <Footer.Link

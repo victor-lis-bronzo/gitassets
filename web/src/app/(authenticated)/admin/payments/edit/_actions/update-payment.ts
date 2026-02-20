@@ -1,9 +1,9 @@
 "use server";
 
-import { PaymentService } from "@gitcards/core";
+import { PaymentService } from "@gitassets/core";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { PaymentStatusSchema, PaymentSchema } from "@gitcards/packages";
+import { PaymentStatusSchema, PaymentSchema } from "@gitassets/packages";
 
 const UpdatePaymentFormSchema = z.object({
   id: PaymentSchema.shape.id,

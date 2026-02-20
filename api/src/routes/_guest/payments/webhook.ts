@@ -18,7 +18,7 @@ export async function creditPackageWebhook(app: FastifyTypedInstance) {
         headers: PaymentSignatureSchema,
         body: PaymentWebhookSchema,
         response: {
-          204: z.null(),
+          204: z.string(),
         },
       },
     },
@@ -53,7 +53,7 @@ export async function creditPackageWebhook(app: FastifyTypedInstance) {
         console.log(`Payment ${mpPayment.id} approved. The client session should be reloaded.`);
       }
 
-      return reply.status(204).send();
+      return reply.status(204).send("OK");
     }
   );
 }

@@ -1,8 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { UserIdType } from "@gitcards/packages";
-import { UserService } from "@gitcards/core";
+import { UserIdType } from "@gitassets/packages";
+import { UserService } from "@gitassets/core";
 
 export async function deleteUserAction({
   id,

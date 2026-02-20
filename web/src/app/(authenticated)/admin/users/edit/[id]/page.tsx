@@ -1,5 +1,5 @@
-import { UserService } from "@gitcards/core";
-import { UserWithoutPasswordType } from "@gitcards/packages";
+import { UserService } from "@gitassets/core";
+import { UserWithoutPasswordType } from "@gitassets/packages";
 import { PageHeader } from "@/modules/page-header"; 
 import { UpdateUserForm } from "../_components/update-user-form";
 import { redirect } from "next/navigation";

@@ -1,5 +1,5 @@
-import { PaymentService } from "@gitcards/core";
-import { AdminPaymentType } from "@gitcards/packages";
+import { PaymentService } from "@gitassets/core";
+import { AdminPaymentType } from "@gitassets/packages";
 import { PageHeader } from "@/modules/page-header"; 
 import { UpdatePaymentForm } from "../_components/update-payment-form";
 import { redirect } from "next/navigation";

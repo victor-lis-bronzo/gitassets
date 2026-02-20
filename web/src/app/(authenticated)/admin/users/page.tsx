@@ -3,8 +3,8 @@ import { Button } from "@/components/ui/button";
 import { DataTableColumn } from "@/modules/data-table";
 import { createDataTable } from "@/modules/data-table/factory";
 
-import { UserService } from "@gitcards/core";
-import { UserWithoutPasswordType } from "@gitcards/packages";
+import { UserService } from "@gitassets/core";
+import { UserWithoutPasswordType } from "@gitassets/packages";
 import { PenIcon, EyeIcon, TrashIcon } from "@phosphor-icons/react/dist/ssr";
 
 import { DataTable } from "@/modules/data-table";

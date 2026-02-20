@@ -3,8 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { getServerSession } from "next-auth";
 import { nextAuthOptions } from "@/app/api/auth/[...nextauth]/auth";
-import { UserCardType } from "@gitcards/packages";
-import { UserCardService } from "@gitcards/core";
+import { UserCardType } from "@gitassets/packages";
+import { UserCardService } from "@gitassets/core";
 
 export async function deleteCardAction({
   id,

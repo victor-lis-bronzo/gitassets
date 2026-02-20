@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/form";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
-import { PaymentStatusSchema, PaymentSchema, AdminPaymentType } from "@gitcards/packages";
+import { PaymentStatusSchema, PaymentSchema, AdminPaymentType } from "@gitassets/packages";
 import { z } from "zod";
 import updatePaymentAction from "../../_actions/update-payment";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
