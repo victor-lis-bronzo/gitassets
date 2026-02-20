@@ -24,12 +24,11 @@ export default async function MarketplacePage({
   const searchFilter = typeof params.q === "string" ? params.q : undefined;
 
   const [categories, cardTemplates] = await Promise.all([
-    CardTemplateCategoryService.findMany({
-      visibility: "PUBLIC",
-    }),
+    CardTemplateCategoryService.findMany(),
     CardTemplateService.findMany({
       categoryId: categoryFilter,
       query: searchFilter,
+      visibility: "PUBLIC",
     }),
   ]);
 
