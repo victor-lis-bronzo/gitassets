@@ -4,15 +4,15 @@ import { NotFoundError } from "@errors/not-found";
 import {
   PaymentIdType,
   PaymentSchema,
+  AdminPaymentSchema,
   PaymentType,
   CreatePaymentType,
   UpdatePaymentType,
   PaymentStatusType,
+  AdminPaymentType
 } from "@gitassets/packages";
 
 import { UserIdType } from "@gitassets/packages";
-import { UserService } from "./user";
-import { CreditPackageService } from "./credit-package";
 
 function mapMercadoPagoStatus(status: string): PaymentStatusType {
   switch (status) {
