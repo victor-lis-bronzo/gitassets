@@ -57,7 +57,7 @@ jobs:
 
             echo "🔨 2/2 Construindo as imagens finais (Web, API, Migrator)..."
             # Agora ele compila o resto em segundos
-            docker compose build -d --remove-orphans
+            docker compose build --remove-orphans
 
             echo "🚀 Subindo a aplicação com a nova versão..."
             docker compose up -d
