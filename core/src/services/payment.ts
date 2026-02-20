@@ -8,6 +8,8 @@ import {
   CreatePaymentType,
   UpdatePaymentType,
   PaymentStatusType,
+  AdminPaymentSchema,
+  AdminPaymentType,
 } from "@gitcards/packages";
 
 import { UserIdType } from "@gitcards/packages";
@@ -77,6 +79,53 @@ export class PaymentService {
   static async findMany(): Promise<PaymentType[]> {
     const payments = await prisma.payment.findMany();
     return payments.map((payment: any) => PaymentSchema.parse(payment));
+  }
+
+  static async findMany_ADMIN(): Promise<AdminPaymentType[]> {
+    const payments = await prisma.payment.findMany({
+      include: {
+        user: { select: { id: true, email: true, name: true } },
+        creditPackage: { select: { id: true, name: true } },
+      },
+      orderBy: { createdAt: "desc" },
+    });
+    return payments.map((payment: any) => AdminPaymentSchema.parse(payment));
+  }
+
+  static async findById_ADMIN(id: PaymentIdType): Promise<AdminPaymentType> {
+    const payment = await prisma.payment.findUnique({
+      where: { id },
+      include: {
+        user: { select: { id: true, email: true, name: true } },
+        creditPackage: { select: { id: true, name: true } },
+      },
+    });
+
+    if (!payment) {
+      throw new NotFoundError("Payment not found");
+    }
+
+    return AdminPaymentSchema.parse(payment);
+  }
+
+  static async update_ADMIN(
+    id: PaymentIdType,
+    data: Partial<UpdatePaymentType>
+  ): Promise<PaymentType> {
+    const payment = await prisma.payment.update({
+      where: { id },
+      data: { ...data } as Prisma.PaymentUncheckedUpdateInput,
+    });
+
+    // If status changed to APPROVED, add credits
+    if (data.status === PaymentStatus.APPROVED) {
+      const creditPackage = await CreditPackageService.findById({
+        id: payment.creditPackageId
+      });
+      await UserService.addCredits(payment.userId, creditPackage.credits);
+    }
+
+    return PaymentSchema.parse(payment);
   }
 
   static async findManyByUserId(userId: UserIdType): Promise<PaymentType[]> {
@@ -156,15 +205,15 @@ export class PaymentService {
       },
     });
 
-    if (newStatus === PaymentStatus.APPROVED) {
-      const creditPackage = await CreditPackageService.findById({
-        id: updatedPayment.creditPackageId
-      });
-      await UserService.addCredits(
-        updatedPayment.userId,
-        creditPackage.credits
-      );
-    }
+    // if (newStatus === PaymentStatus.APPROVED) {
+    //   const creditPackage = await CreditPackageService.findById({
+    //     id: updatedPayment.creditPackageId
+    //   });
+    //   await UserService.addCredits(
+    //     updatedPayment.userId,
+    //     creditPackage.credits
+    //   );
+    // }
 
     return PaymentSchema.parse(updatedPayment);
   }
