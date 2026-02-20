@@ -53,7 +53,7 @@ jobs:
             
             echo "🏗️  1/2 Construindo a Imagem Base via Compose..."
             # Força o Compose a buildar SÓ a base primeiro
-            docker compose build gitcards-base
+            docker compose build base
 
             echo "🔨 2/2 Construindo as imagens finais (Web, API, Migrator)..."
             # Agora ele compila o resto em segundos
