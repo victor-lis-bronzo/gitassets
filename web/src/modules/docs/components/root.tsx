@@ -36,7 +36,7 @@ export function DocsRoot() {
             <>
               Como funciona o{" "}
               <strong className="text-white">
-                Git <span className="text-primary">Cards</span>
+                Git <span className="text-primary">Assets</span>
               </strong>
               ?
             </>
