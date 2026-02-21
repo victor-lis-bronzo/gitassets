@@ -20,7 +20,9 @@ import { authenticate } from "./middlewares/authenticate";
 import { GuestRoutes } from "./routes/_guest";
 import { CreditPackagesRoutes } from "./routes/credit-packages";
 
-export const app = fastify();
+export const app = fastify({
+  bodyLimit: 50 * 1024 * 1024,
+});
 
 app.register(cors, {
   origin: env.CORS_ORIGIN,

@@ -33,6 +33,9 @@ const nextConfig: NextConfig = {
     config.externals = [...(config.externals || []), "@prisma/client"];
     return config;
   },
+  serverActions: {
+    bodySizeLimit: "50mb",
+  },
   // turbopack: {
   //   root: "../"
   // }
