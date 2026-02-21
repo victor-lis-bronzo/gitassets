@@ -194,6 +194,25 @@ export class PaymentService {
       },
     });
 
+    if (newStatus === PaymentStatus.APPROVED) {
+      const creditPackage = await prisma.creditPackage.findUnique({
+        where: { id: payment.creditPackageId },
+      });
+
+      await prisma.user.update({
+        where: { id: payment.userId },
+        data: {
+          credits: {
+            increment: creditPackage!.credits,
+          },
+        },
+      });
+
+      console.log(
+        `Payment ${payment.id} approved. Added ${creditPackage!.credits} credits to user ${payment.userId}.`,
+      )
+    }
+
     return PaymentSchema.parse(updatedPayment);
   }
 

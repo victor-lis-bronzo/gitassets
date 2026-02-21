@@ -43,17 +43,19 @@ export async function creditPackageWebhook(app: FastifyTypedInstance) {
         const mpPayment = await MercadoPagoService.getPayment({
           payment_id: data.id,
         });
-        
+
         await PaymentService.processWebhookUpdate({
           externalReference: mpPayment.external_reference,
           status: mpPayment.status,
           paymentGatewayId: mpPayment.id.toString(),
         });
 
-        console.log(`Payment ${mpPayment.id} approved. The client session should be reloaded.`);
+        console.log(
+          `Payment ${mpPayment.id} approved. The client session should be reloaded.`,
+        );
       }
 
       return reply.status(204).send("OK");
-    }
+    },
   );
 }
