@@ -15,8 +15,11 @@ import {
 import { SignInSchema, SignInType } from "@gitassets/packages"
 import { ArrowRight } from "lucide-react"
 import { signIn } from "next-auth/react"
+import { useSearchParams } from "next/navigation"
 
 export function SignInForm() {
+  const searchParams = useSearchParams();
+
   const form = useForm<SignInType>({
     resolver: zodResolver(SignInSchema as any),
     defaultValues: {
@@ -29,7 +32,7 @@ export function SignInForm() {
     signIn("credentials", {
       email: data.email,
       password: data.password,
-      callbackUrl: "/",
+      callbackUrl: searchParams.get("callbackUrl") || "/",
     })
   }
 

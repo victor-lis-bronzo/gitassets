@@ -4,8 +4,10 @@ import { useEffect, useState } from "react";
 import { signOut } from "next-auth/react";
 import { Loader2, HeartCrack } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useSearchParams } from "next/navigation";
 
 export default function SignOutPage() {
+  const searchParams = useSearchParams();
   const [isRedirecting, setIsRedirecting] = useState(false);
 
   useEffect(() => {
@@ -13,7 +15,7 @@ export default function SignOutPage() {
       setIsRedirecting(true);
       await signOut({
         redirect: true,
-        callbackUrl: "/login",
+        callbackUrl: searchParams.get("callbackUrl") || "/login",
       });
     }, 2000);
 

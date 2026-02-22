@@ -5,7 +5,7 @@ import { ShoppingCart, Loader2 } from "lucide-react";
 import { CardTemplateType } from "@gitassets/packages";
 import { buyCardTemplate } from "../actions/buy-card-template";
 import { useTransition } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useSession } from "next-auth/react";
 
@@ -17,6 +17,15 @@ export default function AcquireCardTemplateButton({
   const [isPending, startTransition] = useTransition();
   const { update } = useSession();
   const router = useRouter();
+  const path = usePathname();
+
+  const handleButtonMessage = () => {
+    if (cardTemplate.creditCost > 1000) {
+      return isPending ? `...` : `Adquirir `;
+    } else {
+      return isPending ? `Processando...` : "Adquirir modelo";
+    }
+  }
 
   const handleAcquire = () => {
     startTransition(async () => {
@@ -31,7 +40,7 @@ export default function AcquireCardTemplateButton({
       } else {
         toast.error(response.message);
         if (response.path) {
-          router.push(response.path);
+          router.push(`${response.path}?callbackUrl=${encodeURIComponent(path)}`);
         }
       }
     });
@@ -41,7 +50,7 @@ export default function AcquireCardTemplateButton({
     <Button
       onClick={handleAcquire}
       disabled={isPending}
-      className="font-semibold shadow-sm"
+      className="font-semibold shadow-sm hover:bg-primary/80"
       size="default"
     >
       {isPending ? (
@@ -49,7 +58,7 @@ export default function AcquireCardTemplateButton({
       ) : (
         <ShoppingCart className="size-4 text-background fill-background/10" />
       )}
-      <span>{isPending ? "Processando..." : "Adquirir modelo"}</span>
+      <span>{handleButtonMessage()}</span>
     </Button>
   );
 }

@@ -14,7 +14,7 @@ export async function buyCardTemplate({
   cardTemplateId,
 }: {
   cardTemplateId: CardTemplateIdType;
-}) {
+}): Promise<BuyCardTemplateResponse> {
   try {
     const session = await getServerSession(nextAuthOptions);
 

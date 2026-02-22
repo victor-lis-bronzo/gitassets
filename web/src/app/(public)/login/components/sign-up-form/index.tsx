@@ -16,10 +16,12 @@ import { SignUpSchema, SignUpType } from "@gitassets/packages"
 import { ArrowRight, User, Mail, Lock } from "lucide-react"
 import SignUpAction from "./actions/sign-up"
 import { toast } from "sonner"
-import { useRouter } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 
 export function SignUpForm() {
+  const searchParams = useSearchParams();
   const router = useRouter()
+
   const form = useForm<SignUpType>({
     resolver: zodResolver(SignUpSchema as any),
     defaultValues: {
@@ -35,7 +37,7 @@ export function SignUpForm() {
 
       if (result.success) {
         toast.success(result.message || "Conta criada com sucesso! Faça login para continuar.")
-        router.push("/login")
+        router.push(`/login?callbackUrl=${encodeURIComponent(searchParams.get("callbackUrl") || "/")}`);
       } else {
         if (result.error) {
           toast.error(result.error)

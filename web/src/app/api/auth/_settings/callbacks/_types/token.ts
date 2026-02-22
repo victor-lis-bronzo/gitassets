@@ -1,13 +1,8 @@
 import { UserType } from "@gitassets/packages";
 
-export type TokenType = {
+export type TokenType = UserType & {
   sub: UserType["id"];
   accessToken: string;
-  id: UserType["id"];
-  name: UserType["name"];
-  email: UserType["email"];
-  credits: UserType["credits"];
-  role: UserType["role"];
   iat: number;
   exp: number;
   jti: string;
