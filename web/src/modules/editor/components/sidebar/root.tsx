@@ -18,7 +18,7 @@ export function EditorSidebar({ className, children }: EditorSidebarProps) {
         save();
       }}
       className={cn(
-        "w-80 md:w-96 border-l border-border bg-card flex flex-col z-20 shadow-xl overflow-y-auto",
+        "w-80 md:w-96 border-l border-border bg-card flex flex-col z-20 shadow-xl overflow-y-auto max-md:w-full",
         className,
       )}
     >

@@ -13,7 +13,7 @@ export function EditorRoot({
 }: EditorRootProps) {
   return (
     <EditorProvider initialFields={initialFields} onSave={onSave}>
-      <div className={cn("flex w-full max-h-svh overflow-hidden", className)}>
+      <div className={cn("flex w-full max-h-svh overflow-hidden max-md:flex-col-reverse max-md:overflow-auto", className)}>
         {children}
       </div>
     </EditorProvider>

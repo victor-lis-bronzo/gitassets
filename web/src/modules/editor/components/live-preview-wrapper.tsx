@@ -5,9 +5,10 @@ import { CardTemplateType } from "@gitassets/packages";
 
 type LivePreviewWrapperProps = {
   svgContent: CardTemplateType["svgContent"];
+  className?: string;
 };
 
-export function LivePreviewWrapper({ svgContent }: LivePreviewWrapperProps) {
+export function LivePreviewWrapper({ svgContent, className }: LivePreviewWrapperProps) {
   const { fields } = useEditor();
-  return <SvgCard svg={svgContent} fields={fields} />;
+  return <SvgCard svg={svgContent} fields={fields} className={className} />;
 }

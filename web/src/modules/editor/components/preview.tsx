@@ -28,7 +28,7 @@ export function EditorPreview({ className, children }: EditorPreviewProps) {
   return (
     <div
       className={cn(
-        "flex-1 bg-muted/10 relative flex items-center justify-center p-8 overflow-hidden",
+        "flex-1 bg-muted/10 relative flex items-center justify-center p-8 overflow-hidden rounded-lg",
         className,
       )}
     >
@@ -50,7 +50,7 @@ export function EditorPreview({ className, children }: EditorPreviewProps) {
         }}
       />
 
-      <div className="relative z-10 shadow-2xl shadow-black/50 transition-all duration-300">
+      <div className="relative z-10 shadow-2xl shadow-black/50 transition-all duration-300 max-md:my-40 max-md:shadow-none">
         {children ? (
           children
         ) : (

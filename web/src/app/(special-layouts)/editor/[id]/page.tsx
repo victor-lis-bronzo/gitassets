@@ -49,7 +49,7 @@ export default async function EditorPage({ params }: EditorPageProps) {
     <Editor.Root initialFields={userCard.data as any} onSave={saveCard}>
       <Editor.Sidebar />
       <Editor.Preview>
-        <LivePreviewWrapper svgContent={userCard.template.svgContent} />
+        <LivePreviewWrapper svgContent={userCard.template.svgContent} className="lg:w-lg max-lg:w-sm max-md:w-7/12 max-md:min-w-72 max-md:mx-auto" />
       </Editor.Preview>
     </Editor.Root>
   );
