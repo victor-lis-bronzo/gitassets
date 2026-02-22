@@ -15,10 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "Git Assets - Melhore o seu perfil do GitHub",
-    template: "%s | Git Assets"
-  },
+  title: "Git Assets - Melhore o seu perfil do GitHub",
   description: "A plataforma ideal para criar e partilhar os seus cartões de perfil do GitHub. Desenvolvido por Victor Lis Bronzo.",
   keywords: ["Git Assets", "GitHub profile", "readme stats", "Victor Lis Bronzo", "portfólio dev"],
   authors: [
