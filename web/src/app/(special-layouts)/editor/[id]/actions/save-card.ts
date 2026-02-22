@@ -47,7 +47,9 @@ export default async function SaveCardAction({
     await UserCardService.update({
       id,
       userId: session.user.id,
-      data: result.data,
+      data: {
+        data: result.data.data,
+      },
     });
     return {
       success: true,
