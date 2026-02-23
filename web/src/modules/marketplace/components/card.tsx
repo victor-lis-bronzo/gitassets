@@ -68,10 +68,8 @@ export function MarketplaceCard({ data, className }: MarketplaceCardProps) {
                 {data.description || "Sem descrição disponível para este modelo."}
               </p>
             </TooltipTrigger>
-            <TooltipContent>
-              <p className="text-sm text-muted-foreground line-clamp-3">
+            <TooltipContent className="bg-background text-sm text-foreground line-clamp-3">
                 {data.description || "Sem descrição disponível para este modelo."}
-              </p>
             </TooltipContent>
           </Tooltip>
         </CardContent>

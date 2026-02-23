@@ -77,7 +77,7 @@ export function LayoutWrapper({ children }: LayoutWrapperProps) {
 
               <Header.Menu.Separator />
 
-              <Header.Action.Signed href="/">
+              <Header.Action.Signed href="/profile">
                 <UserCircle2 className="mr-2 size-4.5" />
                 <span>Perfil</span>
               </Header.Action.Signed>
