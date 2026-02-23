@@ -25,7 +25,7 @@ export function CardInfo({ name, description }: CardInfoProps) {
             {description || "Sem descrição disponível."}
           </p>
         </TooltipTrigger>
-        <TooltipContent className="bg-background text-sm text-foreground line-clamp-3">
+        <TooltipContent className="bg-background text-sm text-foreground line-clamp-3 max-w-40 text-wrap">
           {description || "Sem descrição disponível para este modelo."}
         </TooltipContent>
       </Tooltip>
