@@ -7,6 +7,7 @@ import {
   LayoutIcon,
   ChartLineUpIcon,
   UsersIcon,
+  TagIcon,
 } from "@phosphor-icons/react/dist/ssr";
 
 import {
@@ -28,6 +29,16 @@ const adminModules = [
     color: "text-blue-500",
     bgColor: "bg-blue-500/10",
     borderColor: "hover:border-blue-500/50",
+  },
+  {
+    title: "Categorias",
+    description:
+      "Organize seus templates por categorias (ex: Frontend, Backend, Github, etc).",
+    href: "/admin/categories",
+    icon: TagIcon,
+    color: "text-pink-500",
+    bgColor: "bg-pink-500/10",
+    borderColor: "hover:border-pink-500/50",
   },
   {
     title: "Pacotes de Créditos",
