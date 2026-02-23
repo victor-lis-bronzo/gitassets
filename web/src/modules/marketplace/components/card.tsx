@@ -4,12 +4,18 @@ import {
   CardFooter,
   CardHeader,
 } from "@/components/ui/card";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { Coins } from "lucide-react";
 import { CardTemplateWithUserType } from "@gitassets/packages";
 import AcquireCardTemplateButton from "./acquire-card-template-button";
 import SvgCard from "@/components/svg-card";
+
 
 interface MarketplaceCardProps {
   data: CardTemplateWithUserType;
@@ -55,9 +61,17 @@ export function MarketplaceCard({ data, className }: MarketplaceCardProps) {
         </CardHeader>
 
         <CardContent className="px-5 flex-grow">
-          <p className="text-sm text-muted-foreground line-clamp-3">
-            {data.description || "Sem descrição disponível para este modelo."}
-          </p>
+          <Tooltip>
+            {/* @ts-ignore */}
+            <TooltipTrigger asChild>
+              <p className="text-sm text-muted-foreground line-clamp-3">
+                {data.description || "Sem descrição disponível para este modelo."}
+              </p>
+            </TooltipTrigger>
+            <TooltipContent className="bg-background text-sm text-foreground line-clamp-3">
+                {data.description || "Sem descrição disponível para este modelo."}
+            </TooltipContent>
+          </Tooltip>
         </CardContent>
       </div>
 
