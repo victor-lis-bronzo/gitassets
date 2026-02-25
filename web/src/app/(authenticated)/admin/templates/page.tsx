@@ -42,7 +42,7 @@ export default async function MarketplaceAdmin() {
     {
       header: "Descrição",
       accessorKey: "description",
-      className: "text-muted-foreground",
+      className: "text-muted-foreground max-w-40 text-ellipsis overflow-hidden whitespace-nowrap",
     },
     {
       header: "Categoria",

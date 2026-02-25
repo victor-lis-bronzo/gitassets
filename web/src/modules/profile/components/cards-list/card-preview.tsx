@@ -15,7 +15,9 @@ interface CardPreviewProps {
 
 export function CardPreview({ card }: CardPreviewProps) {
   const copyToClipboard = (text: string) => {
-    navigator.clipboard.writeText(text);
+    const randomVersion = Math.random().toString(36).substring(2, 8);
+    const urlWithVersion = `${text}?v=${randomVersion}`;
+    navigator.clipboard.writeText(urlWithVersion);
     toast.success("Link copiado!", {
       description: "A URL do card foi copiada para sua área de transferência.",
     });
