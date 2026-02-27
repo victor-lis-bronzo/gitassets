@@ -1,0 +1,10 @@
+model UserCardCategory {
+  id        String   @id @default(cuid())
+
+  name      String
+
+  userCards UserCard[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
