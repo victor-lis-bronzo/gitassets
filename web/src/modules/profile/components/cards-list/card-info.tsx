@@ -3,7 +3,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
+} from "@/components/ui/tooltip";
 interface CardInfoProps {
   name: UserCardType["template"]["name"];
   description: UserCardType["template"]["description"];
@@ -22,11 +22,12 @@ export function CardInfo({ name, description }: CardInfoProps) {
         {/* @ts-ignore */}
         <TooltipTrigger asChild>
           <p className="text-sm text-muted-foreground line-clamp-2">
-            {description || "Sem descrição disponível."}
+            {description ||
+              "Sem descrição disponível no momento, logo mais teremos."}
           </p>
         </TooltipTrigger>
         <TooltipContent className="bg-background text-sm text-foreground line-clamp-3 max-w-40 text-wrap">
-          {description || "Sem descrição disponível para este modelo."}
+          {description || "Sem descrição disponível no momento."}
         </TooltipContent>
       </Tooltip>
     </div>

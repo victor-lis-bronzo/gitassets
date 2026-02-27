@@ -9,6 +9,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { UserCardCategoryType } from "@gitassets/packages";
+import { FolderIcon } from "@phosphor-icons/react/dist/ssr";
 
 interface CardsFilterProps {
   categories: UserCardCategoryType[];
@@ -41,13 +42,14 @@ export function ProfileCardsFilter({ categories }: CardsFilterProps) {
         <Select value={currentCategory} onValueChange={onCategoryChange}>
           {/* @ts-ignore */}
           <SelectTrigger className="w-[200px]">
-            <SelectValue placeholder="Selecione uma categoria" />
+            <SelectValue placeholder="Selecione uma pasta" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">Todas as suas categorias</SelectItem>
+            <SelectItem value="all">Todas as pastas</SelectItem>
+            <SelectItem value="none">Sem pasta</SelectItem>
             {categories.map((category) => (
               <SelectItem key={category.id} value={category.id}>
-                {category.name}
+                <FolderIcon size={16} /> {category.name}
               </SelectItem>
             ))}
           </SelectContent>

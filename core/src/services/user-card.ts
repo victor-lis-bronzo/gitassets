@@ -64,12 +64,16 @@ export class UserCardService {
     userCardCategoryId,
   }: {
     userId: UserIdType;
-    userCardCategoryId?: UserCardCategoryType["id"];
+    userCardCategoryId?: UserCardCategoryType["id"] | "none";
   }): Promise<GetUserCardsResponseType["userCards"]> {
     const userCards = await prisma.userCard.findMany({
       where: {
         userId: userId,
-        ...(userCardCategoryId ? { categoryId: userCardCategoryId } : {}),
+        ...(userCardCategoryId === "none"
+          ? { categoryId: null }
+          : userCardCategoryId
+            ? { categoryId: userCardCategoryId }
+            : {}),
       },
       include: {
         template: {

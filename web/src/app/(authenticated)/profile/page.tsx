@@ -129,7 +129,7 @@ export default async function ProfilePage({ searchParams }: ProfilePageProps) {
         <Profile.Tabs.List>
           <Profile.Tabs.Trigger value="cards">Meus Cards</Profile.Tabs.Trigger>
           <Profile.Tabs.Trigger value="categories">
-            Minhas Categorias
+            Minhas Pastas
           </Profile.Tabs.Trigger>
           <Profile.Tabs.Trigger value="history">
             Histórico de Compras

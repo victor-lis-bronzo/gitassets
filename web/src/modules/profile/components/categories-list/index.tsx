@@ -68,7 +68,7 @@ export function ProfileCategoriesList({ categories }: CategoriesListProps) {
         <div>
           <h3 className="font-semibold text-lg flex items-center gap-2">
             <FolderIcon className="w-5 h-5" />
-            Minhas Categorias
+            Minhas pastas
           </h3>
           <p className="text-sm text-muted-foreground">
             Organize seus cards em pastas ou projetos.
@@ -79,7 +79,7 @@ export function ProfileCategoriesList({ categories }: CategoriesListProps) {
           disabled={isCreating || isPending}
           className="gap-2"
         >
-          <PlusIcon size={16} /> Nova Categoria
+          <PlusIcon size={16} /> Nova Pasta
         </Button>
       </div>
 
@@ -90,7 +90,7 @@ export function ProfileCategoriesList({ categories }: CategoriesListProps) {
         >
           <Input
             name="name"
-            placeholder="Nome da categoria..."
+            placeholder="Nome da pasta..."
             autoFocus
             disabled={isPending}
             required
