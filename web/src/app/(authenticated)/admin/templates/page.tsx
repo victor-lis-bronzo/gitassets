@@ -4,7 +4,10 @@ import { DataTableColumn } from "@/modules/data-table";
 import { createDataTable } from "@/modules/data-table/factory";
 
 import { CardTemplateService } from "@gitassets/core";
-import { CardTemplateCategoryType, CardTemplateType } from "@gitassets/packages";
+import {
+  CardTemplateCategoryType,
+  CardTemplateType,
+} from "@gitassets/packages";
 import { PenIcon, EyeIcon, TrashIcon } from "@phosphor-icons/react/dist/ssr";
 
 import { DataTable } from "@/modules/data-table";
@@ -17,8 +20,18 @@ type CardTemplateWithCategory = CardTemplateType & {
   replacedSvg?: string;
 };
 
-export default async function MarketplaceAdmin() {
-  const data = await CardTemplateService.findMany();
+export default async function MarketplaceAdmin(props: {
+  searchParams?: Promise<{ [key: string]: string | undefined }>;
+}) {
+  const searchParams = await props.searchParams;
+
+  const data = await CardTemplateService.findMany({
+    query: searchParams?.q?.toLowerCase() || "",
+    categoryId: searchParams?.categoryId || "",
+    creditCost: searchParams?.creditCost
+      ? Number(searchParams?.creditCost)
+      : undefined,
+  });
 
   const formattedData: CardTemplateWithCategory[] = data;
 
@@ -42,7 +55,8 @@ export default async function MarketplaceAdmin() {
     {
       header: "Descrição",
       accessorKey: "description",
-      className: "text-muted-foreground max-w-40 text-ellipsis overflow-hidden whitespace-nowrap",
+      className:
+        "text-muted-foreground max-w-40 text-ellipsis overflow-hidden whitespace-nowrap",
     },
     {
       header: "Categoria",
@@ -121,7 +135,11 @@ export default async function MarketplaceAdmin() {
           </>
         }
       >
-        <CreatedDataTable.Toolbar placeholder="Buscar template..." />
+        <CreatedDataTable.Toolbar
+          placeholder="Buscar template..."
+          searchQuery={searchParams?.q || ""}
+          searchAction="/admin/templates"
+        />
         <CreatedDataTable.Content />
       </CreatedDataTable.Root>
     </div>

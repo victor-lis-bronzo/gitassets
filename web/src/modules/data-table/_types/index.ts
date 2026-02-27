@@ -13,13 +13,10 @@ export type DataTableColumn<T> = {
 // Interface da Store do Zustand
 export type DataTableStore = {
   data: any[];
-  filteredData: any[];
   columns: DataTableColumn<any>[];
-  searchQuery: string;
   isLoading: boolean;
 
   // Actions
-  setSearchQuery: (query: string) => void;
   setData: (data: any[]) => void;
   setColumns: (columns: DataTableColumn<any>[]) => void;
   setIsLoading: (isLoading: boolean) => void;

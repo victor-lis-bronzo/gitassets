@@ -1,30 +1,38 @@
-"use client";
-
+import Form from "next/form";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { useDataTable } from "../providers/store";
+import { Button } from "@/components/ui/button";
+
 interface DataTableToolbarProps {
   placeholder?: string;
+  searchQuery?: string;
+  searchAction?: string;
   children?: React.ReactNode;
 }
 
-export function DataTableToolbar({ placeholder = "Filtrar resultados...", children }: DataTableToolbarProps) {
-  const { searchQuery, setSearchQuery } = useDataTable();
-
+export function DataTableToolbar({
+  placeholder = "Filtrar resultados...",
+  searchQuery = "",
+  searchAction = "",
+  children,
+}: DataTableToolbarProps) {
   return (
     <div className="flex items-center justify-between gap-4">
-      <div className="flex items-center flex-1 max-w-sm relative">
-        <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+      <Form
+        action={searchAction}
+        className="flex items-center flex-1 max-w-sm relative"
+      >
         <Input
+          name="q"
           placeholder={placeholder}
-          value={searchQuery}
-          onChange={(event) => setSearchQuery(event.target.value)}
-          className="pl-9 bg-card border-border/50"
+          defaultValue={searchQuery}
+          className="bg-card border-border/50 mr-1.5"
         />
-      </div>
-      <div className="flex items-center gap-2">
-        {children}
-      </div>
+        <Button type="submit" variant="outline" size="icon">
+          <Search className="h-4 w-4 text-muted-foreground" />
+        </Button>
+      </Form>
+      <div className="flex items-center gap-2">{children}</div>
     </div>
   );
 }

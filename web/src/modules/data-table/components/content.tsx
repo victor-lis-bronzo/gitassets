@@ -9,7 +9,7 @@ import { DataTableHeaderComponent } from "./data-table-header";
 import { DataTableBodyComponent } from "./data-table-body";
 
 export function DataTableContent() {
-  const { filteredData, columns, isLoading } = useDataTable();
+  const { data, columns, isLoading } = useDataTable();
 
   if (isLoading) {
     return (
@@ -23,7 +23,7 @@ export function DataTableContent() {
     <div className="rounded-md border border-border/50 bg-card overflow-hidden">
       <Table>
         <DataTableHeaderComponent columns={columns} />
-        <DataTableBodyComponent filteredData={filteredData} columns={columns} />
+        <DataTableBodyComponent filteredData={data} columns={columns} />
       </Table>
     </div>
   );
