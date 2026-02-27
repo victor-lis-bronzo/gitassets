@@ -1,0 +1,57 @@
+"use client";
+
+import { useRouter, useSearchParams } from "next/navigation";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { UserCardCategoryType } from "@gitassets/packages";
+
+interface CardsFilterProps {
+  categories: UserCardCategoryType[];
+}
+
+export function ProfileCardsFilter({ categories }: CardsFilterProps) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const currentCategory = searchParams.get("category") || "all";
+
+  function onCategoryChange(value: string) {
+    const params = new URLSearchParams(searchParams);
+
+    if (value === "all") {
+      params.delete("category");
+    } else {
+      params.set("category", value);
+    }
+
+    router.push(`?${params.toString()}`);
+  }
+
+  return (
+    <div className="mb-6 flex items-center justify-between">
+      <div className="flex items-center gap-2">
+        <span className="text-sm font-medium text-muted-foreground">
+          Filtrar por:
+        </span>
+        <Select value={currentCategory} onValueChange={onCategoryChange}>
+          <SelectTrigger className="w-[200px]">
+            <SelectValue placeholder="Selecione uma categoria" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">Todas as categorias</SelectItem>
+            {categories.map((category) => (
+              <SelectItem key={category.id} value={category.id}>
+                {category.name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+    </div>
+  );
+}

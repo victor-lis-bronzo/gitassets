@@ -26,7 +26,14 @@ export const metadata: Metadata = {
   title: "Meu Perfil | Git Assets",
 };
 
-export default async function ProfilePage() {
+interface ProfilePageProps {
+  searchParams: Promise<{ category?: string }>;
+}
+
+export default async function ProfilePage({ searchParams }: ProfilePageProps) {
+  const params = await searchParams;
+  const categoryId = params.category;
+
   const session = await getServerSession(nextAuthOptions);
   const user = session?.user;
 
@@ -45,7 +52,10 @@ export default async function ProfilePage() {
     year: "numeric",
   }).format(new Date(user.createdAt));
 
-  const userCards = await UserCardService.findMany(user.id);
+  const userCards = await UserCardService.findMany({
+    userId: user.id,
+    userCardCategoryId: categoryId,
+  });
   const payments = await PaymentService.findManyByUserId(user.id);
   const categories = await UserCardCategoryService.listByUserId({
     userId: user.id,
@@ -127,6 +137,7 @@ export default async function ProfilePage() {
         </Profile.Tabs.List>
 
         <Profile.Tabs.Content value="cards">
+          <Profile.CardsFilter categories={categories} />
           <Profile.CardsList cards={userCards} />
         </Profile.Tabs.Content>
 

@@ -1,6 +1,7 @@
 import prisma from "@gitassets/database";
 import { NotFoundError } from "@errors/not-found";
 import {
+  UserCardCategoryType,
   UserCardIdType,
   UserCardSchema,
   UserCardType,
@@ -58,11 +59,18 @@ export class UserCardService {
     return GetUserCardResponseSchema.parse({ userCard }).userCard;
   }
 
-  static async findMany(
-    userId: UserIdType,
-  ): Promise<GetUserCardsResponseType["userCards"]> {
+  static async findMany({
+    userId,
+    userCardCategoryId,
+  }: {
+    userId: UserIdType;
+    userCardCategoryId?: UserCardCategoryType["id"];
+  }): Promise<GetUserCardsResponseType["userCards"]> {
     const userCards = await prisma.userCard.findMany({
-      where: { userId },
+      where: {
+        userId: userId,
+        ...(userCardCategoryId ? { categoryId: userCardCategoryId } : {}),
+      },
       include: {
         template: {
           include: {

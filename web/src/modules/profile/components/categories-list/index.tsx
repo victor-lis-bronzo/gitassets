@@ -12,11 +12,9 @@ import {
   FolderIcon,
 } from "@phosphor-icons/react";
 import { toast } from "sonner";
-import {
-  createCategoryAction,
-  deleteCategoryAction,
-  updateCategoryAction,
-} from "@/app/(authenticated)/profile/actions/user-card-category";
+import { createCategoryAction } from "@/app/(authenticated)/profile/actions/user-card-category/create";
+import { deleteCategoryAction } from "@/app/(authenticated)/profile/actions/user-card-category/delete";
+import { updateCategoryAction } from "@/app/(authenticated)/profile/actions/user-card-category/update";
 
 interface CategoriesListProps {
   categories: UserCardCategoryType[];

@@ -5,6 +5,8 @@ import { ProfileCardsList } from "./components/cards-list";
 import { ProfileHistoryList } from "./components/history-list";
 import { ProfileCategoriesList } from "./components/categories-list";
 
+import { ProfileCardsFilter } from "./components/cards-filter";
+
 export const Profile = {
   Root: ProfileRoot,
   Header: ProfileHeader,
@@ -12,4 +14,5 @@ export const Profile = {
   CardsList: ProfileCardsList,
   HistoryList: ProfileHistoryList,
   CategoriesList: ProfileCategoriesList,
+  CardsFilter: ProfileCardsFilter,
 };
