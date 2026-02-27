@@ -138,7 +138,7 @@ export default async function ProfilePage({ searchParams }: ProfilePageProps) {
 
         <Profile.Tabs.Content value="cards">
           <Profile.CardsFilter categories={categories} />
-          <Profile.CardsList cards={userCards} />
+          <Profile.CardsList cards={userCards} categories={categories} />
         </Profile.Tabs.Content>
 
         <Profile.Tabs.Content value="categories">

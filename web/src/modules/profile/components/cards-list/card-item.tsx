@@ -2,16 +2,18 @@
 
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { UserCardType } from "@gitassets/packages";
+import { UserCardType, UserCardCategoryType } from "@gitassets/packages";
 import { CardPreview } from "./card-preview";
 import { CardInfo } from "./card-info";
 import { CardMetadata } from "./card-metadata";
+import { CardCategorySelect } from "./card-category-select";
 
 interface CardItemProps {
   card: UserCardType;
+  categories: UserCardCategoryType[];
 }
 
-export function CardItem({ card }: CardItemProps) {
+export function CardItem({ card, categories }: CardItemProps) {
   return (
     <Card className="group relative flex flex-col overflow-hidden border-border/50 bg-card hover:border-primary/50 hover:shadow-lg transition-all duration-300 p-0 pb-4 gap-3">
       <CardPreview card={card} />
@@ -23,6 +25,8 @@ export function CardItem({ card }: CardItemProps) {
         />
 
         <Separator className="bg-border/50 mt-1" />
+
+        <CardCategorySelect card={card} categories={categories} />
 
         <CardMetadata
           createdAt={card.createdAt}

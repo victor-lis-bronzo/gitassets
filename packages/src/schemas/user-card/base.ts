@@ -11,6 +11,7 @@ export const UserCardSchema = z.object({
   createdAt: z.date(),
   updatedAt: z.date(),
   templateId: cardTemplateId,
+  categoryId: z.string().cuid().optional().nullable(),
   template: z.object({
     id: cardTemplateId,
     name: CardTemplateSchema.shape.name,

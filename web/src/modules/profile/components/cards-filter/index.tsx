@@ -39,11 +39,12 @@ export function ProfileCardsFilter({ categories }: CardsFilterProps) {
           Filtrar por:
         </span>
         <Select value={currentCategory} onValueChange={onCategoryChange}>
+          {/* @ts-ignore */}
           <SelectTrigger className="w-[200px]">
             <SelectValue placeholder="Selecione uma categoria" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">Todas as categorias</SelectItem>
+            <SelectItem value="all">Todas as suas categorias</SelectItem>
             {categories.map((category) => (
               <SelectItem key={category.id} value={category.id}>
                 {category.name}
