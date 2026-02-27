@@ -19,6 +19,8 @@ export const publicRoutes = [
 ];
 export const adminRoutes = ["/admin", "/admin/:path*"];
 
+type User = Awaited<ReturnType<typeof UserService.findById>>;
+
 export default async function proxy(req: NextRequest) {
   const pathname = req.nextUrl.pathname;
 
@@ -48,7 +50,16 @@ export default async function proxy(req: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  const dbUser = await UserService.findById(token?.id || "");
+  let dbUser: User | null = null;
+
+  try {
+    dbUser = await UserService.findById(token?.id || "");
+  } catch {
+    const url = new URL("/sign-out", req.nextUrl.origin);
+    url.searchParams.set("callbackUrl", req.nextUrl.pathname);
+    return NextResponse.redirect(url);
+  }
+
   if (token?.updatedAt && dbUser?.updatedAt) {
     const tokenTime = new Date(token.updatedAt).getTime();
     const dbUserTime = new Date(dbUser.updatedAt).getTime();

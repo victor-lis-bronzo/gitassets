@@ -78,8 +78,9 @@ Emprega o Padrão de Separação **_Service-Route_**:
 ### Web (Frontend)
 
 1. **App Router e Server State**: Utiliza a estrutura app/ e o módulo React Query para manutenção inteligente de dados assíncronos.
-2. **Axios Client Centralizado**: A comunicação HTTP ocorre por um `useAPI` que já insere tokens JWT da sessão (via interceptors), dando _signOut_ em 401s.
-3. **Compound Components**: Desenho de componentes complexos usando composições locais e simples (Ex: `<Header.Root>`, `<Header.Logo>`).
+2. **Server Actions (REGRA GERAL)**: O projeto emprega _estritamente_ **Next.js Server Actions** para lidar com mutações e interações que precisam acessar o Backend indiretamente ou o banco de dados. O uso de novas rotas REST (da API) não deve ser o padrão primário para as páginas do Dashboard.
+3. **Axios Client Centralizado**: A comunicação HTTP externa ocorre por um `useAPI` que já insere tokens JWT da sessão (via interceptors), dando _signOut_ em 401s.
+4. **Compound Components**: Desenho de componentes complexos usando composições locais e simples (Ex: `<Header.Root>`, `<Header.Logo>`).
 
 ### Design System e Infra de Proxy
 

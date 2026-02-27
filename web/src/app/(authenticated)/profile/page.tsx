@@ -14,7 +14,11 @@ import { getServerSession } from "next-auth";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 
-import { UserCardService, PaymentService } from "@gitassets/core";
+import {
+  UserCardService,
+  PaymentService,
+  UserCardCategoryService,
+} from "@gitassets/core";
 import { ShieldCheckIcon } from "@phosphor-icons/react/ssr";
 import { isAuthorized } from "@/utils/auth/is-admin";
 
@@ -43,6 +47,9 @@ export default async function ProfilePage() {
 
   const userCards = await UserCardService.findMany(user.id);
   const payments = await PaymentService.findManyByUserId(user.id);
+  const categories = await UserCardCategoryService.listByUserId({
+    userId: user.id,
+  });
 
   const isAdmin = isAuthorized(user);
 
@@ -111,6 +118,9 @@ export default async function ProfilePage() {
       <Profile.Tabs.Root defaultValue="cards">
         <Profile.Tabs.List>
           <Profile.Tabs.Trigger value="cards">Meus Cards</Profile.Tabs.Trigger>
+          <Profile.Tabs.Trigger value="categories">
+            Minhas Categorias
+          </Profile.Tabs.Trigger>
           <Profile.Tabs.Trigger value="history">
             Histórico de Compras
           </Profile.Tabs.Trigger>
@@ -118,6 +128,10 @@ export default async function ProfilePage() {
 
         <Profile.Tabs.Content value="cards">
           <Profile.CardsList cards={userCards} />
+        </Profile.Tabs.Content>
+
+        <Profile.Tabs.Content value="categories">
+          <Profile.CategoriesList categories={categories} />
         </Profile.Tabs.Content>
 
         <Profile.Tabs.Content value="history">

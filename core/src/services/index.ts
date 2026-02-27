@@ -8,3 +8,4 @@ export * from "./credit-package";
 export * from "./resend";
 export * from "./auth-code";
 export * from "./card-template-category";
+export * from "./user-card-category";
