@@ -1,151 +1,70 @@
 ![](https://gitassets.victorlisbronzo.me/api/card/cmjhew7bb00032ajvo8q4vzpw?v=1)
 
-# Git Assets 🚀
+# Git Assets
 
-**Transforme seu perfil do GitHub em uma vitrine profissional.**
+Plataforma que permite a desenvolvedores adquirir e personalizar cards SVG dinâmicos para exibir no README do perfil do GitHub, com compra de créditos via Mercado Pago.
 
-O **Git Assets** é uma plataforma inovadora onde desenvolvedores podem adquirir assets SVG exclusivos e dinâmicos para personalizar seus READMEs do GitHub. Destaque suas estatísticas, tecnologias e conquistas com estilo.
+## Arquitetura
 
----
+Monorepo gerenciado com **pnpm workspaces** + **Turborepo**, dividido em 5 pacotes:
 
-## 🎯 O Pitch
+- **`web`** (`@gitassets/web`) — Frontend em Next.js 16 (App Router) + React 19, Tailwind CSS v4, Radix UI, NextAuth.js (Credentials/JWT) para autenticação, React Query para estado de servidor.
+- **`api`** (`@gitassets/api`) — API RESTful em Fastify 5 + TypeScript, com Swagger/OpenAPI, validação com Zod, autenticação via middleware JWT.
+- **`core`** (`@gitassets/core`) — Regras de negócio desacopladas de HTTP: serviços de pagamento (Mercado Pago), envio de e-mails (Resend) e classes de erro padronizadas. Empacotado com tsup.
+- **`database`** (`@gitassets/database`) — Camada de acesso a dados via Prisma ORM sobre PostgreSQL, com migrations e seed inicial.
+- **`packages`** (`@gitassets/packages`) — Schemas Zod compartilhados entre `web` e `api`, organizados por domínio (auth, card-template, credit-package, payment, user).
 
-Seu perfil do GitHub é o seu currículo moderno. Mas a maioria dos READMEs são apenas texto e listas sem graça.
+Infraestrutura de deploy usa Docker Compose com Nginx como reverse proxy e Certbot para certificados TLS (ver `docker-compose.yaml` e `config/nginx/`).
 
-O **Git Assets** resolve isso oferecendo uma loja de **Cards SVG Premium**. Não são apenas imagens estáticas; são componentes que podem exibir informações, trazer identidade visual e profissionalismo para o seu portfólio.
+## Pré-requisitos
 
-### Por que usar o Git Assets?
+- Node.js >= 18
+- pnpm 10.28.2
+- PostgreSQL (ou Docker, para subir via `docker-compose.yaml`)
 
-- **🎨 Design Premium**: Assets criados por designers, focados na estética developer.
-- **⚡ Leve e Rápido**: SVGs otimizados que não pesam no carregamento do seu perfil.
-- **🛠️ Fácil Integração**: Basta copiar a URL e colar no seu Markdown.
-- **💳 Compra Simples**: Integração segura com Mercado Pago.
+## Variáveis de ambiente
 
----
+Definidas em `.env.example`:
 
-## 🛠️ Stack Tecnológica
-
-Este repositório contém o código fonte completo da plataforma, construído com tecnologias modernas:
-
-### Monorepo (TurboRepo)
-
-- **Frontend**: [Next.js](https://nextjs.org/) (App Router)
-- **Backend**: [Node.js](https://nodejs.org/) com [Fastify](https://www.fastify.io/)
-- **Database**: PostgreSQL com [Prisma ORM](https://www.prisma.io/)
-- **Estilização**: Tailwind CSS
-- **Pagamentos**: Integração com Mercado Pago
-- **Infraestrutura**: Docker & Nginx
-
----
-
-## 📂 Estrutura do Projeto
-
-- `/nextjs`: Aplicação Frontend (Loja e Dashboard).
-- `/nodejs`: API RESTful (Gerenciamento de usuários, compras e entrega de assets).
-- `/packages`: Bibliotecas compartilhadas (Schemas Zod, Tipos).
-- `/nginx`: Configurações de proxy reverso.
-
----
-
-## Arquitetura Antiga
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User as 👤 Usuário
-    box "Frontend (Next.js)" #000000
-        participant Page as Page/Component
-        participant Hook as React Query Hook<br/>(useGetUserCard)
-        participant Client as API Client<br/>(Axios)
-    end
-    box "Backend (Node.js/Fastify)" #333333
-        participant Route as Fastify Route<br/>(Controller)
-        participant Service as Business Service<br/>(UserCardService)
-        participant Prisma as Prisma ORM
-    end
-    participant DB as PostgreSQL
-
-    Note over User, DB: 🚀 Início do Fluxo de Leitura (Ex: Get Card)
-
-    User->>Page: Acessa a página de detalhes
-    Page->>Hook: Chama hook useGetUserCard(id)
-    activate Hook
-    Hook->>Client: Executa função de fetch
-    Client->>Route: HTTP GET /user-cards/:id
-    activate Route
-
-    Note right of Client: Validação de Auth (JWT)<br/>via Middleware
-
-    Route->>Route: Valida Params com Zod
-    Route->>Service: Chama UserCardService.findById(id)
-    activate Service
-
-    Service->>Prisma: prisma.userCard.findUnique()
-    activate Prisma
-    Prisma->>DB: Query SQL
-    DB-->>Prisma: Retorna dados brutos
-    deactivate Prisma
-
-    Service->>Service: Valida retorno com Zod Schema
-    Service-->>Route: Retorna Objeto UserCard
-    deactivate Service
-
-    Route-->>Client: HTTP 200 OK (JSON)
-    deactivate Route
-
-    Client-->>Hook: Resolve Promise com dados
-    Hook-->>Page: Atualiza estado (data, isLoading)
-    deactivate Hook
-
-    Page-->>User: Renderiza o Card SVG na tela
+```
+POSTGRES_DB
+POSTGRES_USER
+POSTGRES_PASSWORD
+PGADMIN_DEFAULT_EMAIL
+PGADMIN_DEFAULT_PASSWORD
+PROFILE
+NEXTAUTH_URL
+NEXTAUTH_SECRET
+API_URL
+NEXT_PUBLIC_API_URL
+CORS_ORIGIN
+DATABASE_URL
+NODEJS_PORT
+JWT_SECRET
+MERCADO_PAGO_ACCESS_TOKEN
+MERCADO_PAGO_WEBHOOK_SECRET
+MERCADO_PAGO_WEBHOOK_URL
+RESEND_API_KEY
+RESEND_EMAIL_FROM
 ```
 
-## 🔄 Arquitetura e Fluxo de Dados
+## Instalação e execução
 
-O GitCards utiliza uma arquitetura robusta baseada em **Typescript End-to-End**. O fluxo abaixo ilustra o ciclo de vida de uma requisição (ex: buscar um User Card), demonstrando como o **Frontend (Next.js)** atua como BFF (Backend-for-Frontend) usando Server Actions para se comunicar com o **Backend (Node.js)**.
+```bash
+pnpm install
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User as 👤 Usuário
-    box "Client Side (Browser)" #000000
-        participant UI as 🖥️ UI Component
-    end
-    box "Server Side (Next.js Runtime)" #222222
-        participant Action as ⚡ Server Action
-        participant Service as 🧠 Service (Importado)
-        participant ORM as 🔌 Prisma Client
-    end
-    participant DB as 🐘 PostgreSQL
+# copia .env para cada workspace (web, api, core, database, packages)
+pnpm setup:env        # Linux/macOS
+pnpm setup:env:win     # Windows
 
-    Note over User, DB: ⚡ Fluxo Otimizado (Zero HTTP Interno)
-    
-    User->>UI: Interação (Click / Submit)
-    UI->>Action: Invoca Server Action (RPC)
-    activate Action
-    
-    Note right of Action: 🔒 Auth Check (Session)<br/>✅ Validação Zod (Input)
-    
-    Action->>Service: await UserCardService.get(id)
-    activate Service
-    
-    Note right of Service: 📦 Execução direta em memória<br/>(Sem serialização HTTP JSON)
-
-    Service->>ORM: prisma.userCard.findUnique()
-    activate ORM
-    ORM->>DB: SQL Query
-    DB-->>ORM: Result Set
-    deactivate ORM
-    
-    Service-->>Action: Retorna Objeto/DTO
-    deactivate Service
-    
-    Note left of Action: 💾 Opcional: Cachear com<br/>unstable_cache() aqui
-
-    Action-->>UI: Retorna Payload Serializado
-    deactivate Action
-    
-    UI-->>User: Atualiza Interface
+pnpm dev               # roda todos os workspaces em modo dev via Turborepo
+pnpm build             # build de todos os workspaces
+pnpm start             # inicia os workspaces em produção
+pnpm lint              # lint em todos os workspaces
 ```
 
-Feito com 💜 para a comunidade dev.
+Para subir com Docker (Postgres + migrations + api + web + nginx):
+
+```bash
+pnpm docker:up
+```
