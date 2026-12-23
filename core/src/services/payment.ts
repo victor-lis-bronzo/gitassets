@@ -186,31 +186,43 @@ export class PaymentService {
 
     const newStatus = mapMercadoPagoStatus(status);
 
-    const updatedPayment = await prisma.payment.update({
-      where: { id: payment.id },
-      data: {
-        status: newStatus,
-        paymentGatewayId,
+    const { updatedPayment, creditsAdded } = await prisma.$transaction(
+      async (tx) => {
+        // Conditional on purpose: Mercado Pago can send the same notification
+        // more than once at the same time. Only the request that moves the
+        // payment out of a non-approved status goes on to add the credits.
+        const { count } = await tx.payment.updateMany({
+          where: { id: payment.id, status: { not: PaymentStatus.APPROVED } },
+          data: { status: newStatus, paymentGatewayId },
+        });
+
+        let creditsAdded = 0;
+
+        if (count === 1 && newStatus === PaymentStatus.APPROVED) {
+          const { credits } = await tx.creditPackage.findUniqueOrThrow({
+            where: { id: payment.creditPackageId },
+          });
+
+          await tx.user.update({
+            where: { id: payment.userId },
+            data: { credits: { increment: credits } },
+          });
+
+          creditsAdded = credits;
+        }
+
+        const updatedPayment = await tx.payment.findUniqueOrThrow({
+          where: { id: payment.id },
+        });
+
+        return { updatedPayment, creditsAdded };
       },
-    });
+    );
 
-    if (newStatus === PaymentStatus.APPROVED) {
-      const creditPackage = await prisma.creditPackage.findUnique({
-        where: { id: payment.creditPackageId },
-      });
-
-      await prisma.user.update({
-        where: { id: payment.userId },
-        data: {
-          credits: {
-            increment: creditPackage!.credits,
-          },
-        },
-      });
-
+    if (creditsAdded > 0) {
       console.log(
-        `Payment ${payment.id} approved. Added ${creditPackage!.credits} credits to user ${payment.userId}.`,
-      )
+        `Payment ${payment.id} approved. Added ${creditsAdded} credits to user ${payment.userId}.`,
+      );
     }
 
     return PaymentSchema.parse(updatedPayment);
