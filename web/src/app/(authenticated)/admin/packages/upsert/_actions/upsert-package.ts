@@ -1,5 +1,6 @@
 "use server";
 
+import { requireAdmin } from "@/utils/auth/require-admin";
 import { CreditPackageService } from "@gitassets/core";
 import { UpsertPackageSchema, UpsertPackageType } from "../_types/form";
 import { revalidatePath } from "next/cache";
@@ -14,6 +15,8 @@ export type UpsertPackageResponse = {
 export default async function upsertPackageAction(
   data: UpsertPackageType,
 ): Promise<UpsertPackageResponse> {
+  await requireAdmin();
+
   const result = UpsertPackageSchema.safeParse(data);
 
   if (!result.success) {

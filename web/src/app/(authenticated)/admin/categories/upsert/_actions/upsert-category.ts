@@ -1,5 +1,6 @@
 "use server";
 
+import { requireAdmin } from "@/utils/auth/require-admin";
 import { CardTemplateCategoryService } from "@gitassets/core";
 import { UpsertCategorySchema, UpsertCategoryType } from "../_types/form";
 import { revalidatePath } from "next/cache";
@@ -14,6 +15,8 @@ export type UpsertCategoryResponse = {
 export default async function upsertCategoryAction(
   data: UpsertCategoryType,
 ): Promise<UpsertCategoryResponse> {
+  await requireAdmin();
+
   const result = UpsertCategorySchema.safeParse(data);
 
   if (!result.success) {
