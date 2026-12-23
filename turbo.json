@@ -14,8 +14,10 @@
       "dependsOn": ["^build"],
       "persistent": true
     },
-    "lint": {
-      "dependsOn": ["^build"]
+    "test": {
+      "dependsOn": ["^build"],
+      "env": ["CI", "TEST_DATABASE_URL"],
+      "cache": false
     }
   }
 }

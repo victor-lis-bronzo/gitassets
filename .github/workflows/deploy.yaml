@@ -1,13 +1,16 @@
 name: Deploy
 
+# Manual only: the hosted version is offline and there is no working server to
+# deploy to. To deploy on every push again, add a "push" trigger for "master".
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - master
 
 jobs:
+  verify:
+    uses: ./.github/workflows/ci.yaml
+
   deploy:
+    needs: verify
     runs-on: ubuntu-latest
     environment: "Production"
 
