@@ -1,5 +1,3 @@
-![](https://gitassets.victorlisbronzo.me/api/card/cmjhew7bb00032ajvo8q4vzpw?v=1)
-
 # Git Assets
 
 Plataforma que permite a desenvolvedores adquirir e personalizar cards SVG dinâmicos para exibir no README do perfil do GitHub, com compra de créditos via Mercado Pago.
