@@ -14,8 +14,8 @@ Contains the **Nginx** configuration used to proxy requests to the appropriate s
 
 *   **`nginx.conf.template`**: The main configuration template. It defines:
     *   **Port 80**: Redirects all traffic to HTTPS.
-    *   **Port 443 (API)**: Proxies traffic from `${GITCARDS_API_DOMAIN}` to the backend service (`http://nodejs:3435`).
-    *   **Port 443 (Web)**: Proxies traffic from `${GITCARDS_WEB_DOMAIN}` to the frontend service (`http://nextjs:3000`).
+    *   **Port 443 (API)**: Proxies traffic from `${GITASSETS_API_DOMAIN}` to the backend service (`http://nodejs:3435`).
+    *   **Port 443 (Web)**: Proxies traffic from `${GITASSETS_WEB_DOMAIN}` to the frontend service (`http://nextjs:3000`).
     *   **SSL**: Configured to use Let's Encrypt certificates via Certbot.
 *   **`domains.env.example`**: Example environment variables file defining the domain names for the API and Web services.
 *   **`nginx.conf.template.local`**: (Likely) A variant of the configuration for local development without SSL or with self-signed certificates.
@@ -37,12 +37,12 @@ Contains static HTML/CSS/JS mockups acting as the **Design System** and **Protot
 ## Usage Guide
 
 ### Infrastructure Setup
-This configuration is typically used in conjunction with **Docker Compose**. The `nginx.conf.template` is processed (usually by `envsubst`) to replace environment variables (like `${GITCARDS_WEB_DOMAIN}`) with actual values before Nginx starts.
+This configuration is typically used in conjunction with **Docker Compose**. The `nginx.conf.template` is processed (usually by `envsubst`) to replace environment variables (like `${GITASSETS_WEB_DOMAIN}`) with actual values before Nginx starts.
 
 **Key Environment Variables:**
 Ensure these are set in your `.env` file or Docker environment:
-*   `GITCARDS_WEB_DOMAIN`: The domain for the frontend (e.g., `gitassets.com`).
-*   `GITCARDS_API_DOMAIN`: The domain for the API (e.g., `api.gitassets.com`).
+*   `GITASSETS_WEB_DOMAIN`: The domain for the frontend (e.g., `gitassets.com`).
+*   `GITASSETS_API_DOMAIN`: The domain for the API (e.g., `api.gitassets.com`).
 
 ### Design Reference
 Developers should refer to the `.ui/` folder when implementing new pages or components to ensure consistency with the original design vision. Open the `.html` files directly in a browser to view the mockups.

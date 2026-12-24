@@ -4,12 +4,14 @@ import { Coins, Github, Palette, ShoppingBag } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Features } from "@/modules/features";
 import Link from "next/link";
+import { FEATURED_CARD_URL } from "@/config/site";
 
 export default async function Home() {
-  const processedSvg = await fetch(
-    "https://gitassets.victorlisbronzo.me/api/card/cmjhew7bb00032ajvo8q4vzpw",
-  )
-  .then((res) => res.text())
+  const processedSvg = await fetch(FEATURED_CARD_URL)
+  .then((res) => {
+    if (!res.ok) throw new Error(`Featured card: HTTP ${res.status}`);
+    return res.text();
+  })
   .catch((e) => `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 522 220" preserveAspectRatio="xMidYMid meet" width="100%" height="100%" style="margin: auto; display: block;"></svg >`);
   
     const responsiveSvg = processedSvg

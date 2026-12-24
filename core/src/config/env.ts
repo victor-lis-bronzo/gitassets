@@ -20,6 +20,8 @@ export const envSchema = z.object({
   MERCADO_PAGO_WEBHOOK_SECRET: z
     .string()
     .min(1, "Mercado Pago webhook secret is required"),
+  // Public address of the site, used in the links of the emails.
+  NEXT_PUBLIC_BASE_URL: z.url().default("http://localhost:3000"),
   CORS_ORIGIN: z.string().min(1, { message: "CORS_ORIGIN is required" }),
   RESEND_API_KEY: z.string().min(1, { message: "RESEND_API_KEY is required" }),
   RESEND_EMAIL_FROM: z

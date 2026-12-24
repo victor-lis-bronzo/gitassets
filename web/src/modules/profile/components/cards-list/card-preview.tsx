@@ -8,6 +8,7 @@ import { UserCardType } from "@gitassets/packages";
 import SvgCard from "@/components/svg-card";
 import { ConfirmDialog } from "@/modules/confirm-dialog";
 import { deleteCardAction } from "@/app/(authenticated)/profile/_actions/delete-card";
+import { SITE_URL } from "@/config/site";
 
 interface CardPreviewProps {
   card: UserCardType;
@@ -23,9 +24,7 @@ export function CardPreview({ card }: CardPreviewProps) {
     });
   };
 
-  const userCardSvgURL = process.env.NEXT_PUBLIC_BASE_URL
-    ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/card/${card.id}`
-    : `https://gitassets.victorlisbronzo.me/api/card/${card.id}`;
+  const userCardSvgURL = `${SITE_URL}/api/card/${card.id}`;
 
   return (
     <div className="relative aspect-video w-full bg-muted/30 overflow-hidden">

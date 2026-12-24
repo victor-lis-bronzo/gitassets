@@ -2,16 +2,6 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: process.env.STANDALONE_BUILD === "true" ? "standalone" : undefined,
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "gitassets.api.victorlisbronzo.me",
-        port: "",
-        pathname: "/**",
-      },
-    ],
-  },
   transpilePackages: [
     // "@gitassets/api",
     // "@gitassets/packages",

@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { Providers } from "./providers";
+import { AUTHOR_URL, FEATURED_CARD_URL, SITE_URL } from "@/config/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,21 +16,18 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Git Assets - Melhore o seu perfil do GitHub",
   description: "A plataforma ideal para criar e partilhar os seus cartões de perfil do GitHub. Desenvolvido por Victor Lis Bronzo.",
   keywords: ["Git Assets", "GitHub profile", "readme stats", "Victor Lis Bronzo", "portfólio dev"],
   authors: [
     {
       name: "Victor Lis Bronzo",
-      url: "https://victorlisbronzo.me",
-    },
-    {
-      name: "Victor Lis Bronzo",
       url: "https://www.linkedin.com/in/victor-lis-bronzo",
     },
     {
       name: "Victor Lis Bronzo",
-      url: "https://github.com/victor-lis",
+      url: AUTHOR_URL,
     }
   ],
   creator: "Victor Lis Bronzo",
@@ -37,13 +35,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "pt_PT",
-    url: "https://gitassets.victorlisbronzo.me",
+    url: SITE_URL,
     title: "Git Assets - Melhore o seu perfil do GitHub",
     description: "Plataforma para criar e partilhar assets para o seu GitHub, criada por Victor Lis Bronzo.",
     siteName: "Git Assets",
     images: [
       {
-        url: "https://gitassets.victorlisbronzo.me/api/card/cmjhew7bb00032ajvo8q4vzpw",
+        url: FEATURED_CARD_URL,
         width: 1200,
         height: 630,
         alt: "Banner de apresentação do Git Assets",
@@ -66,9 +64,9 @@ export default async function RootLayout({
     "author": {
       "@type": "Person",
       "name": "Victor Lis Bronzo",
-      "url": "https://victorlisbronzo.me"
+      "url": AUTHOR_URL
     },
-    "url": "https://gitassets.victorlisbronzo.me"
+    "url": SITE_URL
   };
 
   return (

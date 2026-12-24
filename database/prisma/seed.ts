@@ -1,4 +1,4 @@
-import prisma from "../src/config/prisma";
+import prisma from "../index";
 import bcrypt from "bcrypt";
 
 async function main() {
