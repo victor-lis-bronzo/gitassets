@@ -1,5 +1,6 @@
 "use server";
 
+import { requireAdmin } from "@/utils/auth/require-admin";
 import { UserService } from "@gitassets/core";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -27,6 +28,8 @@ export type UpdateUserAdminResponse = {
 export default async function updateUserAdminAction(
   data: UpdateUserAdminFormType,
 ): Promise<UpdateUserAdminResponse> {
+  await requireAdmin();
+
   const result = UpdateUserAdminFormSchema.safeParse(data);
 
   if (!result.success) {

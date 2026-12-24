@@ -1,3 +1,4 @@
+import { InvalidSignature } from "@gitassets/core";
 import { FastifyInstance } from "fastify";
 import { ZodError } from "zod";
 import { NotFoundError } from "./not-found";
@@ -41,6 +42,16 @@ export const errorHandler: FastifyErrorHandler = (error, request, reply) => {
       message: "Response doesn't match the schema",
       details: {
         issues: error.validation,
+        method: request.method,
+        url: request.url,
+      },
+    });
+  }
+
+  if (error instanceof InvalidSignature) {
+    return reply.status(401).send({
+      message: error.message,
+      details: {
         method: request.method,
         url: request.url,
       },

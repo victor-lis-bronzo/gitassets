@@ -1,4 +1,6 @@
+import { createHmac, timingSafeEqual } from "node:crypto";
 import { env } from "@config/env";
+import { InvalidSignature } from "@errors/invalid-signature";
 import { NotFoundError } from "@errors/not-found";
 import { mpPayment, mpPreference } from "@lib/mercado-pago/mercado-pago";
 import { GetPaymentType } from "@gitassets/packages";
@@ -110,11 +112,46 @@ export class MercadoPagoService {
     }
   }
 
+  /**
+   * Checks the `x-signature` header Mercado Pago sends with each notification
+   * (`ts=<timestamp>,v1=<hash>`). Throws `InvalidSignature` if it is missing,
+   * malformed or was not made with our webhook secret.
+   */
   static validateSignature({
     signatureHeader,
+    dataId,
+    requestId,
   }: {
-    signatureHeader: string;
-  }): boolean {
-    return signatureHeader === env.MERCADO_PAGO_WEBHOOK_SECRET;
+    signatureHeader: string | undefined;
+    dataId: string;
+    requestId: string | undefined;
+  }): void {
+    const parts = (signatureHeader ?? "").split(",").map((part) => part.trim());
+    const ts = parts.find((part) => part.startsWith("ts="))?.slice(3);
+    const hash = parts.find((part) => part.startsWith("v1="))?.slice(3);
+
+    if (!ts || !hash) throw new InvalidSignature();
+
+    // Mercado Pago leaves a field out of the manifest when it was not sent.
+    const manifest = [
+      `id:${dataId};`,
+      requestId ? `request-id:${requestId};` : "",
+      `ts:${ts};`,
+    ].join("");
+
+    const expected = Buffer.from(
+      createHmac("sha256", env.MERCADO_PAGO_WEBHOOK_SECRET)
+        .update(manifest)
+        .digest("hex"),
+    );
+    const received = Buffer.from(hash);
+
+    // timingSafeEqual throws when the lengths differ, so check them first.
+    if (
+      expected.length !== received.length ||
+      !timingSafeEqual(expected, received)
+    ) {
+      throw new InvalidSignature();
+    }
   }
 }

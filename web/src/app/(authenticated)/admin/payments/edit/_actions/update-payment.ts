@@ -1,5 +1,6 @@
 "use server";
 
+import { requireAdmin } from "@/utils/auth/require-admin";
 import { PaymentService } from "@gitassets/core";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -21,6 +22,8 @@ export type UpdatePaymentResponse = {
 export default async function updatePaymentAction(
   data: UpdatePaymentFormType,
 ): Promise<UpdatePaymentResponse> {
+  await requireAdmin();
+
   const result = UpdatePaymentFormSchema.safeParse(data);
 
   if (!result.success) {

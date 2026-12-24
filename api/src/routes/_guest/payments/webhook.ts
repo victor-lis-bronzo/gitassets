@@ -1,5 +1,4 @@
 import { FastifyTypedInstance } from "@/@types/fastify";
-import { InvalidSignature } from "@/errors/invalid-signature";
 import { MercadoPagoService, PaymentService } from "@gitassets/core";
 import {
   PaymentSignatureSchema,
@@ -23,19 +22,13 @@ export async function creditPackageWebhook(app: FastifyTypedInstance) {
       },
     },
     async (request, reply) => {
-      const signature = request.headers["x-signature"];
-      const manifest = JSON.stringify(request.body);
-
-      console.log("Received signature:", signature);
-      console.log("Received webhook:", manifest);
-
-      if (!signature) {
-        throw new InvalidSignature();
-      }
-
       MercadoPagoService.validateSignature({
-        signatureHeader: signature,
+        signatureHeader: request.headers["x-signature"],
+        dataId: request.body.data.id,
+        requestId: request.headers["x-request-id"],
       });
+
+      console.log("Received webhook:", JSON.stringify(request.body));
 
       const { type, data } = request.body;
 
@@ -51,7 +44,7 @@ export async function creditPackageWebhook(app: FastifyTypedInstance) {
         });
 
         console.log(
-          `Payment ${mpPayment.id} approved. The client session should be reloaded.`,
+          `Payment ${mpPayment.id} processed with status ${mpPayment.status}.`,
         );
       }
 

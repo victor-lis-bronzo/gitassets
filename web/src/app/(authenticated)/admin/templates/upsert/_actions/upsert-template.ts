@@ -1,7 +1,6 @@
 "use server";
 
-import { getServerSession } from "next-auth";
-import { nextAuthOptions } from "@/app/api/auth/[...nextauth]/auth";
+import { requireAdmin } from "@/utils/auth/require-admin";
 import { CardTemplateService } from "@gitassets/core";
 import { UpsertTemplateSchema, UpsertTemplateType } from "../_types/form";
 
@@ -15,6 +14,8 @@ export type UpsertTemplateResponse = {
 export default async function upsertTemplateAction(
   data: UpsertTemplateType,
 ): Promise<UpsertTemplateResponse> {
+  const admin = await requireAdmin();
+
   if (data.categoryId === " ") delete data["categoryId"];
   const result = UpsertTemplateSchema.safeParse(data);
 
@@ -23,15 +24,6 @@ export default async function upsertTemplateAction(
       success: false,
       error: "Dados inválidos.",
       errors: result.error.flatten().fieldErrors,
-    };
-  }
-
-  const session = await getServerSession(nextAuthOptions);
-
-  if (!session || !session.user || !session.user.id) {
-    return {
-      success: false,
-      error: "Usuário não autenticado.",
     };
   }
 
@@ -79,7 +71,7 @@ export default async function upsertTemplateAction(
       // Create new template
       await CardTemplateService.create({
         ...templateData,
-        userId: session.user.id,
+        userId: admin.id,
       });
       return {
         success: true,
