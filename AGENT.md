@@ -85,6 +85,6 @@ Emprega o Padrão de Separação **_Service-Route_**:
 ### Design System e Infra de Proxy
 
 - **Design Protótipos (`config/.ui/`)**: O projeto conta com arquivos HTML/CSS/JS estáticos em `config/.ui/` atuando como a referência absoluta visual (Mockups de home, marketplace, prices) a se seguir na interface fluida.
-- **Proxy e Certificados**: O ambiente de produção atrela o tráfego usando roteamento `nginx` em HTTPs (`gitassets.api.victorlisbronzo.com` para API e `gitassets.victorlisbronzo.com` para a porta 3000 em web), validados através de configs de `certbot`.
+- **Proxy e Certificados**: O ambiente de produção atrela o tráfego usando roteamento `nginx` em HTTPs (`GITASSETS_API_DOMAIN` para API e `GITASSETS_WEB_DOMAIN` para a porta 3000 em web), validados através de configs de `certbot`.
 
 ---

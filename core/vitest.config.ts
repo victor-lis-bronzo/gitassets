@@ -29,6 +29,7 @@ export default defineConfig({
       MERCADO_PAGO_ACCESS_TOKEN: "test-access-token",
       MERCADO_PAGO_WEBHOOK_URL: "http://localhost/payments/webhook",
       MERCADO_PAGO_WEBHOOK_SECRET: "test-webhook-secret",
+      NEXT_PUBLIC_BASE_URL: "https://site.example/",
       CORS_ORIGIN: "http://localhost:3000",
       RESEND_API_KEY: "re_test",
       RESEND_EMAIL_FROM: "Test <test@example.com>",

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { CopyIcon } from "@phosphor-icons/react/dist/ssr";
 import { toast } from "sonner";
 import { useParams } from "next/navigation";
+import { SITE_URL } from "@/config/site";
 
 export function EditorPreview({ className, children }: EditorPreviewProps) {
   const { id: cardId } = useParams<{ id: string }>();
@@ -21,9 +22,7 @@ export function EditorPreview({ className, children }: EditorPreviewProps) {
     });
   };
 
-  const userCardSvgURL = process.env.NEXT_PUBLIC_BASE_URL
-    ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/card/${cardId}`
-    : `https://gitassets.victorlisbronzo.me/api/card/${cardId}`;
+  const userCardSvgURL = `${SITE_URL}/api/card/${cardId}`;
 
   return (
     <div

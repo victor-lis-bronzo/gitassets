@@ -3,6 +3,7 @@ import { getHtmlFile } from "@/utils/general/get-html";
 import { Resend } from "resend";
 
 const resend = new Resend(env.RESEND_API_KEY);
+const siteUrl = env.NEXT_PUBLIC_BASE_URL.replace(/\/+$/, "");
 
 type ResendEmailParams = {
   to: string;
@@ -44,16 +45,11 @@ export class ResendService {
     to,
     name,
   }: Pick<ResendEmailParams, "to"> & { name: string }): Promise<void> {
-    const actionUrl =
-      env.NODE_ENV !== "production"
-        ? "https://Git Assets.victorlisbronzo.me"
-        : "http://localhost:3000";
-
     let html = await getHtmlFile({
       filename: "welcome.html",
     });
     html = html.replaceAll("{{name}}", name);
-    html = html.replaceAll("{{actionUrl}}", actionUrl);
+    html = html.replaceAll("{{siteUrl}}", siteUrl);
     html = html.replaceAll("{{year}}", new Date().getFullYear().toString());
 
     const data = await resend.emails.send({
@@ -87,6 +83,7 @@ export class ResendService {
     });
     html = html.replaceAll("{{name}}", name);
     html = html.replaceAll("{{code}}", code);
+    html = html.replaceAll("{{siteUrl}}", siteUrl);
     html = html.replaceAll("{{year}}", new Date().getFullYear().toString());
 
     const data = await resend.emails.send({
@@ -120,6 +117,7 @@ export class ResendService {
     });
     html = html.replaceAll("{{name}}", name);
     html = html.replaceAll("{{code}}", code);
+    html = html.replaceAll("{{siteUrl}}", siteUrl);
     html = html.replaceAll("{{year}}", new Date().getFullYear().toString());
 
     console.log("Enviando email de atualização de perfil para:", {
@@ -163,6 +161,7 @@ export class ResendService {
     });
     html = html.replaceAll("{{name}}", name);
     html = html.replaceAll("{{code}}", code);
+    html = html.replaceAll("{{siteUrl}}", siteUrl);
     html = html.replaceAll("{{year}}", new Date().getFullYear().toString());
     const data = await resend.emails.send({
       from: env.RESEND_EMAIL_FROM,
