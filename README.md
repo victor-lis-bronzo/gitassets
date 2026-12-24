@@ -73,3 +73,7 @@ pnpm test
 ```
 
 Tests that need a database only run when `TEST_DATABASE_URL` points to an empty PostgreSQL database with the migrations applied. CI runs all of them on every pull request.
+
+## License
+
+[MIT](LICENSE)
